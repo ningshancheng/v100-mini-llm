@@ -27,8 +27,9 @@
 
 ## 模型、分词器与工具
 
-- 使用 Qwen2.5-0.5B tokenizer 与 Qwen2 架构：
-  <https://github.com/QwenLM/Qwen2.5>（Apache License 2.0）。本仓库不分发模型权重。
+- 使用 Qwen2.5-0.5B tokenizer（词表 151,665）：
+  <https://github.com/QwenLM/Qwen2.5>（Apache License 2.0）。模型主体为自研 GPT 结构，
+  不是 Qwen2 架构；本仓库不分发模型权重。
 - 训练/评测依赖 PyTorch、Transformers、NumPy、tiktoken、pyarrow、matplotlib，
   许可归各自项目所有。
 

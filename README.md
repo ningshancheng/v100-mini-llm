@@ -1,11 +1,22 @@
 # V100 Mini-LLM
 
-> 在 **2 × Tesla V100-SXM2-16GB** 上，从零搭起一条可复现的中文 mini-LLM 训练/评测链路：
-> 预训练（6L → 12L → 16L）→ SFT（v1 → v3）→ 固定题集评测 → 本地 Web 测试台。
+## 来源与致谢
 
-这个仓库把原先混在教程仓库 `LLMs-Zero-to-Hero` 里的**个人核心工作**剥离出来：
-只保留自研的训练/SFT/评测/服务代码、实验报告与可复现产物，不包含上游教程 notebook、
-学习笔记、训练权重和原始数据。来源与许可见 [NOTICE.md](NOTICE.md)。
+> **参考 GitHub / 上游项目（请先读）：**
+> - [bbruceyuan/LLMs-Zero-to-Hero](https://github.com/bbruceyuan/LLMs-Zero-to-Hero)
+>   （Apache-2.0，作者 chaofa）：GPT 模型结构（`GPTConfig` / `CausalSelfAttention` /
+>   `FeedForward` / `Block` / `GPT`）改编自其 `src/video/build_gpt.ipynb`；本项目在
+>   `src/train_gpt_ddp.py` 中做了大幅重写。
+> - [jingyaogong/minimind](https://github.com/jingyaogong/minimind)（Apache-2.0）：
+>   SFT 做法（assistant-only loss、chat 模板、低学习率）参考，代码为独立实现。
+
+本仓库的 mini-LLM 训练/评测工程由本仓库作者完成；完整来源、修改说明与数据许可见
+[NOTICE.md](NOTICE.md)。这里也再次说明：本仓库把原先混在教程仓库
+`LLMs-Zero-to-Hero` 里的**个人核心工作**剥离出来，只保留自研的训练/SFT/评测/服务代码、
+实验报告与可复现产物，不包含上游教程 notebook、学习笔记、训练权重和原始数据。
+
+> 项目内容：在 **2 × Tesla V100-SXM2-16GB** 上，从零搭起一条可复现的中文 mini-LLM
+> 训练/评测链路：预训练（6L → 12L → 16L）→ SFT（v1 → v3）→ 固定题集评测 → 本地 Web 测试台。
 
 ## 核心结果
 
@@ -166,14 +177,6 @@ v100-mini-llm/
 2. 评测：人工抽查 + 多 seed/多温度 + max_tokens=300；补事实/代码/数学专项集。
 3. 代码数据：短代码过滤，或评估 1024/2048 上下文的代价。
 4. 预训练：在 SFT v4 之后再决定是否扩数据/更长训练/18L；不要先盲目扩容。
-
-## 来源与致谢
-
-本仓库的 mini-LLM 训练/评测工程由本仓库作者完成。其中 GPT 模型结构改编自
-[bbruceyuan/LLMs-Zero-to-Hero](https://github.com/bbruceyuan/LLMs-Zero-to-Hero)
-（Apache-2.0，作者 chaofa），并在 `src/train_gpt_ddp.py` 中针对 2×V100 大幅重写；
-SFT 做法对齐 [jingyaogong/minimind](https://github.com/jingyaogong/minimind)
-（Apache-2.0），为独立实现。完整来源、修改说明与数据许可见 [NOTICE.md](NOTICE.md)。
 
 ## License
 
