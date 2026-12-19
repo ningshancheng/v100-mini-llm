@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>V100 Mini-LLM — 本地模型测试台</title>
+<script>
+  try {
+    const t = localStorage.getItem('v100.theme') || 'system';
+    const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  } catch { document.documentElement.dataset.theme = 'light'; }
+</script>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Z2H</div>
+      <div>
+        <h1>V100 Mini-LLM</h1>
+        <p>本地小模型测试台</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <label class="label" for="model">模型</label>
+      <select id="model" class="select"></select>
+      <div id="modelMeta" class="meta">加载中…</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">模式</div>
+      <div class="seg" id="mode">
+        <button data-mode="chat" class="on">对话</button>
+        <button data-mode="continue">续写</button>
+      </div>
+      <div class="meta" id="modeHint">SFT 模型按 user/assistant 模板对话，生成到 &lt;|im_end|&gt; 停</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">采样参数</div>
+
+      <label class="row">
+        <span>温度</span><output id="tempOut">0.90</output>
+      </label>
+      <input id="temperature" type="range" min="0.1" max="1.6" step="0.05" value="0.9" />
+
+      <label class="row">
+        <span>Top-k</span><output id="topkOut">50</output>
+      </label>
+      <input id="topk" type="range" min="1" max="200" step="1" value="50" />
+
+      <label class="row">
+        <span>最多生成</span><output id="maxOut">60</output>
+      </label>
+      <input id="maxTokens" type="range" min="10" max="300" step="10" value="60" />
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">运行设备</div>
+      <div class="seg" id="device">
+        <button data-dev="auto" class="on">自动</button>
+        <button data-dev="cuda">GPU</button>
+        <button data-dev="cpu">CPU</button>
+      </div>
+      <div id="status" class="meta"></div>
+    </section>
+
+    <div class="spacer"></div>
+    <button id="theme" class="ghost">切换主题</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="title">续写</h2>
+        <p id="subtitle" class="meta">给一段开头，模型会往下写</p>
+      </div>
+      <div class="chip" id="deviceChip">—</div>
+    </header>
+
+    <div id="transcript" class="transcript">
+      <div class="empty" id="empty">
+        <h3>开始测试</h3>
+        <p>这是一个只做过预训练（next-token prediction）的模型，不会回答问题，只会顺着往下写。</p>
+        <div class="chips">
+          <button class="chip-btn" data-p="招聘岗位：">招聘岗位：</button>
+          <button class="chip-btn" data-p="人工智能的未来是">人工智能的未来是</button>
+          <button class="chip-btn" data-p="深度学习模型训练需要">深度学习模型训练需要</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="composer" class="composer">
+      <textarea id="prompt" rows="2" placeholder="输入开头，Enter 发送，Shift+Enter 换行"></textarea>
+      <div class="composer-actions">
+        <button type="submit" id="send" class="primary">生成</button>
+        <button type="button" id="stop" class="ghost" hidden>停止</button>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

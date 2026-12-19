@@ -1,0 +1,153 @@
+/* 视觉语言对齐 strata：浅色默认、深色用 <html data-theme="dark">，
+   绿色强调色、14/20px 圆角、4pt 间距。字体用系统栈（strata 的 GT Walsheim 没装）。 */
+
+:root{
+  --bg:#f9fafb; --surface:#fff; --surface-2:#f7f7f7;
+  --line:#dee5ee; --line-soft:#eceef2;
+  --ink:#221e1f; --ink-soft:#303030; --muted:#6f6f6f;
+  --accent:#10b981; --accent-hover:#0c8a60; --accent-tint:#ecfdf5; --accent-text:#0c8a60;
+  --danger:#e0283f; --danger-tint:#fdecee;
+  --code-bg:#1b1f23;
+  --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:9999px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+  --sh-card:0 10px 6px rgba(0,0,0,.02),0 4px 4px rgba(0,0,0,.03),0 1px 2px rgba(0,0,0,.04);
+  --font:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0e1113; --surface:#151a1e; --surface-2:#1b2226;
+  --line:#263038; --line-soft:#1f272c;
+  --ink:#e8ecef; --ink-soft:#c9d1d9; --muted:#8b98a5;
+  --accent:#34d399; --accent-hover:#6ee7b7; --accent-tint:#0f2a22; --accent-text:#5eead4;
+  --danger:#f87171; --danger-tint:#2a1416;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+
+.shell{display:flex; height:100vh; overflow:hidden}
+
+/* ---------------- 侧栏 ---------------- */
+.sidebar{
+  width:272px; flex:none; display:flex; flex-direction:column; gap:var(--s4);
+  padding:var(--s6) var(--s5); background:var(--surface);
+  border-right:1px solid var(--line); overflow-y:auto;
+}
+.brand{display:flex; gap:var(--s3); align-items:center; margin-bottom:var(--s2)}
+.brand-mark{
+  width:38px; height:38px; flex:none; border-radius:11px;
+  background:linear-gradient(140deg,var(--accent),#0ea5e9);
+  color:#fff; font-weight:800; font-size:13px; letter-spacing:.5px;
+  display:grid; place-items:center;
+}
+.brand h1{font-size:14px; font-weight:700; letter-spacing:.2px}
+.brand p{font-size:12px; color:var(--muted)}
+
+.panel{display:flex; flex-direction:column; gap:var(--s2)}
+.panel-head{font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.6px}
+.label{font-size:12px; font-weight:600; color:var(--muted)}
+
+.select{
+  width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:var(--r-sm);
+  background:var(--surface-2); appearance:none; font-size:13px;
+}
+.meta{font-size:12px; color:var(--muted); line-height:1.5}
+
+.row{display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-top:var(--s2)}
+.row output{font-family:var(--mono); font-size:12px; color:var(--accent-text); font-weight:600}
+
+input[type=range]{
+  -webkit-appearance:none; width:100%; height:4px; border-radius:99px;
+  background:var(--line); outline:none; margin:6px 0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:14px; height:14px; border-radius:50%;
+  background:var(--accent); border:2px solid var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.2);
+  cursor:pointer;
+}
+
+.seg{display:flex; gap:4px; background:var(--surface-2); padding:3px; border-radius:var(--r-sm); border:1px solid var(--line)}
+.seg button{
+  flex:1; border:0; background:transparent; padding:6px 0; border-radius:6px;
+  font-size:12px; cursor:pointer; color:var(--muted);
+}
+.seg button.on{background:var(--surface); color:var(--ink); box-shadow:var(--sh-card); font-weight:600}
+
+.spacer{flex:1}
+.ghost{
+  border:1px solid var(--line); background:transparent; color:var(--ink-soft);
+  padding:8px 12px; border-radius:var(--r-sm); cursor:pointer; font-size:13px;
+}
+.ghost:hover{background:var(--surface-2)}
+.primary{
+  border:0; background:var(--accent); color:#fff; font-weight:600;
+  padding:9px 18px; border-radius:var(--r-sm); cursor:pointer;
+}
+.primary:hover{background:var(--accent-hover)}
+.primary:disabled{opacity:.5; cursor:not-allowed}
+
+/* ---------------- 主区 ---------------- */
+.main{flex:1; display:flex; flex-direction:column; min-width:0}
+.topbar{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:var(--s4) var(--s6); border-bottom:1px solid var(--line); background:var(--surface);
+}
+.topbar h2{font-size:16px; font-weight:700}
+.chip{
+  font-size:12px; padding:5px 10px; border-radius:var(--r-pill);
+  background:var(--accent-tint); color:var(--accent-text); border:1px solid var(--line);
+  font-family:var(--mono);
+}
+
+.transcript{flex:1; overflow-y:auto; padding:var(--s6); display:flex; flex-direction:column; gap:var(--s4)}
+.empty{max-width:560px; margin:auto; text-align:center; color:var(--muted)}
+.empty h3{font-size:18px; color:var(--ink); margin-bottom:var(--s2)}
+.empty p{font-size:14px; margin-bottom:var(--s4)}
+.chips{display:flex; gap:var(--s2); justify-content:center; flex-wrap:wrap}
+.chip-btn{
+  border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
+  padding:7px 12px; border-radius:var(--r-pill); font-size:13px; cursor:pointer;
+}
+.chip-btn:hover{border-color:var(--accent); color:var(--accent-text)}
+
+.msg{display:flex; flex-direction:column; gap:6px; max-width:820px}
+.msg.user{align-self:flex-end; align-items:flex-end}
+.bubble{
+  padding:var(--s3) var(--s4); border-radius:var(--r-md); border:1px solid var(--line);
+  background:var(--surface); box-shadow:var(--sh-card); white-space:pre-wrap; word-break:break-word;
+}
+.msg.user .bubble{background:var(--accent-tint); border-color:transparent}
+.msg.assistant .bubble{background:var(--surface)}
+.role{font-size:11px; color:var(--muted); letter-spacing:.5px}
+.stats{font-size:11px; color:var(--muted); font-family:var(--mono)}
+.caret::after{
+  content:"▍"; color:var(--accent); animation:blink 1s steps(2,start) infinite; margin-left:2px;
+}
+@keyframes blink{to{visibility:hidden}}
+.err{color:var(--danger); background:var(--danger-tint); border-color:transparent}
+
+/* ---------------- 输入区 ---------------- */
+.composer{
+  display:flex; gap:var(--s3); align-items:flex-end;
+  padding:var(--s4) var(--s6); border-top:1px solid var(--line); background:var(--surface);
+}
+.composer textarea{
+  flex:1; resize:none; padding:11px 13px; border-radius:var(--r-md);
+  border:1px solid var(--line); background:var(--surface-2); outline:none; line-height:1.5;
+}
+.composer textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-tint)}
+.composer-actions{display:flex; gap:var(--s2)}
+
+@media (max-width:820px){
+  .shell{flex-direction:column}
+  .sidebar{width:100%; border-right:0; border-bottom:1px solid var(--line)}
+}

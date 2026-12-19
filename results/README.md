@@ -1,0 +1,78 @@
+# results/ 说明
+
+这里是**精选的历史产物**，不是原仓库 `runs/` 的整目录复制。原始报告、日志、CSV 保留当时的
+目录名与绝对路径（`/mnt/models/LLMs-Zero-to-Hero/...`）；新的复现命令使用 `results/` 下的路径。
+`results/` 中的模型输出/评测文本为实验证据，部分含复读、事实错误或旧身份模板，不代表真实观点。
+
+## 1. 目录
+
+| 路径 | 内容 | 来源（原仓库） |
+|---|---|---|
+| `figures/pretrain_6l_full.png` | 6L 全量训练/验证曲线（含 3 次重启） | `runs/loss_final_305k.png`，**已用新脚本重绘** |
+| `figures/pretrain_6l_12l_16l_full.png` | 6L/12L/16L 全量对比 | `runs/pretrain_6l_12l_16l_full.png`，**已重绘** |
+| `figures/pretrain_12l_vs_6l.png` | 12L 2h pilot vs 6L 同 token/同墙钟 | `runs/pretrain_12l_vs_6l.png`，**已重绘** |
+| `figures/pretrain_6l_12l_16l_8h.png` | 16L 8h pilot 历史快照（标题为原品牌） | `runs/pretrain_6l_12l_16l.png` |
+| `reports/pretrain_16l_full_report.md` | 6L/12L/16L 汇总表与结论 | 由 `scripts/compare_pretrain_runs.py` 从日志重生成 |
+| `reports/pretrain_12l_pilot_report.md` | 12L 2h 对比报告 | 由 `scripts/compare_12l_pilot.py` 重生成 |
+| `reports/pretrain_16l_pilot_report.md` | 16L 8h pilot 报告（历史） | `runs/pretrain_16l_pilot_report.md` |
+| `reports/sft_v2_summary.md` | SFT v2 重训记录与结论 | `runs/sft_v2_summary.md` |
+| `reports/sft_penalty_summary.md` | v1 推理侧 penalty/eos 扫描与 A/B | `runs/sft_penalty_summary.md` |
+| `reports/sft_penalty_ab_report.md` / `_gen_report.md` | penalty A/B 汇总 | `runs/sft_penalty_ab*_report.md` |
+| `eval/sft-v1-38/` | SFT v1 / 旧SFT / 6L base，38 题轮 | `runs/sft_eval_full/` |
+| `eval/sft-v1-160/` | SFT v1 / 旧SFT / 6L base，160 题轮 | `runs/sft_eval_v2_160/`（“v2”是题集 v2，不是 SFT v2） |
+| `eval/sft-v2-auto/` | SFT v2 自动评测（无盲评） | `runs/sftv2_baseline/` |
+| `eval/sft-v3-160/` | 16L-SFT-v3 / 6L-SFT-v1 / 16L-base | `runs/sft_v3_eval_160/` |
+| `logs/pretrain_6l.log` | 6L 全量原始训练日志 | `checkpoints_full_1x/train.log` |
+| `logs/pretrain_12l.log` | 12L pilot 原始训练日志 | `checkpoints_12l_pilot/train.log` |
+| `logs/pretrain_16l.log` | 16L 8h pilot + 续训日志 | `checkpoints_16l_pilot/train.log` |
+| `logs/gpu_6l.csv` | 6L 训练期间 GPU 采样 | `runs/gpu_checkpoints_full_1x.csv` |
+| `logs/pretrain_*_eval.log` | 6L/12L/16L 独立复评与生成样例 | `runs/pretrain_*_eval.log` |
+| `logs/sft_v3_train.log` | SFT v3 训练日志 | `runs/sft_v3_train.log` |
+| `logs/sft_v3_eval_160.log` | SFT v3 160 题评测日志 | `runs/sft_v3_eval_160.log` |
+| `logs/sft_v3_probe.log` | SFT v3 50 步探针 | `runs/sft_v3_probe.log` |
+| `data/sft_v4_data_inventory.csv` | v4 数据清单/目标 | `runs/sft_v4_data_inventory.csv` |
+| `data/sft_v4_error_taxonomy.csv` | v3 错误分类 | `runs/sft_v4_error_taxonomy.csv` |
+
+> 历史报告中的部分表述（例如 SFT v2 的 epoch 估算、6L 的 Xid/时长、16L 的 72.2h 拆解）
+> 已被 `docs/` 修正；以 `docs/` 和本目录 §4 的口径为准。
+
+未纳入：`web_qr_tailscale.png`（可能含内网访问入口）、含 GPU UUID 的 `nvlink_probe_hot.log`、
+`loss_curve_checkpoints_full_1x.png`（只到 step 125,600/302,500，已过时）、
+`review.md`（AI 评判员长文本，最终报告已汇总）、`checkpoints*`、`cache`、原始数据。
+
+## 2. 各 eval 目录内容
+
+- `outputs.csv`：每条 prompt × 模型的原始输出 + 自动指标（`rep4`、`echo`、`stop_hit`、`chars`、`tps`）。
+- `report.md`：自动指标汇总（按模型/类别）。
+- `scoring.csv`：未盲的评分模板（列名与 `scoring_blind.csv` 不同，注意别混）。
+- `scoring_blind.csv`：A/B/C 匿名盲评表；`blind_mapping.json` 是槽位→模型映射。
+- `final_report.md`：原实验的盲评汇总/结论（历史文本）；v3 的 A/B 可由新 `score_sft.py` 复算。
+
+> `sft-v1-160/final_report.md` 的模型名是 `新SFT / 旧SFT / 基座`；`sft-v3-160/final_report.md`
+> 的模型名是 `16L-SFT-v3 / 6L-SFT-v1 / 16L-base`。不要把两轮的绝对分横向比较。
+
+## 3. 重算/重绘
+
+```bash
+# 图 + 报告（需要 matplotlib；此仓库 requirements 已含）
+python scripts/plot_pretrain_curve.py
+python scripts/compare_pretrain_runs.py
+python scripts/compare_12l_pilot.py
+
+# 盲评重算（不覆盖历史 final_report 的话先复制目录）
+cp -r results/eval/sft-v3-160 /tmp/sft-v3-160
+python scripts/score_sft.py --analyze /tmp/sft-v3-160 \
+  --pair "16L-SFT-v3,6L-SFT-v1" --pair "16L-SFT-v3,16L-base" --pair "6L-SFT-v1,16L-base"
+```
+
+`score_sft.py` 的 `--boot-seed` 默认 0，可复现原报告的 95% CI（v3 的 82.5%：76.9–87.5）。
+
+## 4. 日志口径提示
+
+- 6L 的 `train.log` 是 3 次 SIGTERM 重启后串起来的；`completion` 行里的 116.6 分钟/319M token
+  只是最后一段（292k–305k），不是整轮。整轮 token 数按 305k×24,576 计。
+- 6L 首次启动是 302,500 步；172k 后重启才改成 305,000。
+- 16L 日志含 8h pilot（37k）+ 续训（268k）两段；纯训练 67.65h。
+- SFT v1 没有训练日志；v2 的训练耗时/显存来自总结报告，没有原始日志。
+- 独立复评的 “960 样本” 是 960 个 512-token 窗口（491,520 token），不是 960 条对话。
+- 训练 eval 是 1,200 个窗口；与独立复评是同一 val split、不同子样本。

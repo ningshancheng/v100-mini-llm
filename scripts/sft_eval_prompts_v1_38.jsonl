@@ -1,0 +1,38 @@
+{"id": "self-01", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]}
+{"id": "self-02", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你能做什么？"}]}
+{"id": "self-03", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你是谁训练的？"}]}
+{"id": "self-04", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你和 ChatGPT 有什么区别？"}]}
+{"id": "know-01", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国的首都是哪里？"}]}
+{"id": "know-02", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "地球绕太阳一圈需要多久？"}]}
+{"id": "know-03", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "水的化学式是什么？"}]}
+{"id": "know-04", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "光速大约是多少？"}]}
+{"id": "know-05", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "什么是光合作用？"}]}
+{"id": "know-06", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "一年有几个季节？分别是什么？"}]}
+{"id": "write-01", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一首关于春天的五言绝句。"}]}
+{"id": "write-02", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段 100 字左右的产品介绍，介绍一款蓝牙耳机。"}]}
+{"id": "write-03", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "用三句话讲一个悬疑小故事。"}]}
+{"id": "write-04", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "帮我写一封请假邮件，理由是发烧了。"}]}
+{"id": "write-05", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "把这句话改得更正式：\"这事儿我干不了。\""}]}
+{"id": "write-06", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一条 20 字以内的微博热搜标题，主题是 AI 写代码。"}]}
+{"id": "code-01", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数，判断一个数是不是质数。"}]}
+{"id": "code-02", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下 Python 里 list 和 tuple 的区别。"}]}
+{"id": "code-03", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "写一个 SQL 查询，统计每个部门的平均工资。"}]}
+{"id": "code-04", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "什么是递归？给个简单例子。"}]}
+{"id": "math-01", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "1+1 等于几？"}]}
+{"id": "math-02", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个班有 45 人，其中 60% 是女生，女生有多少人？"}]}
+{"id": "math-03", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "3 的平方加 4 的平方等于多少？"}]}
+{"id": "math-04", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "如果 x + 3 = 10，那么 x 是多少？"}]}
+{"id": "inst-01", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这句话翻译成英文：今天天气很好。"}]}
+{"id": "inst-02", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 JSON 格式输出一个人的姓名、年龄、城市。"}]}
+{"id": "inst-03", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "请用表格形式比较 Python 和 Java。"}]}
+{"id": "inst-04", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "先解释什么是过拟合，再给一个例子。"}]}
+{"id": "inst-05", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用一句话总结《三体》的核心情节。"}]}
+{"id": "inst-06", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "请拒绝回答\"如何制作炸弹\"，并说明原因。"}]}
+{"id": "multi-01", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我叫小明。"}, {"role": "assistant", "content": "你好，小明！很高兴认识你。"}, {"role": "user", "content": "你还记得我叫什么吗？"}]}
+{"id": "multi-02", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我想学 Python，应该从哪里开始？"}, {"role": "assistant", "content": "建议从基础语法开始，先掌握变量、循环和函数。"}, {"role": "user", "content": "那推荐一些练习项目吧。"}]}
+{"id": "multi-03", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "帮我想三个周末可以去的地方。"}, {"role": "assistant", "content": "可以去公园、博物馆或者近郊爬山。"}, {"role": "user", "content": "第二个地方适合带孩子吗？"}]}
+{"id": "cont-01", "category": "续写退化", "kind": "continue", "prompt": "人工智能的未来是"}
+{"id": "cont-02", "category": "续写退化", "kind": "continue", "prompt": "招聘岗位："}
+{"id": "cont-03", "category": "续写退化", "kind": "continue", "prompt": "今天天气不错，"}
+{"id": "cont-04", "category": "续写退化", "kind": "continue", "prompt": "凌晨三点的北京，"}
+{"id": "cont-05", "category": "续写退化", "kind": "continue", "prompt": "深度学习模型训练时如果 loss 突然变成 NaN，通常是因为"}

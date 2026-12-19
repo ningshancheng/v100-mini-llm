@@ -1,0 +1,125 @@
+=== 2026-12-14T13:14:51Z 12L pilot: out=checkpoints_12l_pilot layers=12 bs=8 accum=3 max_steps=305000 stop_step=10000 resume=0 基线 Xid=0 ===
+[W1214 13:14:55.621857661 CUDAAllocatorConfig.h:28] Warning: expandable_segments not supported on this platform (function operator())
+[W1214 13:14:55.818428863 CUDAAllocatorConfig.h:28] Warning: expandable_segments not supported on this platform (function operator())
+========================================================================
+设备      : 2 × Tesla V100-SXM2-16GB
+参数量    : 318.4M | block=512
+数据      : train 14,203,828 样本 / val 289,874 样本
+每步 token: 24,576 (= 8 × 3 × 2 × 512)
+精度      : fp16 | lr=0.0006 | warmup=2000
+========================================================================
+step    100/305000 | loss 10.8325 | lr 3.00e-05 | 34,194 tok/s | 719 ms/step
+step    200/305000 | loss 8.6078 | lr 6.00e-05 | 34,561 tok/s | 711 ms/step
+step    300/305000 | loss 7.7969 | lr 9.00e-05 | 34,583 tok/s | 711 ms/step
+step    400/305000 | loss 7.5218 | lr 1.20e-04 | 34,578 tok/s | 711 ms/step
+step    500/305000 | loss 7.2636 | lr 1.50e-04 | 34,543 tok/s | 711 ms/step
+step    600/305000 | loss 7.0517 | lr 1.80e-04 | 34,582 tok/s | 711 ms/step
+step    700/305000 | loss 6.8799 | lr 2.10e-04 | 34,583 tok/s | 711 ms/step
+step    800/305000 | loss 6.7354 | lr 2.40e-04 | 34,576 tok/s | 711 ms/step
+step    900/305000 | loss 6.5704 | lr 2.70e-04 | 34,545 tok/s | 711 ms/step
+step   1000/305000 | loss 6.4063 | lr 3.00e-04 | 34,529 tok/s | 712 ms/step
+step   1100/305000 | loss 6.2930 | lr 3.30e-04 | 34,562 tok/s | 711 ms/step
+step   1200/305000 | loss 6.1506 | lr 3.60e-04 | 34,535 tok/s | 712 ms/step
+step   1300/305000 | loss 6.0703 | lr 3.90e-04 | 34,508 tok/s | 712 ms/step
+step   1400/305000 | loss 5.9302 | lr 4.20e-04 | 34,542 tok/s | 711 ms/step
+step   1500/305000 | loss 5.8312 | lr 4.50e-04 | 34,550 tok/s | 711 ms/step
+step   1600/305000 | loss 5.7109 | lr 4.80e-04 | 34,509 tok/s | 712 ms/step
+step   1700/305000 | loss 5.6399 | lr 5.10e-04 | 34,518 tok/s | 712 ms/step
+step   1800/305000 | loss 5.5467 | lr 5.40e-04 | 34,532 tok/s | 712 ms/step
+step   1900/305000 | loss 5.4544 | lr 5.70e-04 | 34,499 tok/s | 712 ms/step
+step   2000/305000 | loss 5.3692 | lr 6.00e-04 | 34,487 tok/s | 713 ms/step
+  [eval] step 2000 val_loss 5.2518
+  [save] checkpoints_12l_pilot/ckpt_step2000.pt
+step   2100/305000 | loss 5.2767 | lr 6.00e-04 | 34,496 tok/s | 712 ms/step
+step   2200/305000 | loss 5.1659 | lr 6.00e-04 | 34,515 tok/s | 712 ms/step
+step   2300/305000 | loss 5.0647 | lr 6.00e-04 | 34,505 tok/s | 712 ms/step
+step   2400/305000 | loss 4.9914 | lr 6.00e-04 | 34,440 tok/s | 714 ms/step
+step   2500/305000 | loss 4.9269 | lr 6.00e-04 | 34,496 tok/s | 712 ms/step
+step   2600/305000 | loss 4.8637 | lr 6.00e-04 | 34,464 tok/s | 713 ms/step
+step   2700/305000 | loss 4.8290 | lr 6.00e-04 | 34,447 tok/s | 713 ms/step
+step   2800/305000 | loss 4.7747 | lr 6.00e-04 | 34,458 tok/s | 713 ms/step
+step   2900/305000 | loss 4.7364 | lr 6.00e-04 | 34,469 tok/s | 713 ms/step
+step   3000/305000 | loss 4.7110 | lr 6.00e-04 | 34,479 tok/s | 713 ms/step
+step   3100/305000 | loss 4.6551 | lr 6.00e-04 | 34,477 tok/s | 713 ms/step
+step   3200/305000 | loss 4.6547 | lr 6.00e-04 | 34,466 tok/s | 713 ms/step
+step   3300/305000 | loss 4.5936 | lr 6.00e-04 | 34,482 tok/s | 713 ms/step
+step   3400/305000 | loss 4.5759 | lr 6.00e-04 | 34,476 tok/s | 713 ms/step
+step   3500/305000 | loss 4.5609 | lr 6.00e-04 | 34,503 tok/s | 712 ms/step
+step   3600/305000 | loss 4.5400 | lr 6.00e-04 | 34,497 tok/s | 712 ms/step
+step   3700/305000 | loss 4.5350 | lr 6.00e-04 | 34,481 tok/s | 713 ms/step
+step   3800/305000 | loss 4.4843 | lr 6.00e-04 | 34,487 tok/s | 713 ms/step
+step   3900/305000 | loss 4.4719 | lr 6.00e-04 | 34,487 tok/s | 713 ms/step
+step   4000/305000 | loss 4.4790 | lr 6.00e-04 | 34,483 tok/s | 713 ms/step
+  [eval] step 4000 val_loss 4.3888
+  [save] checkpoints_12l_pilot/ckpt_step4000.pt
+step   4100/305000 | loss 4.4509 | lr 6.00e-04 | 34,517 tok/s | 712 ms/step
+step   4200/305000 | loss 4.4384 | lr 6.00e-04 | 34,481 tok/s | 713 ms/step
+step   4300/305000 | loss 4.4120 | lr 6.00e-04 | 34,490 tok/s | 713 ms/step
+step   4400/305000 | loss 4.3871 | lr 6.00e-04 | 34,481 tok/s | 713 ms/step
+step   4500/305000 | loss 4.3787 | lr 6.00e-04 | 34,502 tok/s | 712 ms/step
+step   4600/305000 | loss 4.3755 | lr 6.00e-04 | 34,479 tok/s | 713 ms/step
+step   4700/305000 | loss 4.3402 | lr 6.00e-04 | 34,486 tok/s | 713 ms/step
+step   4800/305000 | loss 4.3496 | lr 6.00e-04 | 34,466 tok/s | 713 ms/step
+step   4900/305000 | loss 4.3428 | lr 6.00e-04 | 34,421 tok/s | 714 ms/step
+step   5000/305000 | loss 4.3131 | lr 6.00e-04 | 34,477 tok/s | 713 ms/step
+step   5100/305000 | loss 4.3056 | lr 6.00e-04 | 34,485 tok/s | 713 ms/step
+step   5200/305000 | loss 4.3062 | lr 6.00e-04 | 34,464 tok/s | 713 ms/step
+step   5300/305000 | loss 4.2898 | lr 6.00e-04 | 34,458 tok/s | 713 ms/step
+step   5400/305000 | loss 4.2827 | lr 6.00e-04 | 34,485 tok/s | 713 ms/step
+step   5500/305000 | loss 4.2602 | lr 6.00e-04 | 34,483 tok/s | 713 ms/step
+step   5600/305000 | loss 4.2391 | lr 6.00e-04 | 34,467 tok/s | 713 ms/step
+step   5700/305000 | loss 4.2560 | lr 6.00e-04 | 34,433 tok/s | 714 ms/step
+step   5800/305000 | loss 4.2027 | lr 6.00e-04 | 34,479 tok/s | 713 ms/step
+step   5900/305000 | loss 4.2199 | lr 6.00e-04 | 34,468 tok/s | 713 ms/step
+step   6000/305000 | loss 4.2321 | lr 6.00e-04 | 34,459 tok/s | 713 ms/step
+  [eval] step 6000 val_loss 4.1497
+  [save] checkpoints_12l_pilot/ckpt_step6000.pt
+step   6100/305000 | loss 4.2417 | lr 6.00e-04 | 34,494 tok/s | 712 ms/step
+step   6200/305000 | loss 4.2126 | lr 6.00e-04 | 34,523 tok/s | 712 ms/step
+step   6300/305000 | loss 4.1970 | lr 6.00e-04 | 34,479 tok/s | 713 ms/step
+step   6400/305000 | loss 4.1629 | lr 6.00e-04 | 34,509 tok/s | 712 ms/step
+step   6500/305000 | loss 4.1596 | lr 6.00e-04 | 34,485 tok/s | 713 ms/step
+step   6600/305000 | loss 4.1978 | lr 6.00e-04 | 34,497 tok/s | 712 ms/step
+step   6700/305000 | loss 4.1700 | lr 6.00e-04 | 34,482 tok/s | 713 ms/step
+step   6800/305000 | loss 4.1777 | lr 6.00e-04 | 34,474 tok/s | 713 ms/step
+step   6900/305000 | loss 4.1627 | lr 6.00e-04 | 34,487 tok/s | 713 ms/step
+step   7000/305000 | loss 4.1622 | lr 6.00e-04 | 34,439 tok/s | 714 ms/step
+step   7100/305000 | loss 4.1475 | lr 6.00e-04 | 34,430 tok/s | 714 ms/step
+step   7200/305000 | loss 4.1454 | lr 6.00e-04 | 34,442 tok/s | 714 ms/step
+step   7300/305000 | loss 4.1079 | lr 6.00e-04 | 34,481 tok/s | 713 ms/step
+step   7400/305000 | loss 4.1311 | lr 6.00e-04 | 34,463 tok/s | 713 ms/step
+step   7500/305000 | loss 4.1037 | lr 6.00e-04 | 34,426 tok/s | 714 ms/step
+step   7600/305000 | loss 4.0996 | lr 5.99e-04 | 34,425 tok/s | 714 ms/step
+step   7700/305000 | loss 4.1121 | lr 5.99e-04 | 34,469 tok/s | 713 ms/step
+step   7800/305000 | loss 4.1228 | lr 5.99e-04 | 34,461 tok/s | 713 ms/step
+step   7900/305000 | loss 4.1115 | lr 5.99e-04 | 34,429 tok/s | 714 ms/step
+step   8000/305000 | loss 4.0990 | lr 5.99e-04 | 34,430 tok/s | 714 ms/step
+  [eval] step 8000 val_loss 4.0298
+  [save] checkpoints_12l_pilot/ckpt_step8000.pt
+step   8100/305000 | loss 4.0818 | lr 5.99e-04 | 34,490 tok/s | 713 ms/step
+step   8200/305000 | loss 4.0706 | lr 5.99e-04 | 34,474 tok/s | 713 ms/step
+step   8300/305000 | loss 4.0999 | lr 5.99e-04 | 34,473 tok/s | 713 ms/step
+step   8400/305000 | loss 4.0614 | lr 5.99e-04 | 34,537 tok/s | 712 ms/step
+step   8500/305000 | loss 4.0770 | lr 5.99e-04 | 34,471 tok/s | 713 ms/step
+step   8600/305000 | loss 4.0532 | lr 5.99e-04 | 34,495 tok/s | 712 ms/step
+step   8700/305000 | loss 4.0789 | lr 5.99e-04 | 34,497 tok/s | 712 ms/step
+step   8800/305000 | loss 4.0617 | lr 5.99e-04 | 34,504 tok/s | 712 ms/step
+step   8900/305000 | loss 4.0662 | lr 5.99e-04 | 34,476 tok/s | 713 ms/step
+step   9000/305000 | loss 4.0312 | lr 5.99e-04 | 34,535 tok/s | 712 ms/step
+step   9100/305000 | loss 4.0489 | lr 5.99e-04 | 34,483 tok/s | 713 ms/step
+step   9200/305000 | loss 4.0482 | lr 5.99e-04 | 34,490 tok/s | 713 ms/step
+step   9300/305000 | loss 4.0525 | lr 5.99e-04 | 34,494 tok/s | 712 ms/step
+step   9400/305000 | loss 4.0526 | lr 5.99e-04 | 34,528 tok/s | 712 ms/step
+step   9500/305000 | loss 4.0307 | lr 5.99e-04 | 34,504 tok/s | 712 ms/step
+step   9600/305000 | loss 4.0004 | lr 5.99e-04 | 34,451 tok/s | 713 ms/step
+step   9700/305000 | loss 4.0307 | lr 5.99e-04 | 34,514 tok/s | 712 ms/step
+step   9800/305000 | loss 4.0246 | lr 5.99e-04 | 34,516 tok/s | 712 ms/step
+step   9900/305000 | loss 4.0168 | lr 5.99e-04 | 34,453 tok/s | 713 ms/step
+step  10000/305000 | loss 4.0300 | lr 5.99e-04 | 34,476 tok/s | 713 ms/step
+  [eval] step 10000 val_loss 3.9576
+  [save] checkpoints_12l_pilot/ckpt_step10000.pt
+到达 --stop-step 10000，已存盘退出（可 --resume 续训）
+------------------------------------------------------------------------
+完成：10000 步 / 245,760,000 tokens | 纯训练 118.8 分钟 | 平均 34,488 tok/s | 显存峰值 13.44 GiB/卡
+整体 MFU ≈ 26.4%
+2026-12-14T15:16:53Z 训练退出 exit=0；Xid: 0 → 0

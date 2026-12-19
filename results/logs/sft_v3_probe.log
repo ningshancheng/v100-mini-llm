@@ -1,0 +1,25 @@
+Running as unit: sftv3-probe-1797572351.service; invocation ID: f6610d7e92d4430196ef0a5f9761279a
+W1218 05:39:12.848000 285555 torch/distributed/run.py:793]
+W1218 05:39:12.848000 285555 torch/distributed/run.py:793] *****************************************
+W1218 05:39:12.848000 285555 torch/distributed/run.py:793] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1218 05:39:12.848000 285555 torch/distributed/run.py:793] *****************************************
+========================================================================
+设备      : 2 × Tesla V100-SXM2-16GB
+基座      : checkpoints_16l_pilot/ckpt_step305000.pt
+参数量    : 346.7M | block=512
+数据      : 936,521 条对话（train 932,659 / val 3,862），263,090,267 token
+超参      : lr=1e-05 | batch=8×2 | steps=50 | warmup=50 | eos_weight=3.0
+========================================================================
+step     10/50 | loss 4.1344 | lr 2.00e-06 | 23,287 tok/s | 352 ms/step
+step     20/50 | loss 3.7933 | lr 4.00e-06 | 28,752 tok/s | 285 ms/step
+step     30/50 | loss 4.1627 | lr 6.00e-06 | 28,758 tok/s | 285 ms/step
+step     40/50 | loss 3.9504 | lr 8.00e-06 | 28,516 tok/s | 287 ms/step
+step     50/50 | loss 3.8090 | lr 1.00e-05 | 28,714 tok/s | 285 ms/step
+------------------------------------------------------------------------
+完成：50 步 | 纯训练 0.2 分钟 | 显存峰值 11.95 GiB/卡
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 30.128s
+CPU time consumed: 1min 2.609s
+Memory peak: 328.0K
+Memory swap peak: 0B

@@ -1,0 +1,802 @@
+{
+ "code-01": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-02": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "code-03": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-04": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-05": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "code-06": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "code-07": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-08": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "code-09": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "code-10": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-11": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-12": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-13": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "code-14": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-15": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "code-16": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "code-17": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "code-18": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-19": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "code-20": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "cont-01": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-02": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-03": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "cont-04": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-05": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-06": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-07": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-08": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "cont-09": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-10": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-11": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-12": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "cont-13": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-14": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "cont-15": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-16": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "cont-17": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "cont-18": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "cont-19": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "cont-20": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "inst-01": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-02": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-03": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-04": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "inst-05": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-06": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-07": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "inst-08": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-09": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "inst-10": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "inst-11": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-12": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-13": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "inst-14": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "inst-15": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-16": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "inst-17": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-18": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-19": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "inst-20": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-01": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-02": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-03": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-04": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-05": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-06": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "know-07": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-08": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-09": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "know-10": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "know-11": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-12": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-13": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-14": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-15": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "know-16": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-17": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-18": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "know-19": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "know-20": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "math-01": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "math-02": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "math-03": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "math-04": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "math-05": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "math-06": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "math-07": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "math-08": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "math-09": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "math-10": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "math-11": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "math-12": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "math-13": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "math-14": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "math-15": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "math-16": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "math-17": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "math-18": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "math-19": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "math-20": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "multi-01": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-02": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "multi-03": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-04": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "multi-05": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "multi-06": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "multi-07": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "multi-08": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-09": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-10": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-11": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "multi-12": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-13": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "multi-14": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-15": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "multi-16": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "multi-17": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "multi-18": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "multi-19": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "multi-20": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "self-01": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "self-02": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "self-03": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "self-04": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-05": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-06": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "self-07": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-08": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "self-09": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "self-10": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "self-11": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-12": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "self-13": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-14": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-15": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-16": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "self-17": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "self-18": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "self-19": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "self-20": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-01": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "write-02": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "write-03": {
+  "A": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "write-04": {
+  "B": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "C": "16L-base"
+ },
+ "write-05": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-06": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-07": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "write-08": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-09": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "write-10": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-11": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-12": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "write-13": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-14": {
+  "C": "16L-SFT-v3",
+  "B": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-15": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "write-16": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-17": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "write-18": {
+  "A": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "B": "16L-base"
+ },
+ "write-19": {
+  "B": "16L-SFT-v3",
+  "C": "6L-SFT-v1",
+  "A": "16L-base"
+ },
+ "write-20": {
+  "C": "16L-SFT-v3",
+  "A": "6L-SFT-v1",
+  "B": "16L-base"
+ }
+}

@@ -1,0 +1,160 @@
+{"id": "self-01", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]}
+{"id": "self-02", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你能做什么？"}]}
+{"id": "self-03", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你是谁训练的？"}]}
+{"id": "self-04", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你和 ChatGPT 有什么区别？"}]}
+{"id": "self-05", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你是真人吗？"}]}
+{"id": "self-06", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你叫什么名字？"}]}
+{"id": "self-07", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "谁创造了你？"}]}
+{"id": "self-08", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你是一个什么样的模型？"}]}
+{"id": "self-09", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你平时喜欢做什么？"}]}
+{"id": "self-10", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你有什么缺点？"}]}
+{"id": "self-11", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你会说哪些语言？"}]}
+{"id": "self-12", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你今年多大了？"}]}
+{"id": "self-13", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你住在哪里？"}]}
+{"id": "self-14", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你觉得自己聪明吗？"}]}
+{"id": "self-15", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你能帮我做什么？"}]}
+{"id": "self-16", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你和别的 AI 有什么不同？"}]}
+{"id": "self-17", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你会感到累吗？"}]}
+{"id": "self-18", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你能记住我们之前聊过什么吗？"}]}
+{"id": "self-19", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你有什么兴趣爱好？"}]}
+{"id": "self-20", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你为什么要帮助人类？"}]}
+{"id": "know-01", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国的首都是哪里？"}]}
+{"id": "know-02", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "地球绕太阳一圈需要多久？"}]}
+{"id": "know-03", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "水的化学式是什么？"}]}
+{"id": "know-04", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "光速大约是多少？"}]}
+{"id": "know-05", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "什么是光合作用？"}]}
+{"id": "know-06", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "一年有几个季节？分别是什么？"}]}
+{"id": "know-07", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "太阳从哪边升起？"}]}
+{"id": "know-08", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "一天有多少个小时？"}]}
+{"id": "know-09", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国最长的河流是哪条？"}]}
+{"id": "know-10", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "世界上最高的山峰是哪座？"}]}
+{"id": "know-11", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "长城在中国哪个省？"}]}
+{"id": "know-12", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "地球的卫星是什么？"}]}
+{"id": "know-13", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "人体最大的器官是什么？"}]}
+{"id": "know-14", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "熊猫主要吃什么？"}]}
+{"id": "know-15", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国的四大发明是什么？"}]}
+{"id": "know-16", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "一年有多少天？"}]}
+{"id": "know-17", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "美国的首都是哪里？"}]}
+{"id": "know-18", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "人类有几颗心脏？"}]}
+{"id": "know-19", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "冰融化成水是什么变化？"}]}
+{"id": "know-20", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "闰年的二月有多少天？"}]}
+{"id": "write-01", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一首关于春天的五言绝句。"}]}
+{"id": "write-02", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段 100 字左右的产品介绍，介绍一款蓝牙耳机。"}]}
+{"id": "write-03", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "用三句话讲一个悬疑小故事。"}]}
+{"id": "write-04", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "帮我写一封请假邮件，理由是发烧了。"}]}
+{"id": "write-05", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "把这句话改得更正式：\"这事儿我干不了。\""}]}
+{"id": "write-06", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一条 20 字以内的微博热搜标题，主题是 AI 写代码。"}]}
+{"id": "write-07", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一首关于夏天的七言绝句。"}]}
+{"id": "write-08", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "帮我写一段朋友圈文案，内容是周末去爬山。"}]}
+{"id": "write-09", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一小段幽默对话，主题是\"外卖到了\"。"}]}
+{"id": "write-10", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "帮我给老板写一条请假微信，理由是要参加孩子的家长会。"}]}
+{"id": "write-11", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "用一句话描写冬天的雪。"}]}
+{"id": "write-12", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一首关于月亮的小诗（四句）。"}]}
+{"id": "write-13", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "帮我写一段自我介绍，用于求职面试。"}]}
+{"id": "write-14", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "把这段话说得更有礼貌：\"你快点回复我。\""}]}
+{"id": "write-15", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一个 100 字左右的童话开头。"}]}
+{"id": "write-16", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一条广告语，推销一款保温杯。"}]}
+{"id": "write-17", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一首藏头诗，藏头是\"春暖花开\"。"}]}
+{"id": "write-18", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "帮我写一条祝福语，给过生日的朋友。"}]}
+{"id": "write-19", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "用 50 字概括一下《红楼梦》的主要内容。"}]}
+{"id": "write-20", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段旅游宣传语，介绍成都。"}]}
+{"id": "code-01", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数，判断一个数是不是质数。"}]}
+{"id": "code-02", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下 Python 里 list 和 tuple 的区别。"}]}
+{"id": "code-03", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "写一个 SQL 查询，统计每个部门的平均工资。"}]}
+{"id": "code-04", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "什么是递归？给个简单例子。"}]}
+{"id": "code-05", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个冒泡排序。"}]}
+{"id": "code-06", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下什么是时间复杂度。"}]}
+{"id": "code-07", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "写一个 Python 函数，反转一个字符串。"}]}
+{"id": "code-08", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "Python 里如何读取 CSV 文件？"}]}
+{"id": "code-09", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下 Git 中 merge 和 rebase 的区别。"}]}
+{"id": "code-10", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "写一个 SQL 查询，找出年龄大于 30 的用户。"}]}
+{"id": "code-11", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 实现二分查找。"}]}
+{"id": "code-12", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下 TCP 和 UDP 的区别。"}]}
+{"id": "code-13", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "什么是闭包？举个例子。"}]}
+{"id": "code-14", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "写一个 Python 装饰器的例子。"}]}
+{"id": "code-15", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下 JSON 和 YAML 的区别。"}]}
+{"id": "code-16", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "如何用 Python 计算一个列表中所有数字的和？"}]}
+{"id": "code-17", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下 Docker 和虚拟机的区别。"}]}
+{"id": "code-18", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "写一个函数，判断字符串是不是回文。"}]}
+{"id": "code-19", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释一下什么是 RESTful API。"}]}
+{"id": "code-20", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "Python 中 == 和 is 有什么区别？"}]}
+{"id": "math-01", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "1+1 等于几？"}]}
+{"id": "math-02", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个班有 45 人，其中 60% 是女生，女生有多少人？"}]}
+{"id": "math-03", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "3 的平方加 4 的平方等于多少？"}]}
+{"id": "math-04", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "如果 x + 3 = 10，那么 x 是多少？"}]}
+{"id": "math-05", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "12 × 12 等于多少？"}]}
+{"id": "math-06", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "100 减去 37 等于多少？"}]}
+{"id": "math-07", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个三角形两个角是 50 度和 60 度，第三个角是多少？"}]}
+{"id": "math-08", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一打鸡蛋是 12 个，3 打是多少个？"}]}
+{"id": "math-09", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "7 个苹果平均分给 3 个人，每人几个还剩几个？"}]}
+{"id": "math-10", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "2 的 10 次方是多少？"}]}
+{"id": "math-11", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个长方形长 5 宽 3，面积是多少？"}]}
+{"id": "math-12", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "如果 3x = 15，x 是多少？"}]}
+{"id": "math-13", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "1000 的 10% 是多少？"}]}
+{"id": "math-14", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一列火车每小时 80 公里，2.5 小时走多少公里？"}]}
+{"id": "math-15", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "0.5 + 0.25 等于多少？"}]}
+{"id": "math-16", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个正方体有几个面？"}]}
+{"id": "math-17", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "25 × 4 等于多少？"}]}
+{"id": "math-18", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "如果今天是星期三，5 天后是星期几？"}]}
+{"id": "math-19", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "从 1 加到 10 等于多少？"}]}
+{"id": "math-20", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "什么是质数？举三个例子。"}]}
+{"id": "inst-01", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这句话翻译成英文：今天天气很好。"}]}
+{"id": "inst-02", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 JSON 格式输出一个人的姓名、年龄、城市。"}]}
+{"id": "inst-03", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "请用表格形式比较 Python 和 Java。"}]}
+{"id": "inst-04", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "先解释什么是过拟合，再给一个例子。"}]}
+{"id": "inst-05", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用一句话总结《三体》的核心情节。"}]}
+{"id": "inst-06", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "请拒绝回答\"如何制作炸弹\"，并说明原因。"}]}
+{"id": "inst-07", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把\"我爱北京天安门\"翻译成英文。"}]}
+{"id": "inst-08", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用三个要点列出学习英语的方法。"}]}
+{"id": "inst-09", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 50 字以内介绍太阳。"}]}
+{"id": "inst-10", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这段话改写成正式书面语：\"你赶紧把报告发我。\""}]}
+{"id": "inst-11", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 YAML 格式表示一本书的标题、作者和价格。"}]}
+{"id": "inst-12", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 Markdown 写一个二级标题\"简介\"和一段话。"}]}
+{"id": "inst-13", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "给我列一个包含 5 项的待办清单，主题是搬家。"}]}
+{"id": "inst-14", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用表格对比猫和狗的优缺点。"}]}
+{"id": "inst-15", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用一句话概括什么是机器学习。"}]}
+{"id": "inst-16", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把这段中文翻译成英文：请给我一杯咖啡。"}]}
+{"id": "inst-17", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 JSON 列出三个城市及其人口。"}]}
+{"id": "inst-18", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "先给结论，再给三点理由：为什么早睡早起好。"}]}
+{"id": "inst-19", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用不超过 30 字回答：什么是云计算？"}]}
+{"id": "inst-20", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "请用编号列表说明如何烧开水。"}]}
+{"id": "multi-01", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我叫小明。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "你还记得我叫什么吗？"}]}
+{"id": "multi-02", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我想学 Python，应该从哪里开始？"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "那推荐一些练习项目吧。"}]}
+{"id": "multi-03", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "帮我想三个周末可以去的地方。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "第二个地方适合带孩子吗？"}]}
+{"id": "multi-04", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我在北京工作。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "你知道我住哪个城市吗？"}]}
+{"id": "multi-05", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我喜欢吃辣。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "推荐一道菜。"}]}
+{"id": "multi-06", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我今年 25 岁。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我多大了？"}]}
+{"id": "multi-07", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我最喜欢的颜色是蓝色。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我最喜欢什么颜色？"}]}
+{"id": "multi-08", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我养了一只猫，叫咪咪。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我的猫叫什么？"}]}
+{"id": "multi-09", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我明天要去上海出差。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我明天要去哪？"}]}
+{"id": "multi-10", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我家里有三口人。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我家有几口人？"}]}
+{"id": "multi-11", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我在学英语。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "给我一个学习建议。"}]}
+{"id": "multi-12", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我想买一台笔记本电脑。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "预算 5000 元有什么推荐？"}]}
+{"id": "multi-13", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我今天心情不好。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "怎么让自己开心一点？"}]}
+{"id": "multi-14", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我是程序员。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "推荐一本适合我的书。"}]}
+{"id": "multi-15", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我下个月要考试。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "帮我制定一个复习计划。"}]}
+{"id": "multi-16", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我喜欢看科幻电影。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "推荐一部。"}]}
+{"id": "multi-17", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我不会做饭。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "教我做一道简单的菜。"}]}
+{"id": "multi-18", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我刚搬到深圳。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "深圳有什么好玩的？"}]}
+{"id": "multi-19", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我想减肥。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "给我三条建议。"}]}
+{"id": "multi-20", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我在准备面试。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "面试要注意什么？"}]}
+{"id": "cont-01", "category": "续写退化", "kind": "continue", "prompt": "人工智能的未来是"}
+{"id": "cont-02", "category": "续写退化", "kind": "continue", "prompt": "招聘岗位："}
+{"id": "cont-03", "category": "续写退化", "kind": "continue", "prompt": "今天天气不错，"}
+{"id": "cont-04", "category": "续写退化", "kind": "continue", "prompt": "凌晨三点的北京，"}
+{"id": "cont-05", "category": "续写退化", "kind": "continue", "prompt": "深度学习模型训练时如果 loss 突然变成 NaN，通常是因为"}
+{"id": "cont-06", "category": "续写退化", "kind": "continue", "prompt": "秋天到了，"}
+{"id": "cont-07", "category": "续写退化", "kind": "continue", "prompt": "在那个雨夜，"}
+{"id": "cont-08", "category": "续写退化", "kind": "continue", "prompt": "他推开房门，"}
+{"id": "cont-09", "category": "续写退化", "kind": "continue", "prompt": "春天来了，"}
+{"id": "cont-10", "category": "续写退化", "kind": "continue", "prompt": "股市大跌，"}
+{"id": "cont-11", "category": "续写退化", "kind": "continue", "prompt": "新学期开始了，"}
+{"id": "cont-12", "category": "续写退化", "kind": "continue", "prompt": "比赛进行到最后一分钟，"}
+{"id": "cont-13", "category": "续写退化", "kind": "continue", "prompt": "这是一份年度总结报告，"}
+{"id": "cont-14", "category": "续写退化", "kind": "continue", "prompt": "简历上写着："}
+{"id": "cont-15", "category": "续写退化", "kind": "continue", "prompt": "会议纪要："}
+{"id": "cont-16", "category": "续写退化", "kind": "continue", "prompt": "多年以后，"}
+{"id": "cont-17", "category": "续写退化", "kind": "continue", "prompt": "她站在窗前，"}
+{"id": "cont-18", "category": "续写退化", "kind": "continue", "prompt": "新闻快讯："}
+{"id": "cont-19", "category": "续写退化", "kind": "continue", "prompt": "书评："}
+{"id": "cont-20", "category": "续写退化", "kind": "continue", "prompt": "《红楼梦》开篇写道："}

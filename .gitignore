@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# 训练产物（权重、缓存、数据、运行时日志）
+/checkpoints*/
+/cache/
+/data/
+/runs/
+/src/input/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+
+# 运行时日志：只保留 results/logs/ 下用于复现报告的历史日志
+*.log
+!results/logs/*.log
+
+# 绘图/编辑器缓存
+.mplcache/
+.plotlibs/
+.DS_Store
+*.swp
+
+# 本地临时文件
+*.tmp

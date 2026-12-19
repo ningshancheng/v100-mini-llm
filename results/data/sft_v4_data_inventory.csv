@@ -1,0 +1,17 @@
+source,path_or_repo,license,raw_count,v3_used,v4_target,action,notes
+local synthetic,/mnt/models/data/sft_t2t_mini.jsonl,project-local,905718,856748,550000,clean+downsample,"身份命中 28,042 行已删；清理后本地 877,676 行；v4 再降采样/过滤至 55 万"
+COIG exam,/mnt/models/data/external_sft/COIG/exam_instructions.jsonl,Apache-2.0,63532,62188,63532,keep/upsample,中文考试题；事实/常识主力
+COIG human value part1,/mnt/models/data/external_sft/COIG/human_value_alignment_instructions_part1.json,Apache-2.0,3000,2998,3000,keep,中文价值对齐
+COIG human value part2,/mnt/models/data/external_sft/COIG/human_value_alignment_instructions_part2.json,Apache-2.0,19470,18803,19470,keep,实际为 exam schema；需按考试题映射
+COIG leetcode,/mnt/models/data/external_sft/COIG/leetcode_instructions.jsonl,Apache-2.0(上游部分 CC-BY-SA-4.0),11737,11737,2000,keep short/audit,82% >512 token（抽样），可用的约 2k；代码解释为主
+COIG CCMC,/mnt/models/data/external_sft/COIG/ccmc,Apache-2.0,13649,13649,13649,keep,多轮 Q/A；从 response JSON 抽取
+Aya 中文,/mnt/models/data/external_sft/aya/train.parquet,Apache-2.0,4909,4701,4701,keep,仅 language_code=zho；人工标注、量小
+RefGPT-Fact 中文,/mnt/models/data/external_sft/RefGPT-Fact/zh.parquet,Apache-2.0,50000,49746,49746,keep/upsample,中文事实多轮；从 dialogue 标签解析
+CodeFeedback 中文,/mnt/models/data/external_sft/CodeFeedback-zh/CodeFeedback-Filtered-Instruction-Chinese.jsonl,Apache-2.0,155258,154476,10000,audit+filter short,97.3% 输出代码；93.4% >512 token；仅约 1 万条可用；16.6% 含占位词
+COIG translated,/mnt/models/data/external_sft/COIG/translated_instructions.jsonl,Apache-2.0,66858,0,0,exclude,抽查为英文；不混入中文主集
+MathInstruct 中文,ALmonster/MathInstruct-Chinese,MIT(上游子集另核),256294,0,50000,downloaded+audit,"256,294 条；抽样 7.8% >512；36.5% 多选；MIT/上游子集需核；已下载审计"
+short code tasks（待造）,,project-local/外部待核,,0,20000,create/collect,短代码生成/解释，<=512；补代码数据缺口
+identity clean（待造）,,project-local,,0,1000,create,统一身份，移除 minimind/jingyaogong
+format tasks（待造）,,project-local,,0,5000,create,JSON/YAML/表格/要点等可校验格式任务
+continuation mix（待造）,,project-local,,0,20000,create,从预训练语料构造，缓解续写退化
+TOTAL,,,1550425,1175046,812098,,

@@ -1,0 +1,11 @@
+# 2×V100 训练/评测依赖
+#
+# torch 不写在这里：V100 必须装含 sm70 的 wheel，按驱动版本选 cu118 / cu121 / cu124：
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+# 不要装 CUDA 13 的 wheel（Volta 已移除，会报 no kernel image is available）。
+#
+transformers>=4.44,<5
+numpy>=1.24
+tiktoken>=0.7
+matplotlib>=3.7
+pyarrow>=14
