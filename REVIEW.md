@@ -2,8 +2,9 @@
 
 > 这份文件是给仓库所有者审核用的，**正式公开前可以删除**。
 > 当前交付：`/mnt/models/v100-mini-llm`，与 `LLMs-Zero-to-Hero` 同级。
-> 已做本地 git 初始化与初始提交；**没有添加远端、没有 push**。是否需要推送、推到哪个仓库/分支，
-> 请审核后明确指示（AGENTS.md 的红线仍然有效）。
+> 目标仓库：<https://github.com/ningshancheng/v100-mini-llm.git>（用户提供；GitHub 用户名已改为 `ningshancheng`）。
+> 已做本地 git 初始化与提交，提交作者已改为 `ningshancheng <ningshancheng@users.noreply.github.com>`；
+> **没有添加远端、没有 push**。是否需要推送、推到哪个分支，请审核后明确指示（AGENTS.md 的红线仍然有效）。
 
 ## 1. 这次剥离的边界
 
@@ -109,9 +110,9 @@
 
 ## 5. 需要你确认的问题
 
-1. **仓库名 / 可见性**：当前目录 `v100-mini-llm`；是否用这个 GitHub 仓库名？公有还是私有？
-2. **版权署名**：`NOTICE.md` 目前写“the v100-mini-llm authors”；是否改成你的名字/GitHub ID？
-   本地初始提交使用 GitHub noreply（见 `git log`），避免暴露个人邮箱；请确认。
+1. **可见性**：目标仓库已提供为 <https://github.com/ningshancheng/v100-mini-llm.git>；公有还是私有？
+2. **版权署名**：本地提交作者已改为 `ningshancheng <ningshancheng@users.noreply.github.com>`（见 `git log`），
+   避免暴露个人邮箱；`NOTICE.md` 仍写“the v100-mini-llm authors”。是否把版权也改成 `ningshancheng`？
 3. **是否保留 `build_gpt.ipynb`**：当前排除，只在 `NOTICE`/`docs/02` 保留来源与优化表。
    若希望公开教学 notebook，请确认（需脱敏、加归属、清内嵌图/本机路径）。
 4. **原始 AI 评测输出**：`results/eval` 含 minimind 身份残留、错误事实等模型输出；
@@ -122,7 +123,7 @@
    本轮未触碰、未纳入；若希望合并进 v4 数据/文档，请告知。
 6. **数据许可**：Aya/RefGPT/CodeFeedback/MathInstruct 的许可目前只有本地 `MANIFEST` 记录；
    公开前请复核数据集卡。`sft_t2t_mini` 与 `mobvoi` 不随仓库分发。
-7. **是否推送**：本地已提交但**未添加远端、未推送**；需要你明确说“推”，并给出仓库/分支/范围。
+7. **是否推送**：本地已提交但**未添加远端、未推送**；目标仓库和分支（默认 `main`）已明确，但需要你在当前对话明确说“推”后我才执行；你也可以按我给出的命令自己执行。
 8. **是否保留 `REVIEW.md`**：建议公开前删除；`NOTICE.md` 保留。
 9. **SFT 图**：当前只有预训练图；若需要，我可以从现有 CSV 补 2–3 张 SFT 指标/错误分类图。
 10. **实验复跑**：是否要我补跑一次小规模 smoke（例如 6L/16L 1–2 步）来验证启动脚本？
