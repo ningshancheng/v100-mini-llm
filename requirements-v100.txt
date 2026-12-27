@@ -5,6 +5,7 @@
 # 不要装 CUDA 13 的 wheel（Volta 已移除，会报 no kernel image is available）。
 #
 transformers>=4.44,<5
+tokenizers>=0.19
 numpy>=1.24
 tiktoken>=0.7
 matplotlib>=3.7

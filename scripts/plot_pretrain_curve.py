@@ -85,6 +85,12 @@ def main() -> int:
     ap.add_argument("--log", default="results/logs/pretrain_6l.log")
     ap.add_argument("--zoom", type=int, default=60000)
     ap.add_argument("--out", default="results/figures/pretrain_6l_full.png")
+    ap.add_argument("--title", default="",
+                    help="第一幅图标题；默认是 6L 全量配方标题")
+    ap.add_argument("--suptitle", default="",
+                    help="总标题；默认是 6L 全量配方标题")
+    ap.add_argument("--ylim", default="",
+                    help="第一幅图 y 轴范围，如 3.0,10.3；默认 3.15,5.7（6L 配方）")
     args = ap.parse_args()
 
     xs, ls, lrs, ex, ev, restarts = parse_log(args.log)
@@ -119,14 +125,17 @@ def main() -> int:
         ax.set_xlabel("step", fontsize=9)
         ax.tick_params(labelsize=8)
 
-    draw(axes[0], xs[0], (3.15, 5.7),
-         f"V100 Mini-LLM | 6L/768d 276M GPT | 305k steps / 7.5B tokens | last train eval "
-         f"{final_val:.4f} (ppl {math.exp(final_val):.1f})")
+    ylim0 = tuple(float(v) for v in args.ylim.split(",")) if args.ylim else (3.15, 5.7)
+    title0 = args.title or (
+        f"V100 Mini-LLM | 6L/768d 276M GPT | 305k steps / 7.5B tokens | last train eval "
+        f"{final_val:.4f} (ppl {math.exp(final_val):.1f})")
+    draw(axes[0], xs[0], ylim0, title0)
     draw(axes[1], xs[i0], (lo - 0.02, hi + 0.02),
          f"last {args.zoom / 1000:.0f}k steps zoom ({xs[i0]:,} -> {xs[-1]:,})")
 
-    fig.suptitle("GPT pretrain | 2x Tesla V100 16GB | fp16 | global bs 24 | block 512 | lr 6e-4 cosine",
-                 fontsize=12)
+    suptitle = args.suptitle or (
+        "GPT pretrain | 2x Tesla V100 16GB | fp16 | global bs 24 | block 512 | lr 6e-4 cosine")
+    fig.suptitle(suptitle, fontsize=12)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)) or ".", exist_ok=True)
     fig.savefig(args.out, dpi=130, bbox_inches="tight", facecolor="white")
     print(f"已保存    : {args.out}")

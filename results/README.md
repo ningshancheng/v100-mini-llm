@@ -12,9 +12,11 @@
 | `figures/pretrain_6l_12l_16l_full.png` | 6L/12L/16L 全量对比 | `runs/pretrain_6l_12l_16l_full.png`，**已重绘** |
 | `figures/pretrain_12l_vs_6l.png` | 12L 2h pilot vs 6L 同 token/同墙钟 | `runs/pretrain_12l_vs_6l.png`，**已重绘** |
 | `figures/pretrain_6l_12l_16l_8h.png` | 16L 8h pilot 历史快照（标题为原品牌） | `runs/pretrain_6l_12l_16l.png` |
+| `figures/pretrain_32k_32l_mix.png` | 32L×1024 混合语料 400k 步训练/验证曲线 | 由 `scripts/plot_pretrain_curve.py` 从 32L 日志重绘 |
 | `reports/pretrain_16l_full_report.md` | 6L/12L/16L 汇总表与结论 | 由 `scripts/compare_pretrain_runs.py` 从日志重生成 |
 | `reports/pretrain_12l_pilot_report.md` | 12L 2h 对比报告 | 由 `scripts/compare_12l_pilot.py` 重生成 |
 | `reports/pretrain_16l_pilot_report.md` | 16L 8h pilot 报告（历史） | `runs/pretrain_16l_pilot_report.md` |
+| `reports/pretrain_32l_mix_report.md` | 32L×1024 混合语料 400k 步结果与口径 | 本轮整理 |
 | `reports/sft_v2_summary.md` | SFT v2 重训记录与结论 | `runs/sft_v2_summary.md` |
 | `reports/sft_penalty_summary.md` | v1 推理侧 penalty/eos 扫描与 A/B | `runs/sft_penalty_summary.md` |
 | `reports/sft_penalty_ab_report.md` / `_gen_report.md` | penalty A/B 汇总 | `runs/sft_penalty_ab*_report.md` |
@@ -22,6 +24,7 @@
 | `eval/sft-v1-160/` | SFT v1 / 旧SFT / 6L base，160 题轮 | `runs/sft_eval_v2_160/`（“v2”是题集 v2，不是 SFT v2） |
 | `eval/sft-v2-auto/` | SFT v2 自动评测（无盲评） | `runs/sftv2_baseline/` |
 | `eval/sft-v3-160/` | 16L-SFT-v3 / 6L-SFT-v1 / 16L-base | `runs/sft_v3_eval_160/` |
+| `eval/sft-v4-160/` | 16L-SFT-v3 / 16L-SFT-v4 / 6L-SFT-v1（v4 轮） | `runs/sft_v4_eval_160/` |
 | `logs/pretrain_6l.log` | 6L 全量原始训练日志 | `checkpoints_full_1x/train.log` |
 | `logs/pretrain_12l.log` | 12L pilot 原始训练日志 | `checkpoints_12l_pilot/train.log` |
 | `logs/pretrain_16l.log` | 16L 8h pilot + 续训日志 | `checkpoints_16l_pilot/train.log` |
@@ -30,6 +33,13 @@
 | `logs/sft_v3_train.log` | SFT v3 训练日志 | `runs/sft_v3_train.log` |
 | `logs/sft_v3_eval_160.log` | SFT v3 160 题评测日志 | `runs/sft_v3_eval_160.log` |
 | `logs/sft_v3_probe.log` | SFT v3 50 步探针 | `runs/sft_v3_probe.log` |
+| `logs/pretrain_32k_32l_mix.log` | 32L×1024 混合语料 400k 步原始训练日志 | `runs/pretrain_32k_32l_mix.log` |
+| `logs/eval_final_32k_32l_mix.log` | 32L 混合线独立复评 + 生成样例 | `runs/eval_final_32k_32l_mix.log` |
+| `logs/pretrain_32k_64l.log` / `logs/pretrain_32k_32l_8h.log` | 32k 线 64L×768 8h、32L×1024 8h 试跑日志 | `runs/pretrain_32k_64l.log` 等 |
+| `logs/ab_32k_32l_36l.log` | 32L×1024 vs 36L×1024 2k 步 A/B | `runs/ab_32k_32l_36l.log` |
+| `logs/tok32k_mix_train.log` / `logs/build_mix10b_cache.log` | 新 32k 词表训练、10B 混合 cache 构建日志 | `runs/tok32k_mix_train.log` 等 |
+| `logs/sft_v4_train.log` / `logs/sft_v4_eval_160.log` | SFT v4 训练与 160 题评测日志 | `runs/sft_v4_train.log` 等 |
+| `logs/sft_v4b_probe.log` / `logs/sft_v4b_train.log` | SFT v4b 50 步探针与被 SIGTERM 中断的训练日志 | `runs/sft_v4b_*.log` |
 | `data/sft_v4_data_inventory.csv` | v4 数据清单/目标 | `runs/sft_v4_data_inventory.csv` |
 | `data/sft_v4_error_taxonomy.csv` | v3 错误分类 | `runs/sft_v4_error_taxonomy.csv` |
 
@@ -49,7 +59,9 @@
 - `final_report.md`：原实验的盲评汇总/结论（历史文本）；v3 的 A/B 可由新 `score_sft.py` 复算。
 
 > `sft-v1-160/final_report.md` 的模型名是 `新SFT / 旧SFT / 基座`；`sft-v3-160/final_report.md`
-> 的模型名是 `16L-SFT-v3 / 6L-SFT-v1 / 16L-base`。不要把两轮的绝对分横向比较。
+> 的模型名是 `16L-SFT-v3 / 6L-SFT-v1 / 16L-base`；`sft-v4-160/final_report.md` 的模型名是
+> `16L-SFT-v4 / 16L-SFT-v3 / 6L-SFT-v1`。不要把不同轮次的绝对分横向比较：v4 轮的 v3 是 12.01，
+> v3 轮的 v3 是 11.49（不同评判轮次，不能读成“v3 变好”）。
 
 ## 3. 重算/重绘
 
@@ -76,3 +88,10 @@ python scripts/score_sft.py --analyze /tmp/sft-v3-160 \
 - SFT v1 没有训练日志；v2 的训练耗时/显存来自总结报告，没有原始日志。
 - 独立复评的 “960 样本” 是 960 个 512-token 窗口（491,520 token），不是 960 条对话。
 - 训练 eval 是 1,200 个窗口；与独立复评是同一 val split、不同子样本。
+- **32L 混合线：训练 eval 与独立复评差异较大**（3.0867 vs 3.2654）。原因不是 bug：
+  训练 20-batch 快速 eval 只覆盖最前面 122,880 token（即 240 个窗口，复算精确等于 3.0867）；
+  同一模型在 245,760 token 上为 3.1329、491,520 token 上为 3.2654。验证区（最后 200M token）
+  内容异质性大；**最终质量以 3.2654 为准**。图仍按训练日志的 3.0867 画。
+- SFT v4 的 160 题中出现 16 条空输出，根因是本地数据 20,677 行空 assistant；v4b 已重建数据
+  （过滤计数见 `docs/07-sft-v4-next.md`），但训练在 step 400 被 SIGTERM 中断，无 checkpoint；
+  `sft-v4-160` 只对应 v4，不代表 v4b。

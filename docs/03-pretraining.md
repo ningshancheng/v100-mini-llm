@@ -1,5 +1,10 @@
 # 预训练：6L → 12L → 16L，跑到 305k / 7.5B token
 
+> 后续（2026-12-21 ~ 12-27）又在 **32k 词表 + 共享 embedding + monkey/FineWeb 混合语料**上完成了
+> **32L×1024 / 400k 步**全量预训练，独立复评 val_loss **3.2654 / ppl 26.19**；规模、词表、数据都不同，
+> **不能与本节 6L/12L/16L 的 val_loss 直接比较**，见 [10-32k-32l-pretraining.md](10-32k-32l-pretraining.md)
+> 与 [09-32k-tokenizer-fineweb.md](09-32k-tokenizer-fineweb.md)。
+
 > 主线结论：**在同一数据、分词器、上下文和训练配方下，加深有效。**
 > 16L（346.7M）跑满 305k，独立复评 val_loss **3.0873 / ppl 21.92**，
 > 比 6L（275.9M）的 **3.3021 / ppl 27.17** 低 0.2148，ppl 低约 19.3%。

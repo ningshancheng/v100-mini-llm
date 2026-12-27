@@ -1,0 +1,730 @@
+=== 等待 tok32k-full 完成 2026-12-19T17:05:46Z ===
+=== 等待 tok32k-full 完成 2026-12-19T17:09:43Z ===
+{
+  "tokens": 6911594636,
+  "max_lines": 0,
+  "dtype": "uint16",
+  "format": "bin",
+  "lines": 13000000,
+  "bytes": 13823189272,
+  "tokenizer": "/mnt/models/data/tokenizers/zh32k_final",
+  "vocab_size": 32000,
+  "seconds": 2658.9
+}=== 停止 web，启动/续训 64L 2026-12-19T17:49:55Z ===
+W1219 17:49:56.987000 336775 torch/distributed/run.py:793] 
+W1219 17:49:56.987000 336775 torch/distributed/run.py:793] *****************************************
+W1219 17:49:56.987000 336775 torch/distributed/run.py:793] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1219 17:49:56.987000 336775 torch/distributed/run.py:793] *****************************************
+========================================================================
+设备      : 2 × Tesla V100-SXM2-16GB
+参数量    : 478.4M | block=512
+数据      : train 13,203,436 样本 / val 269,457 样本
+每步 token: 24,576 (= 8 × 3 × 2 × 512)
+精度      : fp16 | lr=0.0003 | warmup=4000
+========================================================================
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 736, in <module>
+[rank0]:     raise SystemExit(main())
+[rank0]:                      ^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 731, in main
+[rank0]:     run(args)
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 562, in run
+[rank0]:     _, loss = model(x, targets=y)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 176, in forward
+[rank0]:     x = self.blocks(x)
+[rank0]:         ^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/container.py", line 250, in forward
+[rank0]:     input = module(input)
+[rank0]:             ^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 125, in forward
+[rank0]:     x = x + self.ffn(self.ln2(x))
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 112, in forward
+[rank0]:     return self.net(x)
+[rank0]:            ^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/container.py", line 250, in forward
+[rank0]:     input = module(input)
+[rank0]:             ^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 734, in forward
+[rank0]:     return F.gelu(input, approximate=self.approximate)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 24.00 MiB. GPU 0 has a total capacity of 15.77 GiB of which 15.50 MiB is free. Including non-PyTorch memory, this process has 15.75 GiB memory in use. Of the allocated memory 14.78 GiB is allocated by PyTorch, and 485.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 736, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 731, in main
+[rank1]:     run(args)
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 562, in run
+[rank1]:     _, loss = model(x, targets=y)
+[rank1]:               ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank1]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank1]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 176, in forward
+[rank1]:     x = self.blocks(x)
+[rank1]:         ^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/container.py", line 250, in forward
+[rank1]:     input = module(input)
+[rank1]:             ^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 125, in forward
+[rank1]:     x = x + self.ffn(self.ln2(x))
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 112, in forward
+[rank1]:     return self.net(x)
+[rank1]:            ^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/container.py", line 250, in forward
+[rank1]:     input = module(input)
+[rank1]:             ^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 734, in forward
+[rank1]:     return F.gelu(input, approximate=self.approximate)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 24.00 MiB. GPU 1 has a total capacity of 15.77 GiB of which 15.50 MiB is free. Including non-PyTorch memory, this process has 15.75 GiB memory in use. Of the allocated memory 14.78 GiB is allocated by PyTorch, and 485.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+E1219 17:50:35.301000 336775 torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 336813) of binary: /mnt/models/venv-llm/bin/python3
+Traceback (most recent call last):
+  File "/mnt/models/venv-llm/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_gpt_ddp.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-19_17:50:35
+  host      : ningshancheng_ubuntu
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 336814)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-19_17:50:35
+  host      : ningshancheng_ubuntu
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 336813)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+=== 64L 预训练结束 rc=1 2026-12-19T17:50:35Z ===
+=== 等待 tok32k-full 完成 2026-12-19T18:00:44Z ===
+{
+  "tokens": 6911594636,
+  "max_lines": 0,
+  "dtype": "uint16",
+  "format": "bin",
+  "lines": 13000000,
+  "bytes": 13823189272,
+  "tokenizer": "/mnt/models/data/tokenizers/zh32k_final",
+  "vocab_size": 32000,
+  "seconds": 2658.9
+}=== 停止 web，启动/续训 64L 2026-12-19T18:00:44Z ===
+W1219 18:00:46.584000 337868 torch/distributed/run.py:793] 
+W1219 18:00:46.584000 337868 torch/distributed/run.py:793] *****************************************
+W1219 18:00:46.584000 337868 torch/distributed/run.py:793] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1219 18:00:46.584000 337868 torch/distributed/run.py:793] *****************************************
+========================================================================
+设备      : 2 × Tesla V100-SXM2-16GB
+参数量    : 478.4M | block=512
+数据      : train 13,203,436 样本 / val 269,457 样本
+每步 token: 24,576 (= 6 × 4 × 2 × 512)
+精度      : fp16 | lr=0.0003 | warmup=4000
+========================================================================
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 736, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 731, in main
+[rank1]:     run(args)
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 562, in run
+[rank1]:     _, loss = model(x, targets=y)
+[rank1]:               ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank1]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank1]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 176, in forward
+[rank1]:     x = self.blocks(x)
+[rank1]:         ^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/container.py", line 250, in forward
+[rank1]:     input = module(input)
+[rank1]:             ^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 124, in forward
+[rank1]:     x = x + self.att(self.ln1(x))
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 88, in forward
+[rank1]:     q, k, v = self.c_attn(x).split(c, dim=2)
+[rank1]:               ^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 14.00 MiB. GPU 1 has a total capacity of 15.77 GiB of which 13.50 MiB is free. Including non-PyTorch memory, this process has 15.75 GiB memory in use. Of the allocated memory 14.79 GiB is allocated by PyTorch, and 477.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 736, in <module>
+[rank0]:     raise SystemExit(main())
+[rank0]:                      ^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 731, in main
+[rank0]:     run(args)
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 562, in run
+[rank0]:     _, loss = model(x, targets=y)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 176, in forward
+[rank0]:     x = self.blocks(x)
+[rank0]:         ^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/container.py", line 250, in forward
+[rank0]:     input = module(input)
+[rank0]:             ^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 124, in forward
+[rank0]:     x = x + self.att(self.ln1(x))
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/LLMs-Zero-to-Hero/src/video/train_gpt_ddp.py", line 88, in forward
+[rank0]:     q, k, v = self.c_attn(x).split(c, dim=2)
+[rank0]:               ^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 14.00 MiB. GPU 0 has a total capacity of 15.77 GiB of which 13.50 MiB is free. Including non-PyTorch memory, this process has 15.75 GiB memory in use. Of the allocated memory 14.79 GiB is allocated by PyTorch, and 477.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+W1219 18:01:24.171000 337868 torch/distributed/elastic/multiprocessing/api.py:897] Sending process 337909 closing signal SIGTERM
+E1219 18:01:24.236000 337868 torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 1 (pid: 337910) of binary: /mnt/models/venv-llm/bin/python3
+Traceback (most recent call last):
+  File "/mnt/models/venv-llm/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_gpt_ddp.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-19_18:01:24
+  host      : ningshancheng_ubuntu
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 337910)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+=== 64L 预训练结束 rc=1 2026-12-19T18:01:24Z ===
+=== 等待 tok32k-full 完成 2026-12-19T18:02:13Z ===
+{
+  "tokens": 6911594636,
+  "max_lines": 0,
+  "dtype": "uint16",
+  "format": "bin",
+  "lines": 13000000,
+  "bytes": 13823189272,
+  "tokenizer": "/mnt/models/data/tokenizers/zh32k_final",
+  "vocab_size": 32000,
+  "seconds": 2658.9
+}=== 停止 web，启动/续训 64L 2026-12-19T18:02:13Z ===
+W1219 18:02:14.979000 338961 torch/distributed/run.py:793] 
+W1219 18:02:14.979000 338961 torch/distributed/run.py:793] *****************************************
+W1219 18:02:14.979000 338961 torch/distributed/run.py:793] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1219 18:02:14.979000 338961 torch/distributed/run.py:793] *****************************************
+========================================================================
+设备      : 2 × Tesla V100-SXM2-16GB
+参数量    : 478.4M | block=512
+数据      : train 13,203,436 样本 / val 269,457 样本
+每步 token: 24,576 (= 4 × 6 × 2 × 512)
+精度      : fp16 | lr=0.0003 | warmup=4000
+========================================================================
+step     50/300000 | loss 9.9296 | lr 3.75e-06 | 15,259 tok/s | 1611 ms/step
+step    100/300000 | loss 9.3847 | lr 7.50e-06 | 15,369 tok/s | 1599 ms/step
+step    150/300000 | loss 9.1533 | lr 1.12e-05 | 15,354 tok/s | 1601 ms/step
+step    200/300000 | loss 8.8916 | lr 1.50e-05 | 15,340 tok/s | 1602 ms/step
+step    250/300000 | loss 8.6357 | lr 1.87e-05 | 15,329 tok/s | 1603 ms/step
+step    300/300000 | loss 8.4348 | lr 2.25e-05 | 15,283 tok/s | 1608 ms/step
+step    350/300000 | loss 8.2982 | lr 2.62e-05 | 15,314 tok/s | 1605 ms/step
+step    400/300000 | loss 8.2264 | lr 3.00e-05 | 15,298 tok/s | 1606 ms/step
+step    450/300000 | loss 8.1787 | lr 3.38e-05 | 15,283 tok/s | 1608 ms/step
+step    500/300000 | loss 8.1081 | lr 3.75e-05 | 15,283 tok/s | 1608 ms/step
+step    550/300000 | loss 8.0356 | lr 4.12e-05 | 15,283 tok/s | 1608 ms/step
+step    600/300000 | loss 7.9392 | lr 4.50e-05 | 15,279 tok/s | 1609 ms/step
+step    650/300000 | loss 7.8655 | lr 4.87e-05 | 15,280 tok/s | 1608 ms/step
+step    700/300000 | loss 7.7681 | lr 5.25e-05 | 15,265 tok/s | 1610 ms/step
+step    750/300000 | loss 7.7054 | lr 5.62e-05 | 15,267 tok/s | 1610 ms/step
+step    800/300000 | loss 7.6337 | lr 6.00e-05 | 15,268 tok/s | 1610 ms/step
+step    850/300000 | loss 7.5553 | lr 6.37e-05 | 15,265 tok/s | 1610 ms/step
+step    900/300000 | loss 7.4818 | lr 6.75e-05 | 15,261 tok/s | 1610 ms/step
+step    950/300000 | loss 7.4084 | lr 7.12e-05 | 15,261 tok/s | 1610 ms/step
+step   1000/300000 | loss 7.3480 | lr 7.50e-05 | 15,259 tok/s | 1611 ms/step
+step   1050/300000 | loss 7.2849 | lr 7.87e-05 | 15,262 tok/s | 1610 ms/step
+step   1100/300000 | loss 7.2185 | lr 8.25e-05 | 15,262 tok/s | 1610 ms/step
+step   1150/300000 | loss 7.1990 | lr 8.62e-05 | 15,215 tok/s | 1615 ms/step
+step   1200/300000 | loss 7.1384 | lr 9.00e-05 | 15,262 tok/s | 1610 ms/step
+step   1250/300000 | loss 7.0765 | lr 9.37e-05 | 15,257 tok/s | 1611 ms/step
+step   1300/300000 | loss 7.0245 | lr 9.75e-05 | 15,257 tok/s | 1611 ms/step
+step   1350/300000 | loss 6.9908 | lr 1.01e-04 | 15,262 tok/s | 1610 ms/step
+step   1400/300000 | loss 6.9448 | lr 1.05e-04 | 15,260 tok/s | 1610 ms/step
+step   1450/300000 | loss 6.8812 | lr 1.09e-04 | 15,268 tok/s | 1610 ms/step
+step   1500/300000 | loss 6.8498 | lr 1.12e-04 | 15,260 tok/s | 1610 ms/step
+step   1550/300000 | loss 6.7909 | lr 1.16e-04 | 15,253 tok/s | 1611 ms/step
+step   1600/300000 | loss 6.7651 | lr 1.20e-04 | 15,246 tok/s | 1612 ms/step
+step   1650/300000 | loss 6.7273 | lr 1.24e-04 | 15,255 tok/s | 1611 ms/step
+step   1700/300000 | loss 6.6899 | lr 1.27e-04 | 15,252 tok/s | 1611 ms/step
+step   1750/300000 | loss 6.6341 | lr 1.31e-04 | 15,251 tok/s | 1611 ms/step
+step   1800/300000 | loss 6.5858 | lr 1.35e-04 | 15,253 tok/s | 1611 ms/step
+step   1850/300000 | loss 6.5926 | lr 1.39e-04 | 15,258 tok/s | 1611 ms/step
+step   1900/300000 | loss 6.5473 | lr 1.42e-04 | 15,242 tok/s | 1612 ms/step
+step   1950/300000 | loss 6.5105 | lr 1.46e-04 | 15,242 tok/s | 1612 ms/step
+step   2000/300000 | loss 6.4622 | lr 1.50e-04 | 15,253 tok/s | 1611 ms/step
+  [eval] step 2000 val_loss 6.4748
+  [save] checkpoints_32k_64l/ckpt_step2000.pt
+step   2050/300000 | loss 6.4395 | lr 1.54e-04 | 15,246 tok/s | 1612 ms/step
+step   2100/300000 | loss 6.3876 | lr 1.57e-04 | 15,260 tok/s | 1611 ms/step
+step   2150/300000 | loss 6.3469 | lr 1.61e-04 | 15,250 tok/s | 1612 ms/step
+step   2200/300000 | loss 6.3262 | lr 1.65e-04 | 15,248 tok/s | 1612 ms/step
+step   2250/300000 | loss 6.3008 | lr 1.69e-04 | 15,240 tok/s | 1613 ms/step
+step   2300/300000 | loss 6.2536 | lr 1.72e-04 | 15,246 tok/s | 1612 ms/step
+step   2350/300000 | loss 6.2074 | lr 1.76e-04 | 15,242 tok/s | 1612 ms/step
+step   2400/300000 | loss 6.1684 | lr 1.80e-04 | 15,245 tok/s | 1612 ms/step
+step   2450/300000 | loss 6.1428 | lr 1.84e-04 | 15,247 tok/s | 1612 ms/step
+step   2500/300000 | loss 6.1070 | lr 1.87e-04 | 15,240 tok/s | 1613 ms/step
+step   2550/300000 | loss 6.0507 | lr 1.91e-04 | 15,237 tok/s | 1613 ms/step
+step   2600/300000 | loss 6.0325 | lr 1.95e-04 | 15,241 tok/s | 1613 ms/step
+step   2650/300000 | loss 5.9965 | lr 1.99e-04 | 15,239 tok/s | 1613 ms/step
+step   2700/300000 | loss 5.9579 | lr 2.02e-04 | 15,250 tok/s | 1612 ms/step
+step   2750/300000 | loss 5.9005 | lr 2.06e-04 | 15,243 tok/s | 1612 ms/step
+step   2800/300000 | loss 5.8496 | lr 2.10e-04 | 15,217 tok/s | 1615 ms/step
+step   2850/300000 | loss 5.8036 | lr 2.14e-04 | 15,241 tok/s | 1612 ms/step
+step   2900/300000 | loss 5.7628 | lr 2.17e-04 | 15,211 tok/s | 1616 ms/step
+step   2950/300000 | loss 5.7185 | lr 2.21e-04 | 15,241 tok/s | 1612 ms/step
+step   3000/300000 | loss 5.6968 | lr 2.25e-04 | 15,237 tok/s | 1613 ms/step
+step   3050/300000 | loss 5.6295 | lr 2.29e-04 | 15,233 tok/s | 1613 ms/step
+step   3100/300000 | loss 5.5953 | lr 2.32e-04 | 15,234 tok/s | 1613 ms/step
+step   3150/300000 | loss 5.5517 | lr 2.36e-04 | 15,240 tok/s | 1613 ms/step
+step   3200/300000 | loss 5.5555 | lr 2.40e-04 | 15,233 tok/s | 1613 ms/step
+step   3250/300000 | loss 5.5117 | lr 2.44e-04 | 15,239 tok/s | 1613 ms/step
+step   3300/300000 | loss 5.4489 | lr 2.47e-04 | 15,242 tok/s | 1612 ms/step
+step   3350/300000 | loss 5.4050 | lr 2.51e-04 | 15,253 tok/s | 1611 ms/step
+step   3400/300000 | loss 5.3943 | lr 2.55e-04 | 15,254 tok/s | 1611 ms/step
+step   3450/300000 | loss 5.3735 | lr 2.59e-04 | 15,244 tok/s | 1612 ms/step
+step   3500/300000 | loss 5.3512 | lr 2.62e-04 | 15,236 tok/s | 1613 ms/step
+step   3550/300000 | loss 5.3411 | lr 2.66e-04 | 15,242 tok/s | 1612 ms/step
+step   3600/300000 | loss 5.2884 | lr 2.70e-04 | 15,246 tok/s | 1612 ms/step
+step   3650/300000 | loss 5.2607 | lr 2.74e-04 | 15,212 tok/s | 1616 ms/step
+step   3700/300000 | loss 5.2280 | lr 2.77e-04 | 15,235 tok/s | 1613 ms/step
+step   3750/300000 | loss 5.2252 | lr 2.81e-04 | 15,215 tok/s | 1615 ms/step
+step   3800/300000 | loss 5.1802 | lr 2.85e-04 | 15,240 tok/s | 1613 ms/step
+step   3850/300000 | loss 5.1662 | lr 2.89e-04 | 15,241 tok/s | 1613 ms/step
+step   3900/300000 | loss 5.1397 | lr 2.92e-04 | 15,245 tok/s | 1612 ms/step
+step   3950/300000 | loss 5.1416 | lr 2.96e-04 | 15,247 tok/s | 1612 ms/step
+step   4000/300000 | loss 5.0805 | lr 3.00e-04 | 15,248 tok/s | 1612 ms/step
+  [eval] step 4000 val_loss 5.1460
+  [save] checkpoints_32k_64l/ckpt_step4000.pt
+step   4050/300000 | loss 5.0737 | lr 3.00e-04 | 15,286 tok/s | 1608 ms/step
+step   4100/300000 | loss 5.0931 | lr 3.00e-04 | 15,277 tok/s | 1609 ms/step
+step   4150/300000 | loss 5.0490 | lr 3.00e-04 | 15,267 tok/s | 1610 ms/step
+step   4200/300000 | loss 5.0467 | lr 3.00e-04 | 15,262 tok/s | 1610 ms/step
+step   4250/300000 | loss 5.0117 | lr 3.00e-04 | 15,262 tok/s | 1610 ms/step
+step   4300/300000 | loss 5.0025 | lr 3.00e-04 | 15,258 tok/s | 1611 ms/step
+step   4350/300000 | loss 4.9576 | lr 3.00e-04 | 15,235 tok/s | 1613 ms/step
+step   4400/300000 | loss 4.9402 | lr 3.00e-04 | 15,261 tok/s | 1610 ms/step
+step   4450/300000 | loss 4.9453 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   4500/300000 | loss 4.8832 | lr 3.00e-04 | 15,260 tok/s | 1611 ms/step
+step   4550/300000 | loss 4.8733 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   4600/300000 | loss 4.8618 | lr 3.00e-04 | 15,258 tok/s | 1611 ms/step
+step   4650/300000 | loss 4.8533 | lr 3.00e-04 | 15,231 tok/s | 1614 ms/step
+step   4700/300000 | loss 4.8361 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step   4750/300000 | loss 4.8430 | lr 3.00e-04 | 15,261 tok/s | 1610 ms/step
+step   4800/300000 | loss 4.8201 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step   4850/300000 | loss 4.7896 | lr 3.00e-04 | 15,261 tok/s | 1610 ms/step
+step   4900/300000 | loss 4.8000 | lr 3.00e-04 | 15,249 tok/s | 1612 ms/step
+step   4950/300000 | loss 4.7841 | lr 3.00e-04 | 15,248 tok/s | 1612 ms/step
+step   5000/300000 | loss 4.7453 | lr 3.00e-04 | 15,249 tok/s | 1612 ms/step
+step   5050/300000 | loss 4.7398 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   5100/300000 | loss 4.7566 | lr 3.00e-04 | 15,248 tok/s | 1612 ms/step
+step   5150/300000 | loss 4.7111 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   5200/300000 | loss 4.7265 | lr 3.00e-04 | 15,227 tok/s | 1614 ms/step
+step   5250/300000 | loss 4.7013 | lr 3.00e-04 | 15,252 tok/s | 1611 ms/step
+step   5300/300000 | loss 4.6741 | lr 3.00e-04 | 15,252 tok/s | 1611 ms/step
+step   5350/300000 | loss 4.6653 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step   5400/300000 | loss 4.6864 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   5450/300000 | loss 4.6356 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   5500/300000 | loss 4.6515 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   5550/300000 | loss 4.6445 | lr 3.00e-04 | 15,258 tok/s | 1611 ms/step
+step   5600/300000 | loss 4.5951 | lr 3.00e-04 | 15,229 tok/s | 1614 ms/step
+step   5650/300000 | loss 4.5985 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   5700/300000 | loss 4.6010 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   5750/300000 | loss 4.5830 | lr 3.00e-04 | 15,250 tok/s | 1612 ms/step
+step   5800/300000 | loss 4.5881 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   5850/300000 | loss 4.5822 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step   5900/300000 | loss 4.5704 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   5950/300000 | loss 4.5278 | lr 3.00e-04 | 15,250 tok/s | 1612 ms/step
+step   6000/300000 | loss 4.5508 | lr 3.00e-04 | 15,248 tok/s | 1612 ms/step
+  [eval] step 6000 val_loss 4.6022
+  [save] checkpoints_32k_64l/ckpt_step6000.pt
+step   6050/300000 | loss 4.5398 | lr 3.00e-04 | 15,306 tok/s | 1606 ms/step
+step   6100/300000 | loss 4.5145 | lr 3.00e-04 | 15,291 tok/s | 1607 ms/step
+step   6150/300000 | loss 4.5327 | lr 3.00e-04 | 15,282 tok/s | 1608 ms/step
+step   6200/300000 | loss 4.5166 | lr 3.00e-04 | 15,278 tok/s | 1609 ms/step
+step   6250/300000 | loss 4.4867 | lr 3.00e-04 | 15,271 tok/s | 1609 ms/step
+step   6300/300000 | loss 4.4898 | lr 3.00e-04 | 15,262 tok/s | 1610 ms/step
+step   6350/300000 | loss 4.4843 | lr 3.00e-04 | 15,261 tok/s | 1610 ms/step
+step   6400/300000 | loss 4.4829 | lr 3.00e-04 | 15,257 tok/s | 1611 ms/step
+step   6450/300000 | loss 4.4933 | lr 3.00e-04 | 15,232 tok/s | 1613 ms/step
+step   6500/300000 | loss 4.4504 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   6550/300000 | loss 4.4631 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   6600/300000 | loss 4.4676 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   6650/300000 | loss 4.4753 | lr 3.00e-04 | 15,259 tok/s | 1611 ms/step
+step   6700/300000 | loss 4.4067 | lr 3.00e-04 | 15,258 tok/s | 1611 ms/step
+step   6750/300000 | loss 4.4236 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   6800/300000 | loss 4.4143 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   6850/300000 | loss 4.4028 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   6900/300000 | loss 4.4110 | lr 3.00e-04 | 15,223 tok/s | 1614 ms/step
+step   6950/300000 | loss 4.3597 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   7000/300000 | loss 4.3933 | lr 3.00e-04 | 15,246 tok/s | 1612 ms/step
+step   7050/300000 | loss 4.3687 | lr 3.00e-04 | 15,250 tok/s | 1612 ms/step
+step   7100/300000 | loss 4.3847 | lr 3.00e-04 | 15,250 tok/s | 1612 ms/step
+step   7150/300000 | loss 4.3953 | lr 3.00e-04 | 15,247 tok/s | 1612 ms/step
+step   7200/300000 | loss 4.3710 | lr 3.00e-04 | 15,241 tok/s | 1612 ms/step
+step   7250/300000 | loss 4.3762 | lr 3.00e-04 | 15,245 tok/s | 1612 ms/step
+step   7300/300000 | loss 4.3959 | lr 3.00e-04 | 15,220 tok/s | 1615 ms/step
+step   7350/300000 | loss 4.3565 | lr 3.00e-04 | 15,236 tok/s | 1613 ms/step
+step   7400/300000 | loss 4.3551 | lr 3.00e-04 | 15,240 tok/s | 1613 ms/step
+step   7450/300000 | loss 4.3528 | lr 3.00e-04 | 15,242 tok/s | 1612 ms/step
+step   7500/300000 | loss 4.3622 | lr 3.00e-04 | 15,245 tok/s | 1612 ms/step
+step   7550/300000 | loss 4.3526 | lr 3.00e-04 | 15,245 tok/s | 1612 ms/step
+step   7600/300000 | loss 4.3056 | lr 3.00e-04 | 15,241 tok/s | 1613 ms/step
+step   7650/300000 | loss 4.3643 | lr 3.00e-04 | 15,239 tok/s | 1613 ms/step
+step   7700/300000 | loss 4.3223 | lr 3.00e-04 | 15,247 tok/s | 1612 ms/step
+step   7750/300000 | loss 4.3316 | lr 3.00e-04 | 15,240 tok/s | 1613 ms/step
+step   7800/300000 | loss 4.3194 | lr 3.00e-04 | 15,202 tok/s | 1617 ms/step
+step   7850/300000 | loss 4.2822 | lr 3.00e-04 | 15,235 tok/s | 1613 ms/step
+step   7900/300000 | loss 4.3086 | lr 3.00e-04 | 15,240 tok/s | 1613 ms/step
+step   7950/300000 | loss 4.3283 | lr 3.00e-04 | 15,244 tok/s | 1612 ms/step
+step   8000/300000 | loss 4.2988 | lr 3.00e-04 | 15,245 tok/s | 1612 ms/step
+  [eval] step 8000 val_loss 4.3756
+  [save] checkpoints_32k_64l/ckpt_step8000.pt
+step   8050/300000 | loss 4.3167 | lr 3.00e-04 | 15,276 tok/s | 1609 ms/step
+step   8100/300000 | loss 4.2840 | lr 3.00e-04 | 15,274 tok/s | 1609 ms/step
+step   8150/300000 | loss 4.2784 | lr 3.00e-04 | 15,229 tok/s | 1614 ms/step
+step   8200/300000 | loss 4.2685 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   8250/300000 | loss 4.2796 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   8300/300000 | loss 4.2682 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   8350/300000 | loss 4.2684 | lr 3.00e-04 | 15,263 tok/s | 1610 ms/step
+step   8400/300000 | loss 4.2868 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   8450/300000 | loss 4.3053 | lr 3.00e-04 | 15,230 tok/s | 1614 ms/step
+step   8500/300000 | loss 4.2302 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   8550/300000 | loss 4.2739 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   8600/300000 | loss 4.2428 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   8650/300000 | loss 4.2547 | lr 3.00e-04 | 15,248 tok/s | 1612 ms/step
+step   8700/300000 | loss 4.2518 | lr 3.00e-04 | 15,248 tok/s | 1612 ms/step
+step   8750/300000 | loss 4.2317 | lr 3.00e-04 | 15,246 tok/s | 1612 ms/step
+step   8800/300000 | loss 4.2422 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   8850/300000 | loss 4.1962 | lr 3.00e-04 | 15,247 tok/s | 1612 ms/step
+step   8900/300000 | loss 4.1997 | lr 3.00e-04 | 15,252 tok/s | 1611 ms/step
+step   8950/300000 | loss 4.2033 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   9000/300000 | loss 4.2289 | lr 3.00e-04 | 15,220 tok/s | 1615 ms/step
+step   9050/300000 | loss 4.2202 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step   9100/300000 | loss 4.2399 | lr 3.00e-04 | 15,246 tok/s | 1612 ms/step
+step   9150/300000 | loss 4.1908 | lr 3.00e-04 | 15,245 tok/s | 1612 ms/step
+step   9200/300000 | loss 4.2163 | lr 3.00e-04 | 15,248 tok/s | 1612 ms/step
+step   9250/300000 | loss 4.2007 | lr 3.00e-04 | 15,246 tok/s | 1612 ms/step
+step   9300/300000 | loss 4.2100 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   9350/300000 | loss 4.1714 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step   9400/300000 | loss 4.1589 | lr 3.00e-04 | 15,220 tok/s | 1615 ms/step
+step   9450/300000 | loss 4.1932 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   9500/300000 | loss 4.1749 | lr 3.00e-04 | 15,252 tok/s | 1611 ms/step
+step   9550/300000 | loss 4.1980 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   9600/300000 | loss 4.1933 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   9650/300000 | loss 4.1752 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step   9700/300000 | loss 4.1438 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step   9750/300000 | loss 4.1700 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step   9800/300000 | loss 4.2094 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step   9850/300000 | loss 4.1792 | lr 3.00e-04 | 15,224 tok/s | 1614 ms/step
+step   9900/300000 | loss 4.1771 | lr 3.00e-04 | 15,244 tok/s | 1612 ms/step
+step   9950/300000 | loss 4.1613 | lr 3.00e-04 | 15,247 tok/s | 1612 ms/step
+step  10000/300000 | loss 4.1629 | lr 3.00e-04 | 15,260 tok/s | 1611 ms/step
+  [eval] step 10000 val_loss 4.2396
+  [save] checkpoints_32k_64l/ckpt_step10000.pt
+step  10050/300000 | loss 4.1287 | lr 3.00e-04 | 15,236 tok/s | 1613 ms/step
+step  10100/300000 | loss 4.1568 | lr 3.00e-04 | 15,286 tok/s | 1608 ms/step
+step  10150/300000 | loss 4.1570 | lr 3.00e-04 | 15,277 tok/s | 1609 ms/step
+step  10200/300000 | loss 4.0985 | lr 3.00e-04 | 15,275 tok/s | 1609 ms/step
+step  10250/300000 | loss 4.1575 | lr 3.00e-04 | 15,246 tok/s | 1612 ms/step
+step  10300/300000 | loss 4.1794 | lr 3.00e-04 | 15,269 tok/s | 1610 ms/step
+step  10350/300000 | loss 4.1652 | lr 3.00e-04 | 15,261 tok/s | 1610 ms/step
+step  10400/300000 | loss 4.1560 | lr 3.00e-04 | 15,266 tok/s | 1610 ms/step
+step  10450/300000 | loss 4.1234 | lr 3.00e-04 | 15,261 tok/s | 1610 ms/step
+step  10500/300000 | loss 4.1194 | lr 3.00e-04 | 15,261 tok/s | 1610 ms/step
+step  10550/300000 | loss 4.0809 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step  10600/300000 | loss 4.1269 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step  10650/300000 | loss 4.1513 | lr 3.00e-04 | 15,252 tok/s | 1611 ms/step
+step  10700/300000 | loss 4.1286 | lr 3.00e-04 | 15,225 tok/s | 1614 ms/step
+step  10750/300000 | loss 4.1313 | lr 3.00e-04 | 15,250 tok/s | 1612 ms/step
+step  10800/300000 | loss 4.0999 | lr 3.00e-04 | 15,262 tok/s | 1610 ms/step
+step  10850/300000 | loss 4.0988 | lr 3.00e-04 | 15,250 tok/s | 1612 ms/step
+step  10900/300000 | loss 4.1365 | lr 3.00e-04 | 15,251 tok/s | 1611 ms/step
+step  10950/300000 | loss 4.0937 | lr 3.00e-04 | 15,266 tok/s | 1610 ms/step
+step  11000/300000 | loss 4.1198 | lr 3.00e-04 | 15,250 tok/s | 1612 ms/step
+step  11050/300000 | loss 4.1181 | lr 3.00e-04 | 15,253 tok/s | 1611 ms/step
+step  11100/300000 | loss 4.1157 | lr 3.00e-04 | 15,255 tok/s | 1611 ms/step
+step  11150/300000 | loss 4.0825 | lr 3.00e-04 | 15,228 tok/s | 1614 ms/step
+step  11200/300000 | loss 4.1075 | lr 3.00e-04 | 15,259 tok/s | 1611 ms/step
+step  11250/300000 | loss 4.1340 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step  11300/300000 | loss 4.0888 | lr 3.00e-04 | 15,256 tok/s | 1611 ms/step
+step  11350/300000 | loss 4.1152 | lr 3.00e-04 | 15,259 tok/s | 1611 ms/step
+step  11400/300000 | loss 4.0975 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step  11450/300000 | loss 4.1062 | lr 3.00e-04 | 15,257 tok/s | 1611 ms/step
+step  11500/300000 | loss 4.0620 | lr 3.00e-04 | 15,259 tok/s | 1611 ms/step
+step  11550/300000 | loss 4.1065 | lr 3.00e-04 | 15,230 tok/s | 1614 ms/step
+step  11600/300000 | loss 4.0636 | lr 3.00e-04 | 15,254 tok/s | 1611 ms/step
+step  11650/300000 | loss 4.0976 | lr 3.00e-04 | 15,260 tok/s | 1610 ms/step
+step  11700/300000 | loss 4.0893 | lr 2.99e-04 | 15,260 tok/s | 1610 ms/step
+step  11750/300000 | loss 4.0795 | lr 2.99e-04 | 15,258 tok/s | 1611 ms/step
+step  11800/300000 | loss 4.0988 | lr 2.99e-04 | 15,262 tok/s | 1610 ms/step
+step  11850/300000 | loss 4.0353 | lr 2.99e-04 | 15,260 tok/s | 1610 ms/step
+step  11900/300000 | loss 4.1057 | lr 2.99e-04 | 15,259 tok/s | 1611 ms/step
+step  11950/300000 | loss 4.0522 | lr 2.99e-04 | 15,260 tok/s | 1610 ms/step
+step  12000/300000 | loss 4.0732 | lr 2.99e-04 | 15,255 tok/s | 1611 ms/step
+  [eval] step 12000 val_loss 4.1449
+  [save] checkpoints_32k_64l/ckpt_step12000.pt
+step  12050/300000 | loss 4.0743 | lr 2.99e-04 | 15,286 tok/s | 1608 ms/step
+step  12100/300000 | loss 4.0622 | lr 2.99e-04 | 15,276 tok/s | 1609 ms/step
+step  12150/300000 | loss 4.0800 | lr 2.99e-04 | 15,264 tok/s | 1610 ms/step
+step  12200/300000 | loss 4.0378 | lr 2.99e-04 | 15,265 tok/s | 1610 ms/step
+step  12250/300000 | loss 4.0857 | lr 2.99e-04 | 15,259 tok/s | 1611 ms/step
+step  12300/300000 | loss 4.0696 | lr 2.99e-04 | 15,257 tok/s | 1611 ms/step
+step  12350/300000 | loss 4.0427 | lr 2.99e-04 | 15,259 tok/s | 1611 ms/step
+step  12400/300000 | loss 4.0547 | lr 2.99e-04 | 15,265 tok/s | 1610 ms/step
+step  12450/300000 | loss 4.0556 | lr 2.99e-04 | 15,236 tok/s | 1613 ms/step
+step  12500/300000 | loss 4.0414 | lr 2.99e-04 | 15,256 tok/s | 1611 ms/step
+step  12550/300000 | loss 4.0304 | lr 2.99e-04 | 15,259 tok/s | 1611 ms/step
+step  12600/300000 | loss 4.0303 | lr 2.99e-04 | 15,253 tok/s | 1611 ms/step
+step  12650/300000 | loss 4.0335 | lr 2.99e-04 | 15,251 tok/s | 1611 ms/step
+step  12700/300000 | loss 4.0194 | lr 2.99e-04 | 15,251 tok/s | 1611 ms/step
+step  12750/300000 | loss 4.0359 | lr 2.99e-04 | 15,250 tok/s | 1612 ms/step
+step  12800/300000 | loss 4.0281 | lr 2.99e-04 | 15,224 tok/s | 1614 ms/step
+step  12850/300000 | loss 4.0595 | lr 2.99e-04 | 15,252 tok/s | 1611 ms/step
+step  12900/300000 | loss 4.0160 | lr 2.99e-04 | 15,252 tok/s | 1611 ms/step
+step  12950/300000 | loss 4.0171 | lr 2.99e-04 | 15,249 tok/s | 1612 ms/step
+step  13000/300000 | loss 3.9816 | lr 2.99e-04 | 15,248 tok/s | 1612 ms/step
+step  13050/300000 | loss 4.0156 | lr 2.99e-04 | 15,249 tok/s | 1612 ms/step
+step  13100/300000 | loss 4.0350 | lr 2.99e-04 | 15,237 tok/s | 1613 ms/step
+step  13150/300000 | loss 4.0168 | lr 2.99e-04 | 15,235 tok/s | 1613 ms/step
+step  13200/300000 | loss 4.0012 | lr 2.99e-04 | 15,240 tok/s | 1613 ms/step
+step  13250/300000 | loss 4.0022 | lr 2.99e-04 | 15,244 tok/s | 1612 ms/step
+step  13300/300000 | loss 4.0167 | lr 2.99e-04 | 15,219 tok/s | 1615 ms/step
+step  13350/300000 | loss 4.0206 | lr 2.99e-04 | 15,248 tok/s | 1612 ms/step
+step  13400/300000 | loss 4.0225 | lr 2.99e-04 | 15,241 tok/s | 1613 ms/step
+step  13450/300000 | loss 4.0104 | lr 2.99e-04 | 15,245 tok/s | 1612 ms/step
+step  13500/300000 | loss 4.0156 | lr 2.99e-04 | 15,243 tok/s | 1612 ms/step
+step  13550/300000 | loss 4.0228 | lr 2.99e-04 | 15,240 tok/s | 1613 ms/step
+step  13600/300000 | loss 4.0022 | lr 2.99e-04 | 15,240 tok/s | 1613 ms/step
+step  13650/300000 | loss 4.0327 | lr 2.99e-04 | 15,208 tok/s | 1616 ms/step
+step  13700/300000 | loss 3.9966 | lr 2.99e-04 | 15,238 tok/s | 1613 ms/step
+step  13750/300000 | loss 4.0219 | lr 2.99e-04 | 15,240 tok/s | 1613 ms/step
+step  13800/300000 | loss 4.0084 | lr 2.99e-04 | 15,237 tok/s | 1613 ms/step
+step  13850/300000 | loss 4.0136 | lr 2.99e-04 | 15,239 tok/s | 1613 ms/step
+step  13900/300000 | loss 4.0104 | lr 2.99e-04 | 15,235 tok/s | 1613 ms/step
+step  13950/300000 | loss 4.0030 | lr 2.99e-04 | 15,235 tok/s | 1613 ms/step
+step  14000/300000 | loss 3.9831 | lr 2.99e-04 | 15,234 tok/s | 1613 ms/step
+  [eval] step 14000 val_loss 4.0794
+  [save] checkpoints_32k_64l/ckpt_step14000.pt
+到达 --stop-step 14000，已存盘退出（可 --resume 续训）
+------------------------------------------------------------------------
+完成：14000 步 / 344,064,000 tokens | 纯训练 376.0 分钟 | 平均 15,252 tok/s | 显存峰值 14.21 GiB/卡
+整体 MFU ≈ 17.5%
+=== 64L 预训练结束 rc=0 2026-12-20T00:26:41Z ===

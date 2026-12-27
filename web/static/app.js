@@ -2,6 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const state = { device: 'auto', mode: 'chat', abort: null, history: [] };
+const urlModel = new URLSearchParams(location.search).get('model') || '';
 
 /* ---------------- 参数持久化 ---------------- */
 const prefs = JSON.parse(localStorage.getItem('v100.prefs') || '{}');
@@ -100,7 +101,8 @@ async function loadModels() {
     o.dataset.size = m.size_gb;
     sel.appendChild(o);
   }
-  if (prefs.model && list.some((m) => m.id === prefs.model)) sel.value = prefs.model;
+  if (urlModel && list.some((m) => m.id === urlModel)) sel.value = urlModel;
+  else if (prefs.model && list.some((m) => m.id === prefs.model)) sel.value = prefs.model;
   updateModelMeta();
   sel.onchange = () => { updateModelMeta(); savePrefs(); };
 }

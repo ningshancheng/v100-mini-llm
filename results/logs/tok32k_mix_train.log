@@ -1,0 +1,62 @@
+[sample] 可用 FineWeb shard: 10
+[sample] 读取 monkey 100MB ...
+[sample] monkey train=100.0MB, hold=200 篇
+[sample] 读取 FineWeb 100MB ...
+[sample] FineWeb train=96.0MB (47778 篇), hold=10.0MB (5092 篇)
+[sample] 合计训练样本 196.0MB，开始训练 BPE ...
+
+
+
+[train] BPE 训练完成 853.2s，vocab=32000
+[verify] len 32000 eos 0 im_start 1 im_end 2
+<|im_start|>user
+你好<|im_end|>
+<|im_start|>assistant
+
+{
+  "out": "/mnt/models/data/tokenizers/zh32k_mix_v1",
+  "vocab_size": 32000,
+  "monkey_train_mb": 100.0,
+  "fineweb_train_mb": 96.0,
+  "fineweb_shards_available": 10,
+  "fineweb_train_docs": 47778,
+  "fineweb_first_shard": "02dec92c653b17e9dea063c8df4fbb50217cb5f9e5189efcf98e2d14c4649a75",
+  "fineweb_last_shards": [
+    "fb0f62b2672b1d621a64cdf23f5f2e026a68d90c24e13770938141d8cf51c2e7",
+    "fdf2b8f7576a11d1aa201b27a9d59edff7be17e2b54f94c12f447325261b69f0"
+  ],
+  "monkey_holdout": {
+    "chars": 168435,
+    "tokens": 103766,
+    "tokens_per_char": 0.6161,
+    "chars_per_token": 1.6232
+  },
+  "monkey_holdout_old": {
+    "chars": 168435,
+    "tokens": 102840,
+    "tokens_per_char": 0.6106,
+    "chars_per_token": 1.6378
+  },
+  "fineweb_holdout": {
+    "chars": 400546,
+    "tokens": 243206,
+    "tokens_per_char": 0.6072,
+    "chars_per_token": 1.6469
+  },
+  "fineweb_holdout_old": {
+    "chars": 400546,
+    "tokens": 249012,
+    "tokens_per_char": 0.6217,
+    "chars_per_token": 1.6085
+  },
+  "seconds": 895.8,
+  "config": {
+    "score_min": 0.6,
+    "min_chars": 200,
+    "max_chars": 50000,
+    "min_cjk_chars": 50,
+    "min_cjk_ratio": 0.3,
+    "dedup": true
+  }
+}
+[done] 895.8s

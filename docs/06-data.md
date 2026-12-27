@@ -1,5 +1,9 @@
 # 数据：来源、构建、清洗与许可
 
+> 2026-12-21 起预训练语料扩展为 **monkey 5B + FineWeb-Edu-Chinese v2 5B**（新 32k 词表 `zh32k_mix_v1`），
+> 过滤规则与统计见 [09-32k-tokenizer-fineweb.md](09-32k-tokenizer-fineweb.md)；本节保留 6L/16L 的 monkey-only
+> 数据与 SFT v1–v4 数据说明，FineWeb 许可见 §6。
+
 > 本仓库**不包含**任何原始数据、token 缓存或 checkpoint。这里只记录数据来源、构建方法、
 > 审计数字和许可提示；复现时请从原发布方下载并自行遵守其许可。
 > 许可信息来自本地 `data/external_sft/MANIFEST.md` 与数据集卡，**公开再分发前请再复核一次**。
@@ -111,22 +115,34 @@ python scripts/clean_sft_mix.py \
 | CodeFeedback 中文 | 155,258 条；97.3% 输出代码、**93.4% >512 token**、16.6% 含占位/拒绝词；均值 855 token |
 | COIG leetcode | 约 82% >512；可用约 2 千条 |
 | v4 目标 | 约 812,098 条：本地 55 万、MathInstruct 5 万、CodeFeedback 1 万、leetcode 2 千、短代码 2 万、格式 5 千、续写 2 万、统一身份 1 千等 |
-| 状态 | P0 完成；**SFT v4 训练未启动**；P1 过滤/构造尚未完整落盘 |
+| 状态 | P0/P1/P2 均已完成；**SFT v4 已训练并评测（回退）**；v4b 数据已修但训练被 SIGTERM 中断（无 checkpoint） |
 
 关键发现：**512 上下文下 CodeFeedback 只有约 6.6% 可用**，这解释了 v3 代码类只有
 7.90/20——大量长代码在进入 cache 时已被截断/丢弃。v4 的代码目标从 8 万改为
 “约 1 万短代码 + 短代码补充”，或单独评估 1024/2048 上下文改造。
 
-## 5. 许可与再分发提示
+## 5. SFT v4 实际数据与 v4b 修复（摘要）
+
+- P1/P2 实际落盘：本地 550k、MathInstruct 50k、CodeFeedback 短 7,706、leetcode 短 2,000、
+  身份 1k、格式 5k、短代码 19,912、续写 20k，复用 v3 外部 152,084；合计 **807,702**（chat 787,702 + continuation 20,000）。
+- `cache/sft_v4`：753,231 条 / 203.87M token（train 749,580 / val 3,651）。
+- v4b 修复：原始 905,718 → 清身份 28,042 → 删空 assistant 33,161 → 去评测重叠 10 → 剩余 844,505 →
+  抽 550,000；重建 `cache/sft_v4b` = 751,515 条（train 747,872 / val 3,643）/ 207.75M token。
+- SFT v4 训练 46,848 步（纯 223.2 分钟）并完成评测：v4 相对 v3 回退（A/B 46.6%），根因是空 assistant；
+  v4b 训练于 2026-12-20 00:02 北京时间被 SIGTERM 中断（step 400/46,742，无 checkpoint）。
+  详见 [07-sft-v4-next.md](07-sft-v4-next.md)；数据重建脚本 `scripts/build_sft_v4_local_clean.py`。
+
+## 6. 许可与再分发提示
 
 | 数据 | 用途 | 许可线索 | 备注 |
 |---|---|---|---|
-| Mobvoi 序列猴子 | 预训练 | Apache-2.0（上游 README） | 不随仓库分发 |
+| Mobvoi 序列猴子 | 预训练（6L/16L 与 32k 混合线） | Apache-2.0（上游 README） | 不随仓库分发 |
+| `opencsg/chinese-fineweb-edu-v2` | 32k 混合预训练（5B token） | 数据集卡 **apache-2.0**（2026-12-27 核对 hf-mirror；卡上已标注 deprecated，推荐 v2.1） | 不随仓库分发；内部 8 个来源的原始许可建议再核 |
 | BAAI/COIG | SFT v3 | 数据集卡 Apache-2.0；**LeetCode 子集源自 CC-BY-SA-4.0 的 doocs/leetcode** | 混合许可；如再分发需遵循对应子集 |
 | CohereLabs/aya_dataset（中文） | SFT v3 | 本地记录 Apache-2.0 | 使用前复核数据集卡 |
 | Mutonix/RefGPT-Fact（中文） | SFT v3 | 本地记录 Apache-2.0 | 使用前复核 |
 | dlface/CodeFeedback-Filtered-Instruction-Chinese | SFT v3 | 本地记录 Apache-2.0 | 使用前复核 |
-| ALmonster/MathInstruct-Chinese | SFT v4 评估/计划 | 本地记录 MIT；上游子集另核 | 使用前复核 |
+| ALmonster/MathInstruct-Chinese | SFT v4 训练 | 本地记录 MIT；上游子集另核 | 使用前复核 |
 | minimind `sft_t2t_mini.jsonl` | SFT v1–v3 | 来源 minimind；数据混合许可以其说明为准 | **不随仓库分发** |
 | 160/38 题评测集 | 评测 | 本项目自编，随仓库分发 | 未记录污染审计，见 [05-evaluation.md](05-evaluation.md) |
 

@@ -1,0 +1,50 @@
+W1219 16:00:18.384000 315349 torch/distributed/run.py:793] 
+W1219 16:00:18.384000 315349 torch/distributed/run.py:793] *****************************************
+W1219 16:00:18.384000 315349 torch/distributed/run.py:793] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1219 16:00:18.384000 315349 torch/distributed/run.py:793] *****************************************
+========================================================================
+设备      : 2 × Tesla V100-SXM2-16GB
+基座      : checkpoints_16l_pilot/ckpt_step305000.pt
+参数量    : 346.7M | block=512
+数据      : 751,515 条对话（train 747,872 / val 3,643），207,754,259 token
+超参      : lr=1e-05 | batch=8×2 | steps=46742 | warmup=50 | eos_weight=3.0
+========================================================================
+step     50/46742 | loss 3.7972 | lr 1.00e-05 | 27,970 tok/s | 293 ms/step
+step    100/46742 | loss 3.6903 | lr 1.00e-05 | 28,816 tok/s | 284 ms/step
+step    150/46742 | loss 3.5997 | lr 1.00e-05 | 28,797 tok/s | 284 ms/step
+step    200/46742 | loss 3.3896 | lr 1.00e-05 | 28,684 tok/s | 286 ms/step
+step    250/46742 | loss 3.3585 | lr 1.00e-05 | 28,754 tok/s | 285 ms/step
+step    300/46742 | loss 3.1897 | lr 1.00e-05 | 28,707 tok/s | 285 ms/step
+step    350/46742 | loss 3.0728 | lr 1.00e-05 | 28,826 tok/s | 284 ms/step
+step    400/46742 | loss 2.9352 | lr 1.00e-05 | 28,809 tok/s | 284 ms/step
+W1219 16:02:24.896000 315349 torch/distributed/elastic/agent/server/api.py:704] Received 15 death signal, shutting down workers
+W1219 16:02:24.897000 315349 torch/distributed/elastic/multiprocessing/api.py:897] Sending process 315388 closing signal SIGTERM
+W1219 16:02:24.899000 315349 torch/distributed/elastic/multiprocessing/api.py:897] Sending process 315389 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/mnt/models/venv-llm/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 260, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 137, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 696, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 855, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/mnt/models/venv-llm/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 315349 got signal: 15

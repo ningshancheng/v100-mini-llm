@@ -82,6 +82,7 @@ class GPTConfig:
     dropout: float = 0.1
     vocab_size: int = VOCAB_SIZE
     loss_chunk: int = 2048          # 分块算交叉熵的行数，词表大时防止 OOM
+    tie_embeddings: bool = False    # 共享 token embedding 与 lm_head（32k 方案开启）
 
     @property
     def head_size(self) -> int:
@@ -174,6 +175,8 @@ class GPT(nn.Module):
         self.ln_final = nn.LayerNorm(config.n_embd)
         self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False)
         self.apply(self._init_weights)
+        if config.tie_embeddings:
+            self.lm_head.weight = self.token_embedding_table.weight
 
     def _init_weights(self, module):
         if isinstance(module, nn.Linear):
@@ -454,7 +457,8 @@ def run(args):
     vocab_size, _ = tokenizer_info(args.tokenizer)
     cfg = GPTConfig(block_size=args.block_size, n_layer=args.n_layer,
                     n_head=args.n_head, n_embd=args.n_embd, dropout=args.dropout,
-                    vocab_size=vocab_size, loss_chunk=args.loss_chunk)
+                    vocab_size=vocab_size, loss_chunk=args.loss_chunk,
+                    tie_embeddings=args.tie_embeddings)
     model = GPT(cfg).to(dev)
     n_params = sum(p.numel() for p in model.parameters())
     if args.compile:
@@ -698,6 +702,8 @@ def parse_args(argv=None):
     p.add_argument("--n-head", type=int, default=12)
     p.add_argument("--n-embd", type=int, default=768)
     p.add_argument("--dropout", type=float, default=0.1)
+    p.add_argument("--tie-embeddings", action="store_true",
+                   help="共享 token embedding 与 lm_head；32k 方案开启")
 
     p.add_argument("--per-device-batch-size", type=int, default=24)
     p.add_argument("--grad-accum", type=int, default=2)

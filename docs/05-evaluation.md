@@ -64,6 +64,7 @@
 | 38 题轮 | 38 | 6L-SFT-v1 / 旧SFT / 6L base | 1 个 AI | 8.05 / 7.34 / 6.16 |
 | 160 题轮（SFT v1 评测） | 160 | 6L-SFT-v1 / 旧SFT / 6L base | 1 个 AI | 8.06 / 7.07 / 6.33 |
 | 160 题轮（v3 轮） | 160 | **16L-SFT-v3 / 6L-SFT-v1 / 16L-base** | **4 个 AI** | **11.49 / 8.13 / 7.62** |
+| 160 题轮（v4 轮） | 160 | **16L-SFT-v3 / 16L-SFT-v4 / 6L-SFT-v1** | **4 个 AI** | **12.01 / 11.26 / 8.97** |
 
 **可比性规则：**
 
@@ -71,6 +72,11 @@
 - 同一模型跨轮也会漂移：6L-SFT-v1 在 160 题轮 8.06、v3 轮 8.13；不能拿 11.49 去和 8.06 比。
 - 6L base（6.33）与 16L base（7.62）是不同基座，不能当“同模型跨轮”。
 - 38 题轮与 160 题轮的模型集合相同，但题集不同；A/B 也不可直接比样本量不同的 CI。
+- v4 轮（2026-12-19）：v4 vs v3 A/B **46.6%**（39.7–53.4%，55 胜/39 平/66 负），
+  v4 vs 6L-SFT-v1 72.2%，v3 vs 6L-SFT-v1 80.0%；v4 未能超过 v3，**v3 仍是默认候选**。
+  v4 在中文常识回退（7.70 vs 13.40），根因是空 assistant 数据；详见
+  [07-sft-v4-next.md](07-sft-v4-next.md)。v4 轮与 v3 轮的绝对分不可跨轮比较（12.01 vs 11.49
+  是不同轮次/评判员的结果，不能读成“v3 变好了”）。
 
 ## 4. 推理侧惩罚（只在 6L-SFT-v1 上验证）
 
@@ -119,6 +125,8 @@
 7. **SFT v1 无训练日志**；v2 无 AI 盲评；v3 的 val_loss 是新 val、30-batch 抽评，
    不能与 v1/v2 的旧 val 全量值比较。
 8. **6L 的 3 次重启原因未记录**；训练 eval 与独立复评的窗口抽样不同。
+9. **SFT v4 已训练但回退，v4b 训练被中断**：v4 只完成一轮 160 题评测；v4b 数据已重建但无 checkpoint、
+   无评测，因此无法回答“修掉空 assistant 后是否能超过 v3”。
 
 ## 6. 复现
 
@@ -137,7 +145,7 @@ python scripts/score_sft.py --analyze runs/sft_v3_eval_160 \
   --pair "16L-SFT-v3,6L-SFT-v1" --pair "16L-SFT-v3,16L-base" --pair "6L-SFT-v1,16L-base"
 ```
 
-历史产物：`results/eval/sft-v3-160/`、`results/eval/sft-v1-160/`、`results/eval/sft-v1-38/`。
+历史产物：`results/eval/sft-v3-160/`、`results/eval/sft-v4-160/`、`results/eval/sft-v1-160/`、`results/eval/sft-v1-38/`。
 其中 `sft-v1-160` 对应原目录 `sft_eval_v2_160`（目录名的“v2”指**题集** v2，不是 SFT v2）。
 `results/eval/sft-v2-auto/` 是 SFT v2 的自动评测，没有盲评。
 

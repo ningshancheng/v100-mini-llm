@@ -16,12 +16,17 @@
 # 主要环境变量：
 #   OUT_DIR CACHE TOKENIZER N_LAYER N_EMBD N_HEAD PER_DEVICE_BATCH_SIZE GRAD_ACCUM
 #   MAX_STEPS STOP_STEP WARMUP_STEPS LR EVAL_INTERVAL EVAL_BATCHES SAVE_INTERVAL
-#   LOG_INTERVAL LOSS_CHUNK RESUME FORCE COMPILE GPU_LOG
+#   LOG_INTERVAL LOSS_CHUNK RESUME FORCE COMPILE GPU_LOG TIE_EMBEDDINGS
 #   TORCHRUN CUDA_VISIBLE_DEVICES XID_POLL STOP_GRACE
 #
 # 默认配方（16L / 346.7M / bs8×accum3 / 24,576 token/step）即 2026-12 实际全量训练配置：
 #   N_LAYER=16 PER_DEVICE_BATCH_SIZE=8 GRAD_ACCUM=3 MAX_STEPS=305000 STOP_STEP=0
 # 6L 全量（bs12×accum2）建议用 scripts/run_pretrain_thermal.sh。
+# 32k 词表 + tied 的 32L×1024 全量配方（400k 步 / 9.83B token，见 docs/10）：
+#   TIE_EMBEDDINGS=1 N_LAYER=32 N_EMBD=1024 N_HEAD=16 PER_DEVICE_BATCH_SIZE=6 \
+#   GRAD_ACCUM=4 MAX_STEPS=400000 WARMUP_STEPS=4000 LR=3e-4 EVAL_BATCHES=20 \
+#   CACHE=cache/tokens_mix10b_32k.bin TOKENIZER=data/tokenizers/zh32k_mix_v1 \
+#   OUT_DIR=checkpoints_32k_32l_mix bash scripts/run_pretrain.sh
 set -uo pipefail
 
 cd "$(dirname "$0")/.." || exit 1
@@ -53,6 +58,7 @@ LOSS_CHUNK="${LOSS_CHUNK:-1024}"
 RESUME="${RESUME:-0}"
 FORCE="${FORCE:-0}"
 COMPILE="${COMPILE:-0}"
+TIE_EMBEDDINGS="${TIE_EMBEDDINGS:-0}"
 GPU_LOG="${GPU_LOG:-}"
 NPROC="${NPROC:-2}"
 XID_POLL="${XID_POLL:-5}"
@@ -81,6 +87,9 @@ fi
 EXTRA_ARGS=()
 if [[ "$COMPILE" == "1" ]]; then
   EXTRA_ARGS+=(--compile)
+fi
+if [[ "$TIE_EMBEDDINGS" == "1" ]]; then
+  EXTRA_ARGS+=(--tie-embeddings)
 fi
 if [[ -n "$GPU_LOG" ]]; then
   mkdir -p "$(dirname "$GPU_LOG")"

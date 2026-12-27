@@ -3,8 +3,9 @@
 > 这份文件是给仓库所有者审核用的，**正式公开前可以删除**。
 > 当前交付：`/mnt/models/v100-mini-llm`，与 `LLMs-Zero-to-Hero` 同级。
 > 目标仓库：<https://github.com/ningshancheng/v100-mini-llm.git>（用户提供；GitHub 用户名已改为 `ningshancheng`）。
-> 已做本地 git 初始化与提交，提交作者已改为 `ningshancheng <ningshancheng@users.noreply.github.com>`；
-> **没有添加远端、没有 push**。是否需要推送、推到哪个分支，请审核后明确指示（AGENTS.md 的红线仍然有效）。
+> 已做本地 git 初始化与提交，提交作者为 `ningshancheng <ningshancheng@users.noreply.github.com>`；
+> `origin` 指向目标仓库。**2026-12-19 的首次交付没有 push**；**2026-12-27 用户明确要求把近期工作同步到
+> 这个仓库后，已追加提交并 push 到 `origin/main`**（见 §7）。
 
 ## 1. 这次剥离的边界
 
@@ -117,13 +118,12 @@
    若希望公开教学 notebook，请确认（需脱敏、加归属、清内嵌图/本机路径）。
 4. **原始 AI 评测输出**：`results/eval` 含 minimind 身份残留、错误事实等模型输出；
    作为“能力边界证据”保留。是否介意公开？可改为只保留汇总。
-5. **SFT v4 P1 并行工作**：提取期间检测到另一个会话在写原仓库
-   `scripts/build_sft_v4_filtered.py` 并运行 `--only math/code/leetcode` 过滤
-   （`/mnt/models/data/sft_v4`），**不是本轮提取操作，也不是本仓库团队成员**。
-   本轮未触碰、未纳入；若希望合并进 v4 数据/文档，请告知。
+5. **SFT v4 P1 并行工作**：已解决——P1/P2 与 v4 训练/评测都已完成，相关内容已按 §7 纳入；
+   v4b 数据修复完成但训练被中断，结论见 `docs/07-sft-v4-next.md`。
 6. **数据许可**：Aya/RefGPT/CodeFeedback/MathInstruct 的许可目前只有本地 `MANIFEST` 记录；
    公开前请复核数据集卡。`sft_t2t_mini` 与 `mobvoi` 不随仓库分发。
-7. **是否推送**：本地已提交但**未添加远端、未推送**；目标仓库和分支（默认 `main`）已明确，但需要你在当前对话明确说“推”后我才执行；你也可以按我给出的命令自己执行。
+7. **是否推送**：2026-12-27 用户要求“把近期工作同步到这里”，已追加提交并 push 到 `origin/main`；
+   此前 2026-12-19 的首次交付未推送。后续如需再推送，仍需新的明确指示。
 8. **是否保留 `REVIEW.md`**：建议公开前删除；`NOTICE.md` 保留。
 9. **SFT 图**：当前只有预训练图；若需要，我可以从现有 CSV 补 2–3 张 SFT 指标/错误分类图。
 10. **实验复跑**：是否要我补跑一次小规模 smoke（例如 6L/16L 1–2 步）来验证启动脚本？
@@ -143,7 +143,63 @@
 - 原仓库未被本轮提取修改；`llm-web`（8770）未被停止/重启，只做了只读 GET。
 - 并行会话的 `build_sft_v4_filtered.py` 进程不在本仓库交付范围内。
 
+## 7. 2026-12-27 增补同步：32k/32L 预训练与 SFT v4
+
+**用户指示**：2026-12-27 “把近期工作同步到 `ningshancheng/v100-mini-llm`”，“补充一下，在这个仓库里”，
+并实测了 32L base 的 Web 续写；因此本轮除补齐内容外，还执行了本地提交与 `git push origin main`。
+
+### 7.1 纳入
+
+| 类别 | 内容 |
+|---|---|
+| 新文档 | `docs/09-32k-tokenizer-fineweb.md`（新 32k 词表、FineWeb v2 质检/过滤、10B 混合 cache）、`docs/10-32k-32l-pretraining.md`（容量探针、形状 A/B、32L×1024 400k 全量、独立复评与口径） |
+| 新脚本 | `train_zh32k_mix.py`、`mix_data_utils.py`、`build_mix_cache.py`、`probe_tie_memory.py`；`build_sft_v4_filtered.py`、`build_sft_v4_chat_mix.py`、`build_sft_v4_cont_cache.py`、`build_sft_v4_local_clean.py`、`gen_sft_v4_*.py` |
+| 代码改动 | `src/train_gpt_ddp.py` 合并 `--tie-embeddings`；`scripts/run_pretrain.sh` 支持 `TIE_EMBEDDINGS=1`；`web/static/app.js` 支持 `?model=` 指定模型；`scripts/plot_pretrain_curve.py` 支持通用标题/ylim |
+| 结果 | 32k 线训练/eval 日志、SFT v4 训练/评测日志与 `results/eval/sft-v4-160/`、`results/figures/pretrain_32k_32l_mix.png`、`results/reports/pretrain_32l_mix_report.md` |
+| 文档更新 | README（32k/32L 结果、SFT v4、边界/下一步）、03/04/05/06/08；`07-sft-v4-next.md` 从“v4 未训练”改写为 v4 实际结果 + v4b 修复/中断 |
+
+### 7.2 关键修正/口径
+
+- SFT v4 已训练（46,848 步）并评测：v4 相对 v3 回退（同轮 11.26 vs 12.01；A/B 46.6%）；
+  根因是 `local_550k` 含 20,677 行空 assistant。v4b 修数据后训练在 step 400 被 SIGTERM 中断、无 checkpoint。
+- 32L 混合线训练日志快速 eval 3.0867 与独立复评 3.2654 的差异已解释：快速 eval 只覆盖最前 122,880 token；
+  245,760 token 为 3.1329、491,520 token 为 3.2654。**最终以 3.2654 为准**。
+- 32L×1024 与 6L/12L/16L 不可直接比 val_loss（词表、数据、步数都不同）；README 已明确
+  没有“32L 比 16L 好”的证据。
+- FineWeb 数据集卡为 **Apache-2.0**（hf-mirror 2026-12-27 核对；已标注 deprecated，推荐 v2.1）。
+- 180W 上限相对 210W 吞吐约降 4–5%；温度保护 0 次、Xid 0。
+
+### 7.3 排除（及理由）
+
+| 排除项 | 理由 |
+|---|---|
+| `checkpoints*/`、`cache/`、原始数据、`*.pt` | 体积大、可能含第三方数据，仓库约定不收录 |
+| `download_fineweb_resume.sh`、`gpu_temp_guard*.sh`、`start_pretrain_32k_32l_mix.sh`、`check_32l_mix_status.sh`、`restore_web_after_train.sh`、`run_ab_32k.sh`、`run_pretrain_32k_32l*.sh`、`run_pretrain_32k_64l.sh` | 本机 systemd/aria2/温度守护等一次性运维脚本；关键配方已写进 docs/08–10 的复现命令（`run_pretrain.sh` 已支持 32k/tied/bs6×accum4） |
+| `train_zh32k_final.py`、`tokenizer_compare.py` | 早期中间实验（单源 `zh32k_final` 与 32k/48k/64k 选型）；最终词表配方是 `train_zh32k_mix.py` |
+| v4/v4b 原始数据、`cache/sft_v4b`、ad-hoc 过滤中间 JSON | 体积大/含第三方数据；脚本与计数已保留 |
+| `run_pretrain_32k_32l_mix.sh` 的原 systemd wrapper | 由 `run_pretrain.sh` 环境变量方案替代，避免把主机名/venv 路径带进仓库 |
+| `src/video/build_gpt.ipynb`、`AGENTS.md` 等 | 与 12-19 首次交付相同，继续排除（上游 notebook/内部规则） |
+
+### 7.4 验证（本轮）
+
+- `python -m py_compile`：全部 `.py`（含新增脚本）通过；`bash -n`：全部 `.sh` 通过。
+- `scripts/build_sft_v4_local_clean.py` 在原始 `sft_t2t_mini.jsonl` 上实跑：
+  905,718 → 28,042 → 33,161 → 10 → 844,505 → 写 550,000，与 v4b 文档计数一致；
+  与 v4b 实际 55 万条抽样重叠 532,028 条（当时 seed 未记录，重跑固定 seed=20261219，属抽样差异）。
+- 32L 曲线用 `plot_pretrain_curve.py` 从新日志重绘成功（8,000 个记录点，val 最终 3.0867）。
+- 新增脚本均无 `/mnt/models`、`/mnt/data2`、`venv-llm`、`src/video` 绝对路径（`grep` 检查为空）。
+- 日志/评测产物无 API key、密码、SSH key 等模式（grep 检查）；新文件均 < 1MB；无权重/缓存/原始数据。
+- 未在本轮重跑 32k 词表/cache/32L 训练/v4 训练（已在 12-19~12-27 实际跑过，日志为证）；
+  未在无 GPU 环境下独立验证 v4b 训练脚本（v4b 训练被中断，无结果）。
+
+### 7.5 待确认/后续
+
+1. `REVIEW.md` 是否公开前删除（沿用 12-19 建议）；`NOTICE.md`/`LICENSE` 保留。
+2. SFT v4b 是否重跑；32k base 上的 SFT（需用 `zh32k_mix_v1` 重新 tokenize）是否启动。
+3. 32L vs 16L 的同数据/同词表对照是否需要补做；验证区异质性的根因（分块来源/顺序）可进一步查。
+4. Aya/RefGPT/CodeFeedback/MathInstruct 的许可以及 FineWeb 内部 8 个来源的许可建议公开前再核。
+
 ---
 
-**审核建议**：先看 [README.md](README.md) 的结果与边界，再看本文件的 §2（修正点）和 §5（待确认）；
-最后看 `results/` 与 `docs/`。确认后再决定是否删除本文件、加远端、推送。
+**审核建议**：先看 [README.md](README.md) 的结果与边界，再看本文件的 §2（修正点）、§7（本轮增补）和 §5（待确认）；
+最后看 `results/` 与 `docs/`。本文件建议正式公开前删除。

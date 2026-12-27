@@ -28,6 +28,17 @@ python src/train_gpt_ddp.py --prepare \
   --data-path data/corpus.jsonl --cache cache/tokens_qwen.bin \
   --tokenizer Qwen/Qwen2.5-0.5B --max-lines 0
 
+# 32k 混合线：新词表 + 10B 混合 cache（5B monkey + 5B FineWeb；详见 docs/09）
+python scripts/train_zh32k_mix.py \
+  --monkey data/mobvoi_seq_monkey_general_open_corpus.jsonl \
+  --fineweb-dir data/chinese-fineweb-edu-v2 \
+  --out data/tokenizers/zh32k_mix_v1
+python scripts/build_mix_cache.py \
+  --tokenizer data/tokenizers/zh32k_mix_v1 \
+  --monkey data/mobvoi_seq_monkey_general_open_corpus.jsonl \
+  --fineweb-dir data/chinese-fineweb-edu-v2 \
+  --out cache/tokens_mix10b_32k.bin
+
 # SFT v3 数据：本地 + 外部 -> 去重/切 val -> tokenize -> 清洗
 python scripts/build_sft_v3_mix.py \
   --local data/sft_t2t_mini.jsonl --external-dir data/external_sft \
@@ -59,6 +70,20 @@ eval 每 2k、save 每 2k、保留最近 2 个；每 5s 查 Xid，新增即 SIGI
 OUT_DIR=checkpoints_pretrain_12l N_LAYER=12 STOP_STEP=10000 \
   bash scripts/run_pretrain.sh
 ```
+
+### 32k 混合线：32L×1024 / 400k 步 / 9.83B token（2026-12 全量，约 120.5h 纯训练）
+
+```bash
+TIE_EMBEDDINGS=1 N_LAYER=32 N_EMBD=1024 N_HEAD=16 \
+PER_DEVICE_BATCH_SIZE=6 GRAD_ACCUM=4 \
+MAX_STEPS=400000 WARMUP_STEPS=4000 LR=3e-4 EVAL_BATCHES=20 \
+CACHE=cache/tokens_mix10b_32k.bin TOKENIZER=data/tokenizers/zh32k_mix_v1 \
+OUT_DIR=checkpoints_32k_32l_mix bash scripts/run_pretrain.sh
+```
+
+实测：墙钟 124h17m、纯训练 120h30m、平均 22,661 tok/s、MFU 23.7%、Xid 0；
+180W 功耗上限下约 22.3k tok/s。显存 13.45 GiB/卡（日志峰值），nvidia-smi 约 14.77 GiB/卡。
+详见 [10-32k-32l-pretraining.md](10-32k-32l-pretraining.md)。
 
 ### 6L 全量（bs12×accum2，带热守护）
 
@@ -92,6 +117,24 @@ bash scripts/run_sft.sh
 eval 2k、save 5k。v3 实测纯训练 277.9min、显存 11.95 GiB/卡。
 输出：`checkpoints_sft_v3/train.log`、`sft_step*.pt`、`sft_latest.pt`。
 
+SFT v4 数据（2026-12-19，实际跑过 v4，结果回退，见 [07-sft-v4-next.md](07-sft-v4-next.md)）：
+
+```bash
+# v4 过滤/合成（需要外部数据目录 data/external_sft/ 与 data/sft_v4/）
+python scripts/build_sft_v4_filtered.py          # MathInstruct / CodeFeedback / leetcode / 本地降采样
+python scripts/gen_sft_v4_identity.py            # 1k 统一身份
+python scripts/gen_sft_v4_format.py              # 5k 格式任务
+python scripts/gen_sft_v4_short_code.py          # 19,912 短代码（带执行校验）
+python scripts/gen_sft_v4_continuation.py        # 20k 续写（需要预训练 token cache）
+python scripts/build_sft_v4_chat_mix.py          # 合并 chat 来源 -> train/val
+# 之后用 train_gpt_sft.py --prepare + clean_sft_mix.py 构 cache/sft_v4；续写 cache 单独：
+python scripts/build_sft_v4_cont_cache.py
+
+# v4b 修复空 assistant（从原始 sft_t2t_mini 重建本地 550k；过滤计数见 docs/07）
+python scripts/build_sft_v4_local_clean.py \
+  --src data/sft_t2t_mini.jsonl --out data/sft_v4/local_550k_clean.jsonl
+```
+
 SFT 续训：`RESUME=1 ... bash scripts/run_sft.sh`。注意：**SFT 续训不恢复 sampler 位置**，
 只保证权重/优化器/调度连续，数据会从起点重新采样。
 v1 的配置中途换过 batch/卡数（前 2k bs8×2 卡、后 10k bs10×1 卡）且没有训练日志，
@@ -111,6 +154,15 @@ python scripts/eval_final.py \
 
 `--batch-size 4` 是为了 16GB 上留余量；eval loss 用分块 CE。默认 `--samples 2`、
 temp 0.8、top-k 50。
+
+### 32L 混合线独立复评
+
+```bash
+python scripts/eval_final.py \
+  --ckpt checkpoints_32k_32l_mix/ckpt_step400000.pt \
+  --cache cache/tokens_mix10b_32k.bin --batch-size 4 --val-batches 240 --gen 120 \
+  > runs/pretrain_32l_mix_final_eval.log 2>&1
+```
 
 ### SFT 160 题自动指标 + 盲评
 

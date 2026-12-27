@@ -1,0 +1,125 @@
+[init] FineWeb 可用 shard: 24
+[mix] 0.201B/10.0B | monkey 0.100B | fineweb 0.100B | 1584k tok/s | shards=0
+[mix] 0.401B/10.0B | monkey 0.201B | fineweb 0.200B | 2086k tok/s | shards=1
+[mix] 0.602B/10.0B | monkey 0.301B | fineweb 0.300B | 2211k tok/s | shards=1
+[mix] 0.803B/10.0B | monkey 0.402B | fineweb 0.401B | 2398k tok/s | shards=1
+[mix] 1.005B/10.0B | monkey 0.502B | fineweb 0.502B | 2440k tok/s | shards=2
+[mix] 1.206B/10.0B | monkey 0.603B | fineweb 0.603B | 2461k tok/s | shards=2
+[mix] 1.406B/10.0B | monkey 0.703B | fineweb 0.703B | 2498k tok/s | shards=3
+[mix] 1.608B/10.0B | monkey 0.804B | fineweb 0.804B | 2480k tok/s | shards=3
+[mix] 1.809B/10.0B | monkey 0.904B | fineweb 0.905B | 2550k tok/s | shards=4
+[mix] 2.010B/10.0B | monkey 1.004B | fineweb 1.006B | 2540k tok/s | shards=4
+[mix] 2.211B/10.0B | monkey 1.105B | fineweb 1.106B | 2590k tok/s | shards=4
+[mix] 2.413B/10.0B | monkey 1.205B | fineweb 1.207B | 2597k tok/s | shards=5
+[mix] 2.614B/10.0B | monkey 1.306B | fineweb 1.308B | 2591k tok/s | shards=5
+[mix] 2.814B/10.0B | monkey 1.406B | fineweb 1.408B | 2610k tok/s | shards=6
+[mix] 3.015B/10.0B | monkey 1.506B | fineweb 1.509B | 2599k tok/s | shards=6
+[mix] 3.216B/10.0B | monkey 1.606B | fineweb 1.610B | 2635k tok/s | shards=7
+[mix] 3.417B/10.0B | monkey 1.707B | fineweb 1.710B | 2613k tok/s | shards=7
+[mix] 3.618B/10.0B | monkey 1.807B | fineweb 1.811B | 2639k tok/s | shards=7
+[mix] 3.819B/10.0B | monkey 1.907B | fineweb 1.912B | 2640k tok/s | shards=8
+[mix] 4.020B/10.0B | monkey 2.007B | fineweb 2.013B | 2633k tok/s | shards=8
+[mix] 4.221B/10.0B | monkey 2.108B | fineweb 2.113B | 2647k tok/s | shards=9
+[mix] 4.422B/10.0B | monkey 2.208B | fineweb 2.214B | 2634k tok/s | shards=9
+[mix] 4.622B/10.0B | monkey 2.308B | fineweb 2.314B | 2658k tok/s | shards=9
+[mix] 4.823B/10.0B | monkey 2.408B | fineweb 2.415B | 2663k tok/s | shards=10
+[mix] 5.023B/10.0B | monkey 2.508B | fineweb 2.515B | 2659k tok/s | shards=10
+[mix] 5.224B/10.0B | monkey 2.609B | fineweb 2.615B | 2660k tok/s | shards=11
+[mix] 5.425B/10.0B | monkey 2.709B | fineweb 2.716B | 2652k tok/s | shards=11
+[mix] 5.625B/10.0B | monkey 2.809B | fineweb 2.816B | 2665k tok/s | shards=12
+[mix] 5.827B/10.0B | monkey 2.909B | fineweb 2.917B | 2658k tok/s | shards=12
+[mix] 6.028B/10.0B | monkey 3.010B | fineweb 3.018B | 2672k tok/s | shards=12
+[mix] 6.228B/10.0B | monkey 3.110B | fineweb 3.118B | 2671k tok/s | shards=13
+[mix] 6.429B/10.0B | monkey 3.210B | fineweb 3.219B | 2665k tok/s | shards=13
+[mix] 6.631B/10.0B | monkey 3.311B | fineweb 3.320B | 2668k tok/s | shards=14
+[mix] 6.832B/10.0B | monkey 3.411B | fineweb 3.421B | 2656k tok/s | shards=14
+[mix] 7.033B/10.0B | monkey 3.511B | fineweb 3.522B | 2670k tok/s | shards=15
+[mix] 7.235B/10.0B | monkey 3.612B | fineweb 3.623B | 2662k tok/s | shards=15
+[mix] 7.435B/10.0B | monkey 3.712B | fineweb 3.723B | 2674k tok/s | shards=15
+[mix] 7.636B/10.0B | monkey 3.812B | fineweb 3.823B | 2671k tok/s | shards=16
+[mix] 7.837B/10.0B | monkey 3.913B | fineweb 3.924B | 2665k tok/s | shards=16
+[mix] 8.038B/10.0B | monkey 4.013B | fineweb 4.025B | 2671k tok/s | shards=17
+[mix] 8.240B/10.0B | monkey 4.113B | fineweb 4.127B | 2664k tok/s | shards=17
+[mix] 8.441B/10.0B | monkey 4.213B | fineweb 4.228B | 2678k tok/s | shards=17
+[mix] 8.642B/10.0B | monkey 4.314B | fineweb 4.328B | 2666k tok/s | shards=18
+[mix] 8.843B/10.0B | monkey 4.414B | fineweb 4.429B | 2675k tok/s | shards=18
+[mix] 9.044B/10.0B | monkey 4.514B | fineweb 4.530B | 2674k tok/s | shards=19
+[mix] 9.245B/10.0B | monkey 4.614B | fineweb 4.631B | 2669k tok/s | shards=19
+[mix] 9.446B/10.0B | monkey 4.715B | fineweb 4.731B | 2674k tok/s | shards=20
+[mix] 9.646B/10.0B | monkey 4.815B | fineweb 4.831B | 2670k tok/s | shards=20
+[mix] 9.847B/10.0B | monkey 4.915B | fineweb 4.932B | 2679k tok/s | shards=20
+[mix] 10.000B/10.0B | monkey 5.000B | fineweb 5.000B | 2679k tok/s | shards=21
+{
+  "tokens": 10000000000,
+  "bytes": 20000000000,
+  "seconds": 3733.3,
+  "sources": {
+    "monkey": {
+      "path": "/mnt/models/data/mobvoi_seq_monkey_general_open_corpus.jsonl",
+      "target_tokens": 5000000000,
+      "tokens": 5000000000,
+      "docs": 9413000
+    },
+    "fineweb": {
+      "dir": "/mnt/data2/chinese-fineweb-edu-v2/data",
+      "target_tokens": 5000000000,
+      "tokens": 5000000000,
+      "docs_kept": 4560000,
+      "docs_seen": 6380390,
+      "filter": {
+        "low_score": 822081,
+        "low_cjk_ratio": 17044,
+        "short": 31187,
+        "low_cjk": 446772,
+        "drop_source": 107716,
+        "downweight": 393742,
+        "dup": 1845,
+        "long": 3
+      },
+      "source_seen": {
+        "CCI3": 1231802,
+        "IndustryCorpus2": 1621533,
+        "MiChao": 134064,
+        "WuDao": 293916,
+        "TeleChat": 953925,
+        "SkyPile": 651546,
+        "wanjuan": 726012,
+        "ChineseWebText": 767592
+      },
+      "source_kept": {
+        "CCI3": 1058534,
+        "IndustryCorpus2": 995506,
+        "WuDao": 289220,
+        "TeleChat": 394016,
+        "SkyPile": 559458,
+        "wanjuan": 604518,
+        "ChineseWebText": 658748
+      },
+      "shards_used": [
+        "02dec92c653b17e9dea063c8df4fbb50217cb5f9e5189efcf98e2d14c4649a75",
+        "12983262fa42386590f75eac8d9b2d22648ab80101d7d4fb9c687639609361e6",
+        "1488a3d4412016b66d14ad81be181eb419cdcec5be24725c4ac2a41b43839467",
+        "249839ebb6d26193277d359983f81a44d68a6cc9e356322e49dfba397b5e884a",
+        "2efb26f99a7b1471613ea6b37aeaa868949faee472fe25d38e7c596ab5e550d5",
+        "39318c752c7e9f963e0b717ac01d4eef49232c9b77f4c93f29140d40b0639a2a",
+        "395eb31b62139837bc2f2bd36ebc561c25616801000d5c9c3c9a0a32cd5cfbb4",
+        "3a50f55eceb69bf11c81b5b7b07fbbeba27b846f8506acda95fe86e6eba73bac",
+        "3b5fce14c2400f16bf29dd8209ad052b5281181518fdf7a4d7fd2208c468ce18",
+        "4d498b41eb073ea4fc270f14a4c24012b06ec46da1fbdb5cbcb7638393996272",
+        "527374389b7baf664c9d5048e94210f1b8397c2761ed8f8f05a025c7470c22dc",
+        "704b893309479d7ea61f1578f58016723ad187640f125ebe93caef9251fa03ce",
+        "93659b7424eec71177a095917eea26d7ff2467c99d49346782e0c0c3eea60cb0",
+        "a8155329953d7f38c222185dc1ea21974448fa4a0a27f039c0e38057c1197510",
+        "aba8a834139da6b88b8ce85fdd87bb6eb0aeee06d8f858af1426b28fe964ffd1",
+        "c38cd150b045bfdedc593201a7a77a952deb0027c5cd81fb7c081224df24cf43",
+        "cba689e2033ae569f8031d19b9cc28a6767672e1ec9a7d75e46bed9595eff838",
+        "d87721bf2956000230938ae4beed71bab99863ccd9a6333b8fc10010d7d4d9f1",
+        "df3829c36bff5d24bd5f5000ffdbc8a2637e8ee2be74b3155eb39c4b3c429d1d",
+        "e06e12fff06f28e7409ef984f23ff40e19e40708400b64984fdd14c2276dbf25",
+        "e806f8ba957bb033fcf4f8e09cd4a9f277a94fa551914a772eb156b75f864af7"
+      ],
+      "bad_shards": []
+    }
+  }
+}
+[done] 3733.3s
