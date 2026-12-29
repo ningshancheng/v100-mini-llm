@@ -5,7 +5,8 @@
 > 目标仓库：<https://github.com/ningshancheng/v100-mini-llm.git>（用户提供；GitHub 用户名已改为 `ningshancheng`）。
 > 已做本地 git 初始化与提交，提交作者为 `ningshancheng <ningshancheng@users.noreply.github.com>`；
 > `origin` 指向目标仓库。**2026-12-19 的首次交付没有 push**；**2026-12-27 用户明确要求把近期工作同步到
-> 这个仓库后，已追加提交并 push 到 `origin/main`**（见 §7）。
+> 这个仓库后，已追加提交并 push 到 `origin/main`**（见 §7）；**2026-12-29 用户要求“冻结 + 同步 GitHub”，
+> 已追加提交并 push 到 `origin/main`**（见 §8）。
 
 ## 1. 这次剥离的边界
 
@@ -203,3 +204,66 @@
 
 **审核建议**：先看 [README.md](README.md) 的结果与边界，再看本文件的 §2（修正点）、§7（本轮增补）和 §5（待确认）；
 最后看 `results/` 与 `docs/`。本文件建议正式公开前删除。
+
+
+## 8. 2026-12-29 增补同步：P0–P2b、公开 benchmark、RFT 试点与 436M 冻结
+
+**用户指示**：2026-12-29 “1 冻结 + `/mnt/models/v100-mini-llm` + 同步 github；2 帮我打开 web”。
+因此本轮：冻结 436M 训练线（不再训练）；把 P0–P2b 结果、公开 benchmark、RFT 试点、上限/成本分析同步到目标仓库；
+更新默认模型与文档；本地提交并 `git push origin main`。
+
+### 8.1 纳入
+
+| 类别 | 内容 |
+|---|---|
+| 冻结记录 | `FREEZE.md`：P2b 最终 checkpoint、SHA-256、步数/loss、冻结状态、回退项、下一步 |
+| 新文档 | `docs/11`（32k SFT 重编码）、`12`（v4b 32k 基线）、`13`（能力报告与方案）、`14`（P0/P1）、`15`（P1 结果）、`16`（P2）、`17`（P2b）、`18`（公开 benchmark）、`19`（RFT 试点）、`20`（上限/同类对比）、`21`（租卡成本） |
+| 新脚本 | `eval_public_bench.py`（公开基准；目标仓库路径/数据目录适配）、`rft_math_pilot.py`（RFT acceptance 试点；输入路径参数化） |
+| 结果 | `results/eval/sft-p2b-160/`、`sft-p2b-hidden/`、`sft-p2b-final/`（逐题/汇总/分类/A-B）、`public-benchmark/`、`rft-pilot/`、`eval/hidden_prompts.jsonl`；5 个 32k 训练日志（v4b/P1/P2/P2b） |
+| 代码/界面 | `web/static/app.js` 增加 `DEFAULT_MODEL = checkpoints_sft_p2b_mix_32k/sft_step55114.pt`；`README.md` 增加“2026-12-29 最新状态”、更新结构/许可/边界；`results/README.md` 增补产物索引 |
+| 文档修正 | 新文档中的链接改到目标仓库已有文档（09/10/06/07）；P2b/P2 等结果路径改到 `results/eval/...`；历史绝对路径仍保留在旧报告文本中 |
+
+### 8.2 关键状态/修正
+
+- **冻结**：436M / 10B / 512 线不再追加预训练、SFT、RFT；P2b（`sft_step55114.pt`，SHA-256 `fbbc32ac…`）为最终默认；
+  训练/评测单元无运行；定时进度任务已删除；未租卡；未启动 RFT SFT。
+- **P2b 结果**（同轮 400 题 AI 初评）：合并 **12.55/20**（160 13.81 / 隐藏 11.72）；P2 12.40、mix 12.38、16L 11.50；
+  A/B vs 16L **62.4%**，vs P2 51.9%、vs mix 53.1%（后两者统计打平/仅略优）；stop 70.0%、续写 stop 100%、minimind 残留 0。
+- **公开 benchmark**（自写脚本，非官方 harness）：C-Eval 26.15/24.67%、CMMLU 24.0/27.0%、MMLU 23.0/23.4%、
+  GSM8K 0.67–2.0%、HumanEval 0/80（base/P2b）；选择题随机 25%；512 导致 MMLU 约 1 shot、GSM8K 0–1 shot，偏保守；
+  **公开知识/数学/代码在地板，SFT 未增加知识**；内部 160 与公开分不可互推。
+- **RFT 试点**：MathInstruct 选择题 n=120、N=4，candidate acceptance 13.3%、at-least-one 32.5%、全错题 67.5%；
+  0–400 题交叉验证 14.4%/35.5%；仅导出 accepted 样本，未做 SFT；结论是不建议在 436M 上大规模 RFT。
+- **口径**：相对 12-27 的“v3 默认”已过时；当前默认 P2b。16L v3 仅作历史参照；32k 线与 16L 线不可直接比 val_loss；
+  不同 AI 评判轮次绝对分不可比；`tokens`/步数/数据配比见 docs/16–17。
+- **目标仓库 vs 源仓库**：只同步目标仓库（用户指定路径）；源仓库 `LLMs-Zero-to-Hero` 未 push。
+
+### 8.3 排除（及理由）
+
+| 排除项 | 理由 |
+|---|---|
+| `checkpoints*/`、`cache/`、原始数据、`*.pt` | 体积大；含权重/第三方数据 |
+| P2/P2b 数据构建与训练启动脚本（`build_p2b_*`、`build_p2_*`、`gen_sft_cont_eos_mix10b.py`、`build_sft_cont_cache_eos.py`、`build_sft_p2*_mix.py`、`gen_identity_p2*.py` 等） | 强依赖本地 `/mnt/models/data`、`src/video/cache` 与本机实验目录；配方/计数已写进 docs/16–17；为避免把主机绝对路径带入公开仓库未纳入 |
+| 公开 benchmark 原始数据（C-Eval/CMMLU/MMLU/GSM8K/HumanEval parquet/CSV） | 体积/许可/再分发问题；下载与放置方式见 docs/18 |
+| `blind_chunks/`、逐评判员原始 CSV、`rft_math_pilot_accepted.jsonl`（n=500 大样本未完成） | 中间产物；最终 `scoring_blind.csv`、`rft_math_pilot_n120.json` 已保留 |
+| 旧 16L 线中间结果、源仓库 AGENTS.md/运维脚本 | 与 12-19/12-27 相同；继续排除 |
+| 未完成/空的 `moss_p2b_multi` 等中间数据 | 无结果/无价值 |
+
+### 8.4 验证
+
+- `python -m py_compile scripts/eval_public_bench.py scripts/rft_math_pilot.py` 通过；`--help` 可打印；
+  新脚本无 `/mnt/models`、`src/video` 绝对路径；`bash -n` 未新增 shell 脚本。
+- 文档链接检查：README + docs 全部 `.md` 相对链接 0 断链；新文档中的结果路径指向 `results/eval/...`。
+- `find` 无 >5 MB 文件；无 `.pt/.bin/.safetensors` 权重；无 API key/密码模式（沿用前轮扫描）。
+- 本轮未重跑 P2b 训练/公开 benchmark/RFT（结果与日志来自实际运行，见 docs/17–19 与 results/）；
+  未在目标仓库内实跑 `eval_public_bench.py`（缺少 `data/bench` 与权重，且权重不随仓库分发）；只在原机运行过同名脚本并产出已收录结果。
+- 提交：`1a5ddba feat(sft): 同步 P2b、公开 benchmark 与 436M 冻结记录`，已 push 到
+  `git@github.com:ningshancheng/v100-mini-llm.git` 的 `main`（`07297cb..1a5ddba`）。
+- `llm-web` 保持 active（0.0.0.0:8770），默认模型 P2b；未重启/停止服务；本轮未改运行时服务。
+
+### 8.5 待确认/后续
+
+1. `REVIEW.md` 是否公开前删除（沿用前轮建议）；`FREEZE.md` 是否保留在公开仓库（当前保留，作为冻结声明）。
+2. 是否启动“Qwen2.5-0.5B/0.6B 同题对照”（本地、不租卡）；若启动，需新增 HF/transformers 推理/评测适配与 P2b 数据重分词。
+3. 是否把 P2/P2b 数据构建脚本整理成去绝对路径的“可复现版”再补入目标仓库；当前仅文档记录配方。
+4. 公开 benchmark 若要对标官方榜单，需换 lm-evaluation-harness/官方 prompt 与 5-shot 设置；当前分数只作定位。
