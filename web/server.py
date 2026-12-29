@@ -252,6 +252,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if path == "/healthz":
+            # 仅供网关/监控探活：不加载模型、不暴露 checkpoint 列表
+            body = {"ok": True, "models": len(list_checkpoints())}
+            return self._send(200, json.dumps(body).encode(), "application/json; charset=utf-8")
         if path == "/api/models":
             return self._send(200, json.dumps(list_checkpoints(), ensure_ascii=False).encode(),
                               "application/json; charset=utf-8")

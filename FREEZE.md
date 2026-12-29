@@ -13,7 +13,7 @@ P2b 为这条线的最终版本，`llm-web` 默认模型为 P2b；后续若要�
 | SHA-256 | `fbbc32acb4dbc9d1667d930c52c2b484bcd9daece675ae5b622f3c8abf915a8b` |
 | 训练结束 | 2026-12-29 05:05:30 UTC（北京时间 13:05），rc=0，纯训练 5h23m，Xid 0 |
 | 最终训练 loss / 训练 eval | 1.8554 / 54k eval **1.6427** |
-| 默认位置 | `web/static/app.js` 的 `DEFAULT_MODEL` = `checkpoints_sft_p2b_mix_32k/sft_step55114.pt` |
+| 默认位置 | `web/static/app.js` 的 `DEFAULT_MODEL` = `checkpoints_sft_p2b_mix_32k/sft_step55114.pt`；`llm-web` 由本仓库 `web/server.py` 提供（8770） |
 
 > 权重不随本仓库分发；checkpoint 只保留在本机 `src/video/checkpoints_sft_p2b_mix_32k/`（`sft_step55114.pt` + `sft_latest.pt`），
 > 中间 20k/40k 已清理。已在 2026-12-28/29 切换为默认；浏览器若缓存旧选择，请刷新或在模型下拉选 P2b。
@@ -21,9 +21,10 @@ P2b 为这条线的最终版本，`llm-web` 默认模型为 P2b；后续若要�
 
 ## 冻结时状态
 
-- 训练/eval 单元：无 `llm-sft-*`、`bench-*`、`rft-*` 在运行；`llm-web` active；定时进度任务已删除。
+- 训练/eval 单元：无 `llm-sft-*`、`bench-*`、`rft-*` 在运行；`llm-web` active（由本仓库 `web/server.py` 提供）；定时进度任务已删除。
 - 未启动新的 RFT SFT：MathInstruct 试点的 candidate acceptance 仅 13.3%、全错题 67.5%，产出效率低（见 [19-rft-pilot.md](docs/19-rft-pilot.md)）。
 - 未租 GPU；未把 436M 继续扩预训练；未换 base（换 base 的对照尚未开始）。
+- 部署工作台已放入本仓库 `deploy/`；本机 `checkpoints_*` 软链指向权重（不进 Git）；域名/ECS 部分待你提供信息后执行。
 
 ## 最终结果（同轮口径）
 

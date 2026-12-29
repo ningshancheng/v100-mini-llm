@@ -6,7 +6,8 @@
 > 已做本地 git 初始化与提交，提交作者为 `ningshancheng <ningshancheng@users.noreply.github.com>`；
 > `origin` 指向目标仓库。**2026-12-19 的首次交付没有 push**；**2026-12-27 用户明确要求把近期工作同步到
 > 这个仓库后，已追加提交并 push 到 `origin/main`**（见 §7）；**2026-12-29 用户要求“冻结 + 同步 GitHub”，
-> 已追加提交并 push 到 `origin/main`**（见 §8）。
+> 已追加提交并 push 到 `origin/main`**（见 §8）；**2026-12-29 晚用户要求“部署工作台放到同一个代码仓”，
+> 部署文件已移入本仓库并本地提交（见 §9，未推送）。**
 
 ## 1. 这次剥离的边界
 
@@ -267,3 +268,35 @@
 2. 是否启动“Qwen2.5-0.5B/0.6B 同题对照”（本地、不租卡）；若启动，需新增 HF/transformers 推理/评测适配与 P2b 数据重分词。
 3. 是否把 P2/P2b 数据构建脚本整理成去绝对路径的“可复现版”再补入目标仓库；当前仅文档记录配方。
 4. 公开 benchmark 若要对标官方榜单，需换 lm-evaluation-harness/官方 prompt 与 5-shot 设置；当前分数只作定位。
+
+
+## 9. 2026-12-29 部署工作台并入：域名测试台（阿里云 ECS + Tailscale + Nginx）
+
+**用户指示**：2026-12-29 晚 “把部署工作台放到跟训练模型同一个代码仓 `/mnt/models/v100-mini-llm`”。
+此前部署方案写在源仓库 `LLMs-Zero-to-Hero/deploy/`；本轮把它并入目标仓库并切到本仓库的 web 服务。
+
+### 9.1 改动
+
+| 类别 | 内容 |
+|---|---|
+| 部署工作台 | 源仓库 `deploy/` → 本仓库 `deploy/`：`README.md`（架构/DNS/ECS/Tailscale/Nginx/证书/Basic Auth/SSE/验证/运维/排障/备选/费用）、`setup-aliyun-gateway.sh`、`setup-local.sh`、`verify.sh`、`nginx/*.template`、`systemd/llm-web.service` |
+| web | `web/server.py` 增加 `/healthz`（无鉴权，`{"ok":true,"models":N}`；不加载模型）；默认模型已为 P2b（`checkpoints_sft_p2b_mix_32k/sft_step55114.pt`） |
+| 运行方式 | 本机 `llm-web` 的 systemd 用户单位改为 `WorkingDirectory=/mnt/models/v100-mini-llm`、`ExecStart=.../web/server.py --host 0.0.0.0 --port 8770`；已 `daemon-reload` + 重启并验证 |
+| 权重 | 根目录 `checkpoints_*` 软链指向训练仓库 `src/video/checkpoints_*`（不进 Git）；`.gitignore` 由 `/checkpoints*/` 改为 `/checkpoints*` 以忽略软链；当前列出 8 个模型 |
+| 文档 | README 增加“部署到自己的域名”小节；FREEZE 更新运行方式；`deploy/README.md` 为目标仓库定制（仓库路径、模型 id、软链、8 模型、`/healthz`） |
+| 脚本适配 | `setup-local.sh`/`verify.sh` 的模型 id 改为目标仓库约定；`setup-aliyun-gateway.sh` 仍用同一套 Nginx/Tailscale 方案；域名/ECS 待用户提供信息后执行 |
+
+### 9.2 验证（本机侧）
+
+- `py_compile web/server.py` 通过；`bash -n deploy/*.sh` 通过；文档链接 0 断链（沿用检查）。
+- 本机 `llm-web` active，`WorkingDirectory=/mnt/models/v100-mini-llm`；`/healthz` 返回 `{"ok":true,"models":8}`；
+  `/api/models` 含 `checkpoints_sft_p2b_mix_32k/sft_step55114.pt`；`/app.js` 的 `DEFAULT_MODEL` 为目标仓库路径；
+  `/api/generate`（P2b，chat，SSE）实测返回正常；`tailscale serve` 仍代理 8770，tailnet 入口正常。
+- 未在阿里云 ECS 上执行任何操作（没有 ECS IP/SSH/域名信息）；DNS/安全组/证书/网关配置需下一步执行。
+- 本轮部署文件只做本地提交，**未 push**（用户本轮未要求推送；按 AGENTS 规则等待明确指令）。
+
+### 9.3 待用户提供/下一步
+
+1. 域名/子域名（如 `llm.example.com`）、ECS 公网 IP、SSH 登录方式（或由用户在 ECS 上执行脚本）、ECS 系统/地域/ICP 备案情况、Tailscale 是否已加入同一 tailnet、Basic Auth 用户名。
+2. 确认后：阿里云 DNS 添加 A 记录 → ECS 运行 `deploy/setup-aliyun-gateway.sh` → `deploy/verify.sh` 验证 → 可切换/新增 `llm.<域名>`。
+3. 是否把本轮 `deploy/` 变更 push 到 GitHub（需用户明确指令）。

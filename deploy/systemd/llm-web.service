@@ -1,0 +1,13 @@
+[Unit]
+Description=v100-mini-llm inference web UI (P2b chat / base continue)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/models/v100-mini-llm
+ExecStart=/mnt/models/venv-llm/bin/python /mnt/models/v100-mini-llm/web/server.py --host 0.0.0.0 --port 8770
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

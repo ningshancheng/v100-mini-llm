@@ -7,7 +7,8 @@ venv/
 .ipynb_checkpoints/
 
 # 训练产物（权重、缓存、数据、运行时日志）
-/checkpoints*/
+# 根目录 checkpoint 目录或符号链接；权重不随仓库分发
+/checkpoints*
 /cache/
 /data/
 /runs/

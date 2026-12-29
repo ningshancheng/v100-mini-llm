@@ -67,6 +67,19 @@
   追平 Qwen2.5-0.5B 的 18T 数据需 ¥64–88 万起（不划算）。最高性价比是租 1–2×A100 做“强 base 的 SFT/继续预训练”（¥100–3,000）。
   详见 [21-rental-cost-estimate.md](docs/21-rental-cost-estimate.md)。
 
+### 部署到自己的域名（阿里云 ECS + Tailscale + Nginx）
+
+**部署工作台与训练代码同仓：见 [deploy/README.md](deploy/README.md)。**
+当前 `llm-web` 由本仓库 `web/server.py` 提供（`WorkingDirectory=/mnt/models/v100-mini-llm`，8770，默认 P2b）；
+根目录 `checkpoints_*` 是指向权重目录的符号链接（**权重不进 Git**，`.gitignore` 已忽略）。
+
+- 架构：浏览器 → `https://llm.<你的域名>` → 阿里云 ECS（Nginx：TLS/Basic Auth/限流/SSE 反代）→ Tailscale 内网 → 本机 8770。
+- 本机 Tailscale IP `100.73.158.39`；已有 tailnet-only 入口 `https://ningshanchengubuntu-1.tail432855.ts.net/`。
+- ECS 侧：DNS A 记录指向 ECS 公网 IP；安全组只开 80/443（+限制来源的 22）；`deploy/setup-aliyun-gateway.sh` 一键装 Tailscale/Nginx/证书/Basic Auth。
+- 验证：`LLM_AUTH_USER=... LLM_AUTH_PASS='***' bash deploy/verify.sh llm.<域名>`。
+- 仍需你提供：域名/子域名、ECS 公网 IP 与 SSH 登录方式、系统/地域/ICP 备案、Tailscale 加入、Basic Auth 用户名（密码在 ECS 上输入，不要发聊天）。
+- 换 base 时只改 `DEFAULT_MODEL` + 重启 `llm-web`；Nginx/域名/证书不动；P2b 保留回退。
+
 ## 核心结果
 
 - **16L 预训练跑满**：305,000 步 / 7.496B token；独立复评 **val_loss 3.0873 / ppl 21.92**。
@@ -217,6 +230,7 @@ v100-mini-llm/
 ├── LICENSE / NOTICE.md / REVIEW.md
 ├── requirements-v100.txt
 ├── FREEZE.md                 # 436M 训练线冻结记录（最终模型、hash、状态、下一步）
+├── deploy/                   # 域名部署工作台：Nginx/Tailscale/ECS 脚本、systemd、验证与 runbook
 ├── docs/                     # 01–10 历史；11–21 为 32k SFT v4b 基线→P0→P2b→公开 benchmark→RFT→上限/成本
 ├── src/
 │   ├── train_gpt_ddp.py      # 预训练：GPT 结构 / DDP / fp16 / 分块 CE / 续训 / tie-embeddings
