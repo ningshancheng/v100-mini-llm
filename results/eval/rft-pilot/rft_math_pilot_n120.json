@@ -1,0 +1,25 @@
+{
+  "model": "32k-p2b=src/video/checkpoints_sft_p2b_mix_32k/sft_step55114.pt",
+  "n": 120,
+  "num_candidates": 4,
+  "temp": 0.8,
+  "max_new": 64,
+  "gold_letters": {
+    "D": 24,
+    "A": 22,
+    "C": 37,
+    "B": 21,
+    "E": 16
+  },
+  "accepted_candidates": 64,
+  "candidate_acceptance": 0.1333,
+  "atleast_one_correct_rate": 0.325,
+  "correct_counts_dist": {
+    "0": 81,
+    "1": 23,
+    "2": 9,
+    "3": 5,
+    "4": 2
+  },
+  "seconds": 411.2
+}

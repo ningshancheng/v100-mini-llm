@@ -17,7 +17,55 @@
 
 > 项目内容：在 **2 × Tesla V100-SXM2-16GB** 上，从零搭起一条可复现的中文 mini-LLM
 > 训练/评测链路：预训练（6L → 12L → 16L；以及 32k 词表/混合语料上的 32L×1024）
-> → SFT（v1 → v3；v4 训练并回退）→ 固定题集评测 → 本地 Web 测试台。
+> → SFT（v1 → v3；v4 回退；32k 线的 P0→P2b）→ 内部 160/隐藏 240 与公开 benchmark 评测 → 本地 Web 测试台。
+> **2026-12-29 起 436M 线冻结，P2b 为最终模型**；最新结果见下节与 [FREEZE.md](FREEZE.md)。
+
+
+## 2026-12-29 最新状态（436M 线冻结）
+
+> 12-27 的 SFT v4 之后，在 32k/32L base 上完成了 P0→P2b 的 SFT 迭代与公开 benchmark 定位；
+> **436M / 10B token / 512 上下文这条线现已冻结**，不再追加预训练/SFT/RFT；最终默认模型为
+> **P2b**（[FREEZE.md](FREEZE.md)）。下一步是换强 base（Qwen2.5-0.5B/1.5B、Qwen3-0.6B/1.7B）
+> 做同题对照，而不是继续挖 436M；换 base 对照尚未开始。
+
+### 32k/32L SFT 线（同轮 AI 盲评，n=400；不可跨轮比较）
+
+| 版本 | 步数 | 160 题 | 隐藏 240 | 合并 400 | 自动 stop% | 说明 |
+|---|---:|---:|---:|---:|---:|---|
+| 16L-SFT-v3 | 58,291 | 12.41 | 10.89 | 11.50 | 76.5% | 16L 历史最强；续写 stop 0% |
+| 32k-mix（P1 mix） | 53,742 | 13.68 | 11.51 | 12.38 | 60.2% | 续写 stop 100% |
+| 32k-P2（第一批） | 51,422 | 13.56 | 11.63 | 12.40 | 71.0% | 续写 stop 100% |
+| **32k-P2b（最终）** | **55,114** | **13.81** | **11.72** | **12.55** | **70.0%** | 写作 160 **13.10**；续写 stop 100%；minimind 残留 0 |
+
+- P2b 合并 400 题 **12.55**（P2 12.40 / mix 12.38 / 16L 11.50）；160 题 **13.81**、隐藏 **11.72**；
+  A/B（n=400）：vs 16L **62.4%**（CI 57.8–66.9），vs P2 **51.9%**、vs mix **53.1%**（后两者统计打平/仅略优）。
+- P2b 训练：55,114 步 / 1 epoch / 纯 5h23m / 最终 loss 1.8554 / eval 1.6427 / Xid 0；数据 890,744 条、232.27M token：
+  v3_nomind 350k + v4b 350k + P2 定向 82.8k + 新写作/数学/身份 79.1k + EOS 续写 20k。详见 [17](docs/17-p2b-data-and-run.md)。
+
+### 公开 benchmark 实测（自写脚本，非官方 harness；base / P2b）
+
+| 基准 | 本模型 base | 本模型 P2b | 参考：SmolLM2-360M-Instruct | 参考：Qwen2.5-0.5B-Instruct |
+|---|---:|---:|---:|---:|
+| C-Eval（中文，1,346 题） | 26.15% | 24.67% | — | — |
+| CMMLU（中文，500 抽样） | 24.0% | 27.0% | — | — |
+| MMLU（英文，500 抽样） | 23.0% | 23.4% | 32.8% | 31.7% |
+| GSM8K（150 抽样） | 0.67–2.0% | 0.67–1.33% | 7.43% | 26.8% |
+| HumanEval（80 抽样） | 0/80 | 0/80 | — | — |
+
+- 选择题随机 = 25%；512 使 MMLU 只能约 1 shot、GSM8K 只能 0–1 shot（公开数多为 5-shot），**偏保守**；
+  但 C-Eval/CMMLU 已 4–5 shot 仍近随机，公开知识/数学/代码在**地板**；SFT 没有增加知识。
+- 公开知识与内部 160 的 13.81 不能互相换算：内部题是短中文对话/格式任务；公开题接近随机。
+- 详情与复现：[18-public-benchmark.md](docs/18-public-benchmark.md)。
+
+### RFT 小试点与天花板/成本结论
+
+- MathInstruct 选择题 n=120、N=4：candidate acceptance **13.3%**、at-least-one **32.5%**、4 候选全错 **67.5%**
+  （0–400 题交叉验证 14.4% / 35.5%）。流程跑通，但产出效率低，**不建议在 436M 上做大规模 RFT SFT**。见 [19](docs/19-rft-pilot.md)。
+- 上限：436M/10B 约等于 2019–2020 年 0.35–0.4B 档；现代 0.36–0.5B 强数据模型用 4T–18T token（400–1800×）。
+  详见 [20-model-ceiling.md](docs/20-model-ceiling.md)。
+- 租卡：复现 436M/10B 约 ¥300–800（不值得）；1.5B/300B 单次 ¥3.2–4.4 万、项目 ¥6–13 万（8×H100 约 11 天）；
+  追平 Qwen2.5-0.5B 的 18T 数据需 ¥64–88 万起（不划算）。最高性价比是租 1–2×A100 做“强 base 的 SFT/继续预训练”（¥100–3,000）。
+  详见 [21-rental-cost-estimate.md](docs/21-rental-cost-estimate.md)。
 
 ## 核心结果
 
@@ -35,10 +83,9 @@
 - **SFT v3**：16L 基座 + 936,521 条 / 263.09M token 混合数据，58,291 步；
   160 题上 rep4 **0.212→0.088**、stop **33%→73%**、AI 初评总分 **8.13→11.49/20**、
   A/B 胜率 **82.5%**（同轮 vs 6L SFT v1）。
-- **SFT v4 已训练并评测，但回退**：46,848 步，160 题 AI 初评 11.26；同轮 v3 12.01，
-  v4 vs v3 A/B **46.6%**。根因是本地数据含 **20,677 行空 assistant**，模型学会直接输出 EOS
-  （160 题 16 条空输出、中文常识 12/20）；v4b 已修数据但训练被 SIGTERM 中断，无结果。
-  **v3 仍是默认候选**。
+- **SFT v4 已训练并评测，但回退**（16L 线历史）：46,848 步，160 题 AI 初评 11.26；同轮 v3 12.01，
+  v4 vs v3 A/B **46.6%**。根因是本地数据含 **20,677 行空 assistant**；16L 线 v4b 修复后训练被 SIGTERM 中断；32k 线 v4b 基线已完成（见 docs/11–12）。
+  **v3 曾是 16L 默认候选；2026-12-29 起当前默认已切为 P2b**（见上节）。
 - **正确性仍弱**：v3 的 corr 均分 **2.00/5**，代码类 7.90/20；自我介绍 18/20 仍残留
   minimind 身份（v4 已清零但整体回退）。
 
@@ -76,7 +123,7 @@
 
 ![32L×1024 混合语料训练曲线](results/figures/pretrain_32k_32l_mix.png)
 
-### SFT 与评测
+### SFT 与评测（16L 线，历史）
 
 | 模型 | 基座 | 数据 | 160 题 rep4 | stop% | AI 初评总分 | 同轮 A/B |
 |---|---|---|---:|---:|---:|---|
@@ -155,6 +202,7 @@ python scripts/eval_sft.py \
   --out runs/sft_v3_eval_160
 
 # 6) 本地 Web（默认 127.0.0.1:8770，无鉴权，勿暴露公网；?model=... 可指定模型）
+#    目标仓库默认模型为 P2b：checkpoints_sft_p2b_mix_32k/sft_step55114.pt（权重不随仓库分发）
 bash web/run.sh
 ```
 
@@ -168,7 +216,8 @@ v100-mini-llm/
 ├── README.md
 ├── LICENSE / NOTICE.md / REVIEW.md
 ├── requirements-v100.txt
-├── docs/                     # 硬件、工程、预训练、SFT、评测、数据、v4、复现、32k 词表与 32L 预训练
+├── FREEZE.md                 # 436M 训练线冻结记录（最终模型、hash、状态、下一步）
+├── docs/                     # 01–10 历史；11–21 为 32k SFT v4b 基线→P0→P2b→公开 benchmark→RFT→上限/成本
 ├── src/
 │   ├── train_gpt_ddp.py      # 预训练：GPT 结构 / DDP / fp16 / 分块 CE / 续训 / tie-embeddings
 │   ├── train_gpt_sft.py      # SFT：chat 模板 / assistant-only loss / EOS 加权
@@ -176,9 +225,10 @@ v100-mini-llm/
 │   └── thermal_supervisor.py # 温度暂停 → 冷却 → 自动续训
 ├── scripts/
 │   ├── run_pretrain.sh / run_pretrain_thermal.sh / run_sft.sh
-│   ├── eval_final.py / eval_sft.py / score_sft.py
+│   ├── eval_final.py / eval_sft.py / score_sft.py / eval_public_bench.py / rft_math_pilot.py
 │   ├── build_sft_v3_mix.py / clean_sft_mix.py / build_sft_clean.py
 │   ├── build_sft_v4_filtered.py / gen_sft_v4_*.py / build_sft_v4_*.py
+│   ├── P2/P2b 数据构建与评测脚本（依赖本地 data/p2 与 cache，未全部纳入；配方见 docs/16–17）
 │   ├── train_zh32k_mix.py / mix_data_utils.py / build_mix_cache.py
 │   ├── compare_pretrain_runs.py / compare_12l_pilot.py / plot_pretrain_curve.py
 │   └── sft_eval_prompts*.jsonl
@@ -186,8 +236,8 @@ v100-mini-llm/
 └── results/
     ├── figures/              # 预训练曲线（SFT 暂无图）
     ├── reports/              # 自动生成的对比报告、v2/penalty 总结
-    ├── eval/                 # 160 题 / 38 题盲评原始输出与评分（含 v4）
-    ├── logs/                 # 训练日志、独立复评日志、GPU 采样
+    ├── eval/                 # 盲评原始输出与评分（含 v4、P2b 160/隐藏/汇总、公开 benchmark、RFT 试点）
+    ├── logs/                 # 训练日志（含 32k v4b/P1/P2/P2b）、独立复评日志、GPU 采样
     └── data/                 # v4 数据清单与错误分类
 ```
 
@@ -202,34 +252,37 @@ v100-mini-llm/
   CodeFeedback、本地 minimind `sft_t2t_mini`（数据许可需以 minimind 说明为准）。
 - SFT v4：在 v3 来源上增加 MathInstruct 中文（许可记录为 MIT，上游子集另核）、合成身份/格式/短代码
   与预训练续写；v4b 只改了本地数据的空 assistant 过滤。
+- P2/P2b 新增（许可按上游数据集卡记录）：Gaokao/高考数据（项目整理）、COIG-translated（Apache-2.0）、
+  MOSS-003-SFT（CC-BY-4.0）、COIG-Writer（Apache-2.0）、MathInstruct 中文（MIT）、
+  R1-distill（Apache-2.0）、OpenScience（CC-BY-4.0）；identity/ending/续写为项目自造。数据与原始 cache 不随仓库分发。
+- 公开 benchmark（C-Eval、CMMLU、MMLU、GSM8K、HumanEval）仅用于评测，不参与训练；数据不随仓库分发，
+  复现方式见 [18-public-benchmark.md](docs/18-public-benchmark.md)。
 - 数据许可细节、审计数字和再分发提示见 [06-data.md](docs/06-data.md)。
 - 不随仓库分发的还有 `build_gpt.ipynb` 等上游教程 notebook；其模型结构贡献与修改说明
   已写入 [NOTICE.md](NOTICE.md)。
 
-## 边界与下一步
+## 边界与下一步（2026-12-29 冻结后）
 
-**不要把这些结果理解成“一个可用的聊天模型”：**
+**最新边界（取代 12-27 的旧描述）：**
 
-- 16L / 6L 与 32L×1024 都是 base 模型，只做续写；生成样例仍有复读、主题漂移、事实错误。
-  32L×1024 在 Web 测试台调高采样参数后“开始说人话”，是续写层面的进步，不是对话/指令能力。
-- SFT v3 的对话流畅度和格式明显改善，但正确性 2.00/5、代码 7.90/20，身份残留 18/20。
-- SFT v4 已训练但回退（A/B 46.6%）；v4b 数据修好了但训练被中断，不能作为结果引用。
-- 32L×1024 只做了 1 个 seed、约 1 epoch；没有在同数据/同词表下和 16L 做对照，所以
-  **“32L 比 16L 好”目前没有证据**。独立复评的 3.2654 也受验证区异质性影响。
-- 评测是 **AI 初评**、单次采样、max_tokens=120；没有人工复评、多 seed/多温度稳定性、
-  题集污染审计；v3 没有做 max_tokens=300 或 penalty 复测。
-- 512 上下文导致长代码/长答案被截断；CodeFeedback 93.4% 超过 512。
-- 6L 有 3 次 SIGTERM 重启（原因未记录）与 schedule 改动；12L 未续训；6L/16L 只训了约 1 epoch；
-  没有多 seed 方差。
+- **436M 线已冻结**：P2b 是最终版本；不再追加预训练/SFT/RFT。冻结记录与 hash 见 [FREEZE.md](FREEZE.md)。
+- **内部 160/隐藏 240 不等于公开能力**：P2b 合并 400 题 AI 12.55/20（160 13.81 / 隐藏 11.72），但公开 benchmark
+  C-Eval 26.15/24.67%、CMMLU 24.0/27.0%、MMLU 23.0/23.4%、GSM8K 0.7–2.0%、HumanEval 0/80；公开知识/数学/代码在地板。
+- **SFT 的边界**：P2b 相对 base 改善短中文对话、stop（70%）、续写 stop（100%）、格式、写作（160 13.10）、身份（minimind 残留 0）；
+  但正确性仍低（合并 corr 2.06/5；160 2.34 / 隐藏 1.87），事实/数学/代码不可靠。
+- **RFT 不划算**：MathInstruct 试点 candidate acceptance 13.3%、全错题 67.5%；流程可跑但产出低，未启动 RFT SFT。
+- **上限判断**：436M/10B/512 的公开知识/数学/代码能力就是当前地板；再堆 SFT/RFT 收益极低。
+  换强 base（Qwen2.5-0.5B/1.5B、Qwen3-0.6B/1.7B）或用更大 GPU 从零训 1.5B/300B 才有台阶（见 docs/20、21）。
+- **评测口径**：AI 初评、单 seed、单次采样、max_tokens=120；不同轮次绝对分不可比；公开 benchmark 是自写脚本，非官方 harness；
+  512 上下文导致 MMLU 约 1 shot、GSM8K 0–1 shot，数字偏保守。
+- **不包含**：权重、原始数据、cache、原始 benchmark 数据；`results/` 中的输出/报告为实验证据，可能含错误/复读/旧身份模板。
 
-**下一步（按证据优先级）：**
+**下一步（未执行，待决定）：**
 
-1. 重跑 SFT v4b（数据已就绪）并做同一 160 题盲评；确认能否回到 v3 以上。
-2. 32k 新 base 上的 SFT：用 `zh32k_mix_v1` 重新 tokenize SFT 数据、重训 SFT、重评；
-   这之前 v3/v4 的 Qwen 词表结论不能直接迁移。
-3. 评测：人工抽查 + 多 seed/多温度 + max_tokens=300；补事实/代码/数学专项集。
-4. 预训练：若要比较 32L vs 16L，补同数据/同词表/同步数的对照；再决定是否扩数据/更长训练。
-5. 代码数据：短代码过滤，或评估 1024/2048 上下文的代价。
+1. **推荐**：本地 Qwen2.5-0.5B-Instruct / Qwen3-0.6B 同题对照（160 + 隐藏 + 公开 benchmark，不租卡）；
+   若明显更好，再用 P2b 数据对强 base 做 SFT/继续预训练。换 base 对照尚未开始。
+2. 若要从零训更强一代：1.5B/300B 预算约 ¥6–13 万、3–5 周（8 卡），并需数据/配方/评测投入。
+3. 不建议：为复现 436M 租卡；在 436M 上大规模 RFT/SFT；从零追平 Qwen2.5-0.5B 的 18T 数据。
 
 ## License
 

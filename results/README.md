@@ -25,6 +25,12 @@
 | `eval/sft-v2-auto/` | SFT v2 自动评测（无盲评） | `runs/sftv2_baseline/` |
 | `eval/sft-v3-160/` | 16L-SFT-v3 / 6L-SFT-v1 / 16L-base | `runs/sft_v3_eval_160/` |
 | `eval/sft-v4-160/` | 16L-SFT-v3 / 16L-SFT-v4 / 6L-SFT-v1（v4 轮） | `runs/sft_v4_eval_160/` |
+| `eval/sft-p2b-160/` | P2b / P2 / mix / 16L，160 题（同轮；640 行） | `runs/p2b_eval_160_all/` |
+| `eval/sft-p2b-hidden/` | P2b / P2 / mix / 16L，隐藏 240 题（同轮；960 行） | `runs/p2b_eval_hidden_all/` |
+| `eval/sft-p2b-final/` | P2b 合并 400 题汇总/分类/配对胜率/逐题分（4 个 CSV） | `runs/p2b_final_analysis/` |
+| `eval/hidden_prompts.jsonl` | 隐藏 240 题（8 类 × 30；0 泄漏） | `runs/sft_hidden_set/hidden_prompts.jsonl` |
+| `eval/public-benchmark/` | base/P2b 的 C-Eval/CMMLU/MMLU/GSM8K/HumanEval 结果 JSON 与日志 | `runs/bench_public_*.json`、`bench_gsm1_*.json`、`bench_*.log` |
+| `eval/rft-pilot/` | MathInstruct 选择题 RFT 试点 summary + accepted 样本 | `runs/rft_math_pilot_n120.json` 等 |
 | `logs/pretrain_6l.log` | 6L 全量原始训练日志 | `checkpoints_full_1x/train.log` |
 | `logs/pretrain_12l.log` | 12L pilot 原始训练日志 | `checkpoints_12l_pilot/train.log` |
 | `logs/pretrain_16l.log` | 16L 8h pilot + 续训日志 | `checkpoints_16l_pilot/train.log` |
@@ -39,7 +45,10 @@
 | `logs/ab_32k_32l_36l.log` | 32L×1024 vs 36L×1024 2k 步 A/B | `runs/ab_32k_32l_36l.log` |
 | `logs/tok32k_mix_train.log` / `logs/build_mix10b_cache.log` | 新 32k 词表训练、10B 混合 cache 构建日志 | `runs/tok32k_mix_train.log` 等 |
 | `logs/sft_v4_train.log` / `logs/sft_v4_eval_160.log` | SFT v4 训练与 160 题评测日志 | `runs/sft_v4_train.log` 等 |
-| `logs/sft_v4b_probe.log` / `logs/sft_v4b_train.log` | SFT v4b 50 步探针与被 SIGTERM 中断的训练日志 | `runs/sft_v4b_*.log` |
+| `logs/sft_v4b_probe.log` / `logs/sft_v4b_train.log` | 16L 线 SFT v4b 50 步探针与被 SIGTERM 中断的训练日志 | `runs/sft_v4b_*.log` |
+| `logs/sft_v4b_32k_train.log` | 32k 线 SFT v4b 基线（P1-1）训练日志 | `runs/sft_v4b_32k_train.log` |
+| `logs/sft_v3_32k_train.log` / `sft_v3v4mix_32k_train.log` | P1 的 v3 重编码 / mix 对照训练日志 | `runs/sft_*_32k_train.log` |
+| `logs/sft_p2_mix_32k_train.log` / `sft_p2b_mix_32k_train.log` | P2 / P2b 训练日志 | `runs/sft_p2*_mix_32k_train.log` |
 | `data/sft_v4_data_inventory.csv` | v4 数据清单/目标 | `runs/sft_v4_data_inventory.csv` |
 | `data/sft_v4_error_taxonomy.csv` | v3 错误分类 | `runs/sft_v4_error_taxonomy.csv` |
 
@@ -95,3 +104,17 @@ python scripts/score_sft.py --analyze /tmp/sft-v3-160 \
 - SFT v4 的 160 题中出现 16 条空输出，根因是本地数据 20,677 行空 assistant；v4b 已重建数据
   （过滤计数见 `docs/07-sft-v4-next.md`），但训练在 step 400 被 SIGTERM 中断，无 checkpoint；
   `sft-v4-160` 只对应 v4，不代表 v4b。
+
+
+## 5. 2026-12-29 增补（P2b / 公开 benchmark / RFT）
+
+- `eval/sft-p2b-160/`、`eval/sft-p2b-hidden/`：P2b 轮同轮对比（P2b、P2、mix、16L）；
+  `final_report.md` 为 `score_sft.py --analyze` 生成；`scoring_blind.csv` 已合并 4/8 个 AI 评判员；
+  `blind_mapping.json` 是槽位→模型映射。**不同轮次绝对分不可比**（P2b 轮 vs P2 轮 vs P1 轮）。
+- `eval/sft-p2b-final/`：合并 160 + 隐藏 240（n=400）的逐题分、模型汇总、分类、A/B 配对；`p2b_ab_pairs.csv` 含 bootstrap 95% CI。
+- `eval/public-benchmark/`：base 与 P2b 的 C-Eval（1,346）、CMMLU（500）、MMLU（500）、GSM8K（150，0-shot 与 1-shot）、
+  HumanEval（80）结果；**自写脚本，非官方 harness；512 上下文导致 MMLU 约 1 shot、GSM8K 0–1 shot**；
+  只是定位，不是榜单分数；数据不随仓库分发。
+- `eval/rft-pilot/`：MathInstruct 选择题 n=120、N=4 的 acceptance 试点；accepted 样本仅用于分析，未做 RFT SFT。
+- 权重不随仓库分发；checkpoint 只在原机 `src/video/checkpoints_sft_p2b_mix_32k/sft_step55114.pt`（hash 见 [FREEZE.md](../FREEZE.md)）。
+- 历史报告中的绝对路径以原仓库为准；本目录保留原报告文本与 CSV 文件名，不做重写。

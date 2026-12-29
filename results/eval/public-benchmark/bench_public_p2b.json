@@ -1,0 +1,86 @@
+{
+  "model": "32k-p2b",
+  "mode": "chat",
+  "ckpt": "32k-p2b=src/video/checkpoints_sft_p2b_mix_32k/sft_step55114.pt",
+  "seed": 20261229,
+  "block": 512,
+  "tasks": {
+    "ceval": {
+      "n": 1346,
+      "acc": 0.2467,
+      "avg_shots": 4.02,
+      "seconds": 133.3
+    },
+    "cmmlu": {
+      "n": 500,
+      "acc": 0.27,
+      "avg_shots": 4.89,
+      "seconds": 48.2
+    },
+    "mmlu": {
+      "n": 500,
+      "acc": 0.234,
+      "avg_shots": 1.1,
+      "seconds": 53.0
+    },
+    "gsm8k": {
+      "n": 150,
+      "acc": 0.0067,
+      "avg_shots": 0.0,
+      "examples_fail": [
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": null,
+          "gold": 3.0,
+          "out": "A: \\boxed{A}"
+        },
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": null,
+          "gold": 13.0,
+          "out": "A"
+        },
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": 70.0,
+          "gold": 100.0,
+          "out": "A: 70"
+        }
+      ],
+      "examples_ok": [
+        {
+          "ok": true,
+          "used_shots": 0,
+          "pred": 5.0,
+          "gold": 5.0,
+          "out": "B: \\boxed{5}"
+        }
+      ]
+    },
+    "humaneval": {
+      "n": 80,
+      "pass@1": 0.0,
+      "examples_fail": [
+        {
+          "task": "HumanEval/150",
+          "ok": false,
+          "err": " 100 == 0 or n % 100 == 0 or n % 100 == 0 or n % 100 == 0 or n % 100 == 0 or n % 100 == 0 or n % 100 == 0 or n % 100\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 22)\n"
+        },
+        {
+          "task": "HumanEval/1",
+          "ok": false,
+          "err": " line 3\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 27)\n"
+        },
+        {
+          "task": "HumanEval/81",
+          "ok": false,
+          "err": "  File \"/tmp/tmpl0yiwckn/sol.py\", line 27\n    Sure, I can help you write a list of GPAs for some students and you want to write it.\n            ^^^\nSyntaxError: invalid syntax\n"
+        }
+      ]
+    }
+  },
+  "seconds": 541.5
+}

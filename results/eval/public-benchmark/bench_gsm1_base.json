@@ -1,0 +1,54 @@
+{
+  "model": "32k-base",
+  "mode": "base",
+  "ckpt": "32k-base=src/video/checkpoints_32k_32l_mix/ckpt_step400000.pt",
+  "seed": 20261229,
+  "block": 512,
+  "tasks": {
+    "gsm8k": {
+      "n": 150,
+      "acc": 0.02,
+      "avg_shots": 0.21,
+      "examples_fail": [
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": null,
+          "gold": 17.0,
+          "out": " he was learned to be learned to be learned to be learned to be learned to be learned to be learned to be learned to be learned to be learned to be learned to b"
+        },
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": 80.0,
+          "gold": 350.0,
+          "out": " Axel has 50 silver pesos and 80 gold pesos. He visits her friend Anna who has twice as many silver pesos as he has and 40 more gold pesos. What's the total num"
+        },
+        {
+          "ok": false,
+          "used_shots": 1,
+          "pred": 60.0,
+          "gold": 1800.0,
+          "out": " John decides to buy new phones for him, his 2 kids, and his wife. Each phone after the first 2 is half price. If the phone price is $600 how much did he pay fo"
+        }
+      ],
+      "examples_ok": [
+        {
+          "ok": true,
+          "used_shots": 1,
+          "pred": 60.0,
+          "gold": 60.0,
+          "out": " Martha has been collecting shells since she turned 5 years old, every month she collects one shell. By her 10th birthday, how many shells will Martha have coll"
+        },
+        {
+          "ok": true,
+          "used_shots": 0,
+          "pred": 15.0,
+          "gold": 15.0,
+          "out": " Adam wants to eat some sliced apples. A large apple can be sliced into 5 pieces, and a small apple can be sliced into 3 pieces. Adam decides to slice 3 large a"
+        }
+      ]
+    }
+  },
+  "seconds": 551.0
+}

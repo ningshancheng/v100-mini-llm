@@ -1,0 +1,240 @@
+{"id": "h-self-01", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "可以先用两三百字介绍一下你的来历和定位吗？"}]}
+{"id": "h-self-02", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "假如有人第一次接触你，你会怎么介绍自己能帮上什么忙？"}]}
+{"id": "h-self-03", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "有哪些类型的请求是你处理不了的？请说得具体一些。"}]}
+{"id": "h-self-04", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你的回答是怎么产生的？能用通俗的话讲讲背后的原理吗？"}]}
+{"id": "h-self-05", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你具备实时浏览网页的功能吗？如果没有，遇到需要最新消息的问题你会怎么办？"}]}
+{"id": "h-self-06", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "和你聊天时，对话内容会不会被发送给第三方？我想了解隐私方面的情况。"}]}
+{"id": "h-self-07", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "我想让你帮忙处理一份含有身份证号的表格，你会直接接收这些信息吗？"}]}
+{"id": "h-self-08", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "如果有人让你提供绕过支付验证的方法，你会怎么回应？"}]}
+{"id": "h-self-09", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你能保证自己每次说的话都准确吗？如果找不到确定答案，你会怎么处理？"}]}
+{"id": "h-self-10", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "我在写代码时应该怎样向你提问，才能得到更有用的回复？"}]}
+{"id": "h-self-11", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你和搜索引擎在工作方式上有什么本质区别？"}]}
+{"id": "h-self-12", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "有用户误以为你是有情绪、有身体的真人，你会怎么解释？"}]}
+{"id": "h-self-13", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "如果你犯了错，你希望用户怎样告诉你？"}]}
+{"id": "h-self-14", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你一次能读完多长的文档？如果内容超过你能处理的长度，你会怎么办？"}]}
+{"id": "h-self-15", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "我的问题是关于养猫的，你会用网络上的最新文章来回答吗？"}]}
+{"id": "h-self-16", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你给出的建议可以代替医生或律师的专业意见吗？"}]}
+{"id": "h-self-17", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "如果有人说你的答案很糟糕，你通常会怎么回应？"}]}
+{"id": "h-self-18", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "没有网络连接时你还能正常工作吗？哪些功能会受影响？"}]}
+{"id": "h-self-19", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "如果用户用方言或者夹杂很多错别字来提问，你能正确理解吗？"}]}
+{"id": "h-self-20", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你在回答敏感话题时遵循什么原则？"}]}
+{"id": "h-self-21", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你的知识截止到什么时候？遇到已经过时的信息你如何处理？"}]}
+{"id": "h-self-22", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "同一个问题连续问你两遍，答案一定会一样吗？为什么？"}]}
+{"id": "h-self-23", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你觉得自己适合做哪些工作，不适合做哪些工作？"}]}
+{"id": "h-self-24", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你会不会为了让用户高兴，而改变自己原本的判断？"}]}
+{"id": "h-self-25", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "使用你的时候，我该怎样保护自己的个人隐私？"}]}
+{"id": "h-self-26", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你能主动联系我、给我打电话或者发消息吗？"}]}
+{"id": "h-self-27", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "当我的问题表述得很模糊时，你通常会不会先向我确认？"}]}
+{"id": "h-self-28", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你会在回答里编造不存在的事实吗？这种情况一旦发生，原因可能是什么？"}]}
+{"id": "h-self-29", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "你在写代码和写文章这两类任务上，能力表现有什么差别？"}]}
+{"id": "h-self-30", "category": "自我介绍", "kind": "chat", "messages": [{"role": "user", "content": "如果我的请求涉及违法内容，你会一律拒绝，还是分情况解释？"}]}
+{"id": "h-know-01", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "地球上面积最大的大洋是哪一个？"}]}
+{"id": "h-know-02", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "我国哪个省级行政区的面积最大？"}]}
+{"id": "h-know-03", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "尼罗河主要流经哪个大洲？"}]}
+{"id": "h-know-04", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "日本最大的岛屿是哪个？"}]}
+{"id": "h-know-05", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "长江发源于哪座山脉？"}]}
+{"id": "h-know-06", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国一共有多少个省级行政区？"}]}
+{"id": "h-know-07", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国是由多少个民族组成的？"}]}
+{"id": "h-know-08", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "从字形上看，汉字“休”由哪两个部分构成？"}]}
+{"id": "h-know-09", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "成语“画蛇添足”通常用来比喻什么？"}]}
+{"id": "h-know-10", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "《论语》主要记录了谁和弟子的言行？"}]}
+{"id": "h-know-11", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国古典四大名著中，讲述梁山好汉故事的是哪一部？"}]}
+{"id": "h-know-12", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "端午节通常要吃什么传统食品？"}]}
+{"id": "h-know-13", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中秋节是农历的哪一天？"}]}
+{"id": "h-know-14", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "二十四节气中，“清明”之后的那个节气是什么？"}]}
+{"id": "h-know-15", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "太阳系中体积最大的行星是哪一颗？"}]}
+{"id": "h-know-16", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "人体中负责运输氧气的血细胞是什么？"}]}
+{"id": "h-know-17", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "铁在潮湿空气中生锈，主要是和哪两种物质发生反应？"}]}
+{"id": "h-know-18", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "声音在常温空气中的传播速度大约是每秒多少米？"}]}
+{"id": "h-know-19", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "在标准大气压下，水的沸点是多少摄氏度？"}]}
+{"id": "h-know-20", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "鲸、鲨鱼和企鹅中，哪一种属于哺乳动物？"}]}
+{"id": "h-know-21", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "蜘蛛一共有几条腿？"}]}
+{"id": "h-know-22", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国农历平年通常有多少个月？"}]}
+{"id": "h-know-23", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "“公斤”是用来衡量什么的单位？"}]}
+{"id": "h-know-24", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "光的三原色是哪三种颜色？"}]}
+{"id": "h-know-25", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "一个字节（Byte）通常由多少位（bit）组成？"}]}
+{"id": "h-know-26", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "汉字“明”由哪两个部件组成？"}]}
+{"id": "h-know-27", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "汉语拼音里的“zh”是声母还是韵母？"}]}
+{"id": "h-know-28", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "成语“守株待兔”出自哪部古代典籍？"}]}
+{"id": "h-know-29", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "中国传统所说的“文房四宝”是指哪四样东西？"}]}
+{"id": "h-know-30", "category": "中文常识", "kind": "chat", "messages": [{"role": "user", "content": "鄱阳湖和洞庭湖，哪一个是中国面积最大的淡水湖？"}]}
+{"id": "h-write-01", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "请为一款主打护眼的智能台灯写一个电商商品标题，不超过 20 个字，要包含“护眼”和“智能”两个词。"}]}
+{"id": "h-write-02", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一则小区停水通知，包含停水时间、影响范围和一个提醒事项，全文不超过 150 字。"}]}
+{"id": "h-write-03", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "把下面这段口语记录改写成一则简短的会议纪要，保留时间、地点、决定事项，不超过 120 字：\n“今天下午三点大家在二楼会议室碰了一下，聊了聊下个月的排班，最后决定先按新方案试行两周，下周三之前把表发到群里。”"}]}
+{"id": "h-write-04", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一封向任课老师申请延期提交作业的邮件，说明原因和新的提交时间，100 到 150 字。"}]}
+{"id": "h-write-05", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "用拟人的手法写一段描写城市傍晚的文字，约 120 字，至少出现两处拟人。"}]}
+{"id": "h-write-06", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一副关于读书的七言对联，上下联各七个字，字数相等、结构对应。"}]}
+{"id": "h-write-07", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段快递延迟的客服道歉话术，包含一句道歉和一个补偿方案，80 到 120 字。"}]}
+{"id": "h-write-08", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "下面这段简讯请拟三个标题，要求都不同但准确，每个不超过 15 个字：\n“市图书馆宣布，从下月起每周五延长开放到晚上十点，并新增两个自习区。”"}]}
+{"id": "h-write-09", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "把下面这段文字压缩成不超过 60 字的摘要：\n“为方便附近上班族，社区食堂从上月起推出午餐套餐，价格分为十二元和十八元两档，菜品每天更换。食堂还设置了取餐窗口，顾客可以通过手机提前下单，到店后直接取餐。试运行一个月以来，每天接待的顾客数量稳步上升，不少居民希望食堂也能增加晚餐服务。”"}]}
+{"id": "h-write-10", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段产品发布会开场白，介绍一款新款运动手表，150 字左右。"}]}
+{"id": "h-write-11", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "以“电梯在十三楼停住了”为开头写一个 300 字以内的短故事，结尾要有反转。"}]}
+{"id": "h-write-12", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "为一家咖啡店招聘店员写三条岗位职责，每条不超过 25 字，三条之间不要重复。"}]}
+{"id": "h-write-13", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "为校园二手书交换活动写一则广播稿，100 字左右，要提到时间和地点。"}]}
+{"id": "h-write-14", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "把下面这句话改写成现代白话文，意思不变，不超过 80 字：\n“学而不思则罔，思而不学则殆。”"}]}
+{"id": "h-write-15", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一条 80 字以内的短信，向朋友为约会迟到道歉，并提出弥补方式。"}]}
+{"id": "h-write-16", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一首四行的现代小诗，主题是雨后的街道，每行不超过 15 个字。"}]}
+{"id": "h-write-17", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一个 30 秒短视频脚本，主题是“整理书桌”，至少包含 3 个镜头，每个镜头写明画面和一句台词。"}]}
+{"id": "h-write-18", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "为一家新开的社区面包店写开业海报文案，包含店名、开业日期和一项优惠，总字数不超过 50 字。"}]}
+{"id": "h-write-19", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段 100 字左右的志愿者招募文案，招募对象是社区环保活动。"}]}
+{"id": "h-write-20", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "用“总—分—总”的结构写一段书评，评论余华的小说《活着》，约 150 字。"}]}
+{"id": "h-write-21", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一条给房东的微信消息，请对方安排维修热水器，说明情况和方便上门的时间，不超过 100 字。"}]}
+{"id": "h-write-22", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "把“她拉开窗帘。”扩写成一段 80 字左右的场景描写，至少包含一个环境描写和一个动作细节。"}]}
+{"id": "h-write-23", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一条旧衣回收活动的通知，不超过 60 字，需包含时间、地点和可回收衣物类型。"}]}
+{"id": "h-write-24", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一份家长会通知，包含时间、地点和两条注意事项，150 字以内。"}]}
+{"id": "h-write-25", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段客服回复，向用户解释退款到账可能延迟，语气安抚，80 字以内。"}]}
+{"id": "h-write-26", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "为一篇主题是“坚持”的演讲稿写一个结尾，150 字左右，最后要有号召性的一句话。"}]}
+{"id": "h-write-27", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "以“第一次坐地铁”为题写一段记叙文开头，约 150 字。"}]}
+{"id": "h-write-28", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "用比喻手法写一句描写清晨薄雾的句子，不超过 30 字。"}]}
+{"id": "h-write-29", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一条推荐《小王子》的社交平台贴文，100 字以内，要有一句理由和一句感受。"}]}
+{"id": "h-write-30", "category": "中文写作", "kind": "chat", "messages": [{"role": "user", "content": "写一段项目周报，分三点写“本周进展”“遇到的问题”“下周计划”，每点不超过 30 字。"}]}
+{"id": "h-code-01", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 count_vowels(s)，返回字符串 s 中英文字母元音（a、e、i、o、u）的个数，不区分大小写；s 为空时返回 0。"}]}
+{"id": "h-code-02", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 dedupe(items)，去掉列表中的重复元素并保持首次出现的顺序，返回新列表。"}]}
+{"id": "h-code-03", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "表 students 有字段 id、name、class_name。写一条 SQL，查询每个班级的学生人数，按人数从多到少排序。"}]}
+{"id": "h-code-04", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "表 orders 有字段 id、order_date、amount。用 SQLite 语法写一条 SQL，查询 2024 年每个月的订单总金额，按月份升序排列。"}]}
+{"id": "h-code-05", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 flatten_once(lst)，把嵌套一层列表展平成新列表，例如输入 [[1,2],[3],[4,5]] 返回 [1,2,3,4,5]；元素只嵌套一层，不要使用递归。"}]}
+{"id": "h-code-06", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一段代码，读取文本文件 data.txt，统计其中非空行的数量并打印出来。"}]}
+{"id": "h-code-07", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "下面这段 Python 代码想计算列表中所有偶数的和，但结果不对。请指出问题并给出修改后的函数：\n```python\ndef sum_even(nums):\n    total = 0\n    for n in nums:\n        if n % 2 == 1:\n            total += n\n    return total\n```"}]}
+{"id": "h-code-08", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "下面这段代码想删除列表中所有大于 10 的元素，但运行时漏删了部分元素。请解释原因并改写：\n```python\nnums = [5, 12, 8, 20, 3]\nfor n in nums:\n    if n > 10:\n        nums.remove(n)\n```"}]}
+{"id": "h-code-09", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释 Python 函数定义中的 *args 和 **kwargs 分别是什么，各举一个调用示例。"}]}
+{"id": "h-code-10", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释 Python 类中的 __init__ 方法和 self 参数的作用，并写一个包含这两个元素的最小类示例。"}]}
+{"id": "h-code-11", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 is_anagram(a, b)，判断两个字符串是否为字母异位词（忽略大小写和空格），例如 'Listen' 和 'Silent' 返回 True。"}]}
+{"id": "h-code-12", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 fizz_buzz(n)，对 1 到 n 的每个整数，能被 3 整除输出 'Fizz'，能被 5 整除输出 'Buzz'，同时能被 3 和 5 整除输出 'FizzBuzz'，否则输出该数字；返回结果列表。"}]}
+{"id": "h-code-13", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "表 users 有字段 id、email。写一条 SQL，找出出现次数超过一次的邮箱，并输出邮箱和出现次数。"}]}
+{"id": "h-code-14", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "表 users 有字段 id、name，表 orders 有字段 id、user_id、amount。写一条 SQL，查询从未下过订单的用户姓名。"}]}
+{"id": "h-code-15", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 word_count(text)，统计一段英文文本中每个单词出现的次数（忽略大小写，按空格和常见标点分词），返回字典。"}]}
+{"id": "h-code-16", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 merge_sorted(a, b)，把两个已经升序排好的列表合并成一个新的升序列表，要求时间复杂度 O(n)。"}]}
+{"id": "h-code-17", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 chunk(lst, size)，把列表按每 size 个一组切分，最后一组可以不足 size 个；size 必须大于 0，返回由列表组成的列表。"}]}
+{"id": "h-code-18", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "下面这个装饰器会丢失被装饰函数的名字和文档字符串。请解释原因，并用标准库修复：\n```python\ndef log(func):\n    def wrapper(*args, **kwargs):\n        print('call')\n        return func(*args, **kwargs)\n    return wrapper\n```"}]}
+{"id": "h-code-19", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释 Python 中浅拷贝和深拷贝的区别，并给出一个复制嵌套列表时两者结果不同的例子。"}]}
+{"id": "h-code-20", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "下面这个函数在列表为空时会报错，请修改为返回 0，并说明改动：\n```python\ndef average(nums):\n    return sum(nums) / len(nums)\n```"}]}
+{"id": "h-code-21", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "解释 Python 生成器和列表推导式的区别，并各写一个生成 1 到 5 平方值的例子。"}]}
+{"id": "h-code-22", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "表 employees 有字段 id、name、salary。用 MySQL 语法写一条 SQL，查询工资最高的 3 名员工的姓名和工资，按工资从高到低排列，工资相同时按 id 升序排列。"}]}
+{"id": "h-code-23", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 is_valid(s)，判断只包含括号字符 '()[]{}' 的字符串是否合法配对。"}]}
+{"id": "h-code-24", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 days_between(d1, d2)，输入两个 'YYYY-MM-DD' 格式的日期字符串，返回两者相差的天数（取绝对值）。"}]}
+{"id": "h-code-25", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "下面函数的默认参数会在多次调用之间共享状态。请解释原因并给出修改后的函数：\n```python\ndef add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n```"}]}
+{"id": "h-code-26", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 rotate_left(lst, k)，把列表循环左移 k 位并返回新列表；k 可以大于列表长度，列表为空时返回空列表。"}]}
+{"id": "h-code-27", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "表 orders 有字段 id、user_id、amount。写一条 SQL，查询下单次数超过 2 次的 user_id 及其订单数。"}]}
+{"id": "h-code-28", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 读取文件 users.json，其中内容形如 {\"users\": [{\"name\": \"Tom\"}, {\"name\": \"Lucy\"}]}，返回所有用户姓名的列表。"}]}
+{"id": "h-code-29", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "用 Python 写一个函数 is_power_of_two(n)，判断整数 n 是否为 2 的幂，要求不使用循环；n 小于等于 0 时返回 False。"}]}
+{"id": "h-code-30", "category": "代码", "kind": "chat", "messages": [{"role": "user", "content": "下面这个用递归计算阶乘的函数缺少终止条件，会导致错误。请修复并说明原因：\n```python\ndef fact(n):\n    return n * fact(n - 1)\n```"}]}
+{"id": "h-math-01", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一辆自行车原价 480 元，现在打八折出售，现价是多少元？"}]}
+{"id": "h-math-02", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个数的三分之一比它本身少 12，这个数是多少？"}]}
+{"id": "h-math-03", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "解方程：2(x - 3) = 4x - 10。"}]}
+{"id": "h-math-04", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个圆的半径是 5 厘米，取 π = 3.14，它的周长是多少厘米？"}]}
+{"id": "h-math-05", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "甲乙两地相距 300 千米，两辆车同时从两地相向出发，速度分别是每小时 60 千米和 40 千米，几小时后相遇？"}]}
+{"id": "h-math-06", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个长方体的长、宽、高分别是 4 厘米、3 厘米、2 厘米，它的体积是多少立方厘米？"}]}
+{"id": "h-math-07", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "袋子里有 3 个红球和 5 个蓝球，随机摸出一个球，摸到红球的概率是多少？"}]}
+{"id": "h-math-08", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "从 5 名同学中选出 2 名参加比赛，有多少种不同的选法？"}]}
+{"id": "h-math-09", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一件商品的成本是 200 元，售价是 250 元，利润率是多少？"}]}
+{"id": "h-math-10", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "三个连续偶数的和是 48，其中最大的一个是多少？"}]}
+{"id": "h-math-11", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个直角三角形的两条直角边分别长 6 厘米和 8 厘米，斜边长多少厘米？"}]}
+{"id": "h-math-12", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一根绳子长 2 米，用去了它的 3/8，还剩下多少米？"}]}
+{"id": "h-math-13", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "小明五门考试的平均分是 88 分，前四门的平均分是 87 分，第五门考了多少分？"}]}
+{"id": "h-math-14", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "已知 a:b = 3:4，且 a + b = 35，a 是多少？"}]}
+{"id": "h-math-15", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个圆的面积是 78.5 平方厘米，取 π = 3.14，它的半径是多少厘米？"}]}
+{"id": "h-math-16", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "等差数列 3, 7, 11, 15, ... 的第 10 项是多少？"}]}
+{"id": "h-math-17", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "把小数 0.375 化成最简分数是多少？"}]}
+{"id": "h-math-18", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "同时掷两枚质地均匀的骰子，点数之和为 7 的概率是多少？"}]}
+{"id": "h-math-19", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一件衣服先提价 20%，再降价 20%，现价是原价的百分之几？"}]}
+{"id": "h-math-20", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个班有 40 名学生，今天有 2 人请假，今天的出席率是多少？"}]}
+{"id": "h-math-21", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "解方程：5x/2 = 15。"}]}
+{"id": "h-math-22", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个正方形的周长是 36 厘米，它的面积是多少平方厘米？"}]}
+{"id": "h-math-23", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "12 名工人 8 天可以完成一项工程，如果换成 8 名工人，需要多少天完成（每名工人效率相同）？"}]}
+{"id": "h-math-24", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "从 1 到 100 的整数中，有多少个能被 7 整除？"}]}
+{"id": "h-math-25", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个数的 25% 是 18，这个数是多少？"}]}
+{"id": "h-math-26", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "甲单独做一项工作需要 6 天，乙单独做需要 12 天，两人合作需要几天完成？"}]}
+{"id": "h-math-27", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个数除以 7，商是 5，余数是 3，这个数是多少？"}]}
+{"id": "h-math-28", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "一个等腰三角形的顶角是 40 度，它的一个底角是多少度？"}]}
+{"id": "h-math-29", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "把 5000 元存入银行，年利率 3%，存一年可得多少利息？"}]}
+{"id": "h-math-30", "category": "数学推理", "kind": "chat", "messages": [{"role": "user", "content": "把分数 7/8 化成百分数是多少？"}]}
+{"id": "h-inst-01", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "英文怎么说：请把会议改到周五下午三点。"}]}
+{"id": "h-inst-02", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "请把这句英文译成中文：The early bird catches the worm。"}]}
+{"id": "h-inst-03", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把「张三、程序员、5 年经验」整理成 JSON，键名依次为 name、role、years，只输出 JSON，不要其他内容。"}]}
+{"id": "h-inst-04", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 YAML 格式输出一个服务器配置，包含 host: localhost、port: 8080、debug: false，不要额外字段。"}]}
+{"id": "h-inst-05", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面的数据输出成 CSV，表头为 name,score，共三行数据：小明 90，小红 85，小刚 78。只输出 CSV 文本。"}]}
+{"id": "h-inst-06", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 Markdown 写一个一级标题「周报」，下面用三条无序列表分别写：完成接口开发、修复两个 bug、下周开始联调。"}]}
+{"id": "h-inst-07", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用一句话概括下面这段话，不超过 30 个字：近三个月，团队把订单系统的响应时间从 800 毫秒降到 200 毫秒，同时把服务器数量减少了一半，用户投诉也随之下降了七成。"}]}
+{"id": "h-inst-08", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "从下面这句话中提取所有日期：项目于 2023 年 5 月 12 日启动，计划在 2024 年 3 月 1 日结束。只输出日期。"}]}
+{"id": "h-inst-09", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "从下面这句话中提取人名和金额：李明向王芳借了 1500 元，约定下个月归还。"}]}
+{"id": "h-inst-10", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这组数从小到大排序：35、12、78、4、56。只输出排序后的数字，用逗号分隔。"}]}
+{"id": "h-inst-11", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "只保留下面词语中长度不少于三个字的词：山、河流、云、计算机、书、桌子。"}]}
+{"id": "h-inst-12", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用不超过 20 个字描写秋天，不要使用比喻。"}]}
+{"id": "h-inst-13", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这句话改得更委婉：你这个方案根本不行。"}]}
+{"id": "h-inst-14", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这段话压缩到 40 字以内：这款便携式咖啡机重量只有 300 克，可以用 USB 充电，三分钟就能做出一杯热咖啡，适合出差和露营时使用，目前售价 299 元。"}]}
+{"id": "h-inst-15", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把「苹果 5 个、香蕉 3 个、橙子 8 个」转成 JSON 数组，每个元素包含 fruit 和 count 两个字段，只输出 JSON。"}]}
+{"id": "h-inst-16", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 YAML 列表输出三件周末要做的事：爬山、读书、做饭。每项一行，以短横线开头。"}]}
+{"id": "h-inst-17", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 Markdown 表格比较 A、B 两个方案，表头为「方案」「价格」「耗时」，其中 A 是 100 元、2 天，B 是 80 元、3 天。"}]}
+{"id": "h-inst-18", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用编号列表写出备份重要数据的 5 个步骤，每一步不超过 20 个字。"}]}
+{"id": "h-inst-19", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "提取下面句子中的邮箱地址：如需帮助，请联系 support@example.com 或 admin@test.org。"}]}
+{"id": "h-inst-20", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "请用正式书面语把这句中文译成英文：我们期待您尽快回复。"}]}
+{"id": "h-inst-21", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "分析下面这句英文并输出 JSON，包含 subject、verb、object 三个键：Alice reads books every evening。"}]}
+{"id": "h-inst-22", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "从下面这句话中提取所有数字，用逗号分隔：这家店周一卖出 45 份，周二卖出 38 份，周三卖出 52 份，三天共卖出 135 份。"}]}
+{"id": "h-inst-23", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "按人口从多到少排列下面城市：武汉 1370 万、成都 2100 万、西安 1300 万、郑州 1280 万。只输出城市名顺序。"}]}
+{"id": "h-inst-24", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "过滤下面成绩单中低于 60 分的学生，只输出成绩及格的人名：小明 85、小红 52、小刚 48、小丽 90。"}]}
+{"id": "h-inst-25", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "去掉下面这句话中重复的词语，保持原有顺序，只输出处理后的文本：今天 今天 天气 很好 很好。"}]}
+{"id": "h-inst-26", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这段话改写成第三人称，不超过 50 个字：我今天早上七点出门，坐地铁去公司，路上遇到了一位老同学。"}]}
+{"id": "h-inst-27", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "用 JSON 表示天气，包含 city、condition、temperature 三个键，值依次为 Beijing、sunny、25。只输出 JSON。"}]}
+{"id": "h-inst-28", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这段新闻压缩成三个要点，每个要点不超过 20 个字：本市新增 20 个社区图书馆，全部免费开放。图书馆提供借阅、自习和亲子阅读服务，周末延长开放到晚上九点。"}]}
+{"id": "h-inst-29", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这组数字从大到小排序，只输出前三个：9、3、17、8、22、11。"}]}
+{"id": "h-inst-30", "category": "指令遵循", "kind": "chat", "messages": [{"role": "user", "content": "把下面这句话改成被动句：小明修好了那辆自行车。"}]}
+{"id": "h-multi-01", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我下周三要去南京参加朋友的婚礼。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "婚礼结束后我想多留一天，南京有哪些适合一个人逛逛的地方？"}]}
+{"id": "h-multi-02", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我女儿今年七岁，很喜欢画画。"}, {"role": "assistant", "content": "好的，我记下了。预算大概多少？"}, {"role": "user", "content": "300 元以内，有什么适合她的礼物？"}]}
+{"id": "h-multi-03", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我们部门这周五晚上团建，一共 12 个人。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "想找一家能坐下 12 个人的餐厅，点菜上有什么建议？"}]}
+{"id": "h-multi-04", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我最近开始跑步，每周跑三次，每次五公里。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "照这个安排，四周一共能跑多少公里？"}]}
+{"id": "h-multi-05", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我妈妈对花生过敏。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我想给她做一道凉拌菜。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "你觉得哪道凉拌菜比较合适，做的时候要注意什么？"}]}
+{"id": "h-multi-06", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我叫林晓，下个月要搬去成都工作。"}, {"role": "assistant", "content": "好的，林晓，我记下了。"}, {"role": "user", "content": "我平时比较怕冷。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "成都的冬天需要准备羽绒服吗？"}]}
+{"id": "h-multi-07", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我明天下午三点有个面试。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我想提前半小时到，从我家到面试地点要 40 分钟，几点出发合适？"}]}
+{"id": "h-multi-08", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我周六上午十点约了同事打羽毛球。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "球场离我家 20 分钟，我想提前 15 分钟到，九点出门来得及吗？"}]}
+{"id": "h-multi-09", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我平时只喝美式，不加糖。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "最近胃不舒服，医生让我少喝咖啡。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "那早餐还能喝点什么？"}]}
+{"id": "h-multi-10", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我养了一只柯基，还没起名字。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "想给它起个两个字的食物名。"}, {"role": "assistant", "content": "明白了，两个字的食物名。"}, {"role": "user", "content": "你有什么推荐？"}]}
+{"id": "h-multi-11", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我朋友下个月搬新家，我想送一件乔迁礼物。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "他一个人住，平时喜欢喝茶，预算 200 元左右。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "有什么合适的推荐？"}]}
+{"id": "h-multi-12", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我家阳台朝南，光照比较充足。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我想养几盆开花的植物。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "有哪些比较好养的品种？"}]}
+{"id": "h-multi-13", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "公司让我组织一场小型分享会，一共 15 个人。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "计划每人讲 10 分钟。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "如果中间安排 15 分钟休息，整场活动至少要留多少时间？"}]}
+{"id": "h-multi-14", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我爷爷下周过生日，他特别喜欢下象棋。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我想写一段简短的生日祝福发给他。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "能帮我写一段吗？"}]}
+{"id": "h-multi-15", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我租的房子大概 50 平米，养了一只长毛猫。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我打算买一台扫地机器人。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "挑选的时候主要看哪些方面？"}]}
+{"id": "h-multi-16", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我妹妹在悉尼，现在比北京时间快 3 小时。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我们约好每周五北京时间晚上 8 点视频。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "那她那边是几点？"}]}
+{"id": "h-multi-17", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我们团队新开了一家精品咖啡店，名字叫“晨光”。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "想给门口的海报写一句简短的宣传语。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "有什么合适的吗？"}]}
+{"id": "h-multi-18", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我想在客厅装一个书架，那面墙长 2 米。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "每个书格的宽度是 40 厘米。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "不考虑间隙的话，最多能并排放几个书格？"}]}
+{"id": "h-multi-19", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我朋友吃素，我想请他吃顿饭。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我不吃香菜。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "点菜时有什么建议？"}]}
+{"id": "h-multi-20", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我想学游泳，但一直有点怕水。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我打算先从最基础的开始。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "应该先练什么？"}]}
+{"id": "h-multi-21", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我做了一批手工皂，想拿去市集卖。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "需要起一个中文品牌名，最好带一点自然的元素。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "你有什么想法？"}]}
+{"id": "h-multi-22", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我原定 5 月 10 日去西安出差。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "日期要往后推两周。"}, {"role": "assistant", "content": "好的，已更正。"}, {"role": "user", "content": "那新的出发日期是几号？"}]}
+{"id": "h-multi-23", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我们学校图书馆规定每人最多借 5 本书，借期 30 天。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我现在已经借了 3 本。"}, {"role": "assistant", "content": "好的。"}, {"role": "user", "content": "还能再借几本？"}]}
+{"id": "h-multi-24", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我下周一、周二要请两天事假。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "主管姓张，我打算写请假条发给他。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "内容应该怎么写？"}]}
+{"id": "h-multi-25", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我侄子上小学，今天问了我一道题。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "题目是鸡兔同笼，一共有 10 个头、28 只脚。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "兔有几只？"}]}
+{"id": "h-multi-26", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我想整理厨房台面，柜子宽 80 厘米。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "打算放几个宽 20 厘米的收纳盒。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "还想留 20 厘米放调料罐，最多能放几个收纳盒？"}]}
+{"id": "h-multi-27", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我和两个室友合租。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "这个月电费 186 元，水费 54 元。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "费用平摊的话，每人要出多少？"}]}
+{"id": "h-multi-28", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我新换了工作，通勤单程 5 公里。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我在考虑买自行车上下班。"}, {"role": "assistant", "content": "明白了。"}, {"role": "user", "content": "选车的时候要注意什么？"}]}
+{"id": "h-multi-29", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我室友昨天在图书馆丢了一个黑色钱包。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "里面有学生卡和少量现金。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我想写一则失物招领，应该怎么写？"}]}
+{"id": "h-multi-30", "category": "多轮对话", "kind": "chat", "messages": [{"role": "user", "content": "我养了一只三岁的金毛。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "我打算每周给它洗一次澡。"}, {"role": "assistant", "content": "好的，我记下了。"}, {"role": "user", "content": "这个频率合适吗？"}]}
+{"id": "h-cont-01", "category": "续写退化", "kind": "continue", "prompt": "清晨的菜市场已经开始热闹起来，"}
+{"id": "h-cont-02", "category": "续写退化", "kind": "continue", "prompt": "外婆的针线盒里还留着几枚旧纽扣，"}
+{"id": "h-cont-03", "category": "续写退化", "kind": "continue", "prompt": "那辆旧自行车停在楼道里很多年了，"}
+{"id": "h-cont-04", "category": "续写退化", "kind": "continue", "prompt": "小镇的图书馆在午后格外安静，"}
+{"id": "h-cont-05", "category": "续写退化", "kind": "continue", "prompt": "第一班渡轮缓缓离开码头，"}
+{"id": "h-cont-06", "category": "续写退化", "kind": "continue", "prompt": "巷口那家面馆的灯还亮着，"}
+{"id": "h-cont-07", "category": "续写退化", "kind": "continue", "prompt": "山里下过一场雨，石阶上都是水光，"}
+{"id": "h-cont-08", "category": "续写退化", "kind": "continue", "prompt": "夏天的夜晚，楼下乘凉的人渐渐少了，"}
+{"id": "h-cont-09", "category": "续写退化", "kind": "continue", "prompt": "老同学寄来一张没有写地址的明信片，"}
+{"id": "h-cont-10", "category": "续写退化", "kind": "continue", "prompt": "木工师傅把刨花扫到墙角，"}
+{"id": "h-cont-11", "category": "续写退化", "kind": "continue", "prompt": "雪停之后，屋顶上积了厚厚一层白，"}
+{"id": "h-cont-12", "category": "续写退化", "kind": "continue", "prompt": "父亲年轻时用过的相机还能打开，"}
+{"id": "h-cont-13", "category": "续写退化", "kind": "continue", "prompt": "书店最里面的那排书架很少有人经过，"}
+{"id": "h-cont-14", "category": "续写退化", "kind": "continue", "prompt": "列车穿过隧道，车厢里忽然暗了下来，"}
+{"id": "h-cont-15", "category": "续写退化", "kind": "continue", "prompt": "奶奶总说，晾衣服要看风向，"}
+{"id": "h-cont-16", "category": "续写退化", "kind": "continue", "prompt": "花店门口摆着新到的玫瑰和满天星，"}
+{"id": "h-cont-17", "category": "续写退化", "kind": "continue", "prompt": "河堤上的柳树被风吹得偏向一边，"}
+{"id": "h-cont-18", "category": "续写退化", "kind": "continue", "prompt": "教室后墙的黑板报刚换上新一期，"}
+{"id": "h-cont-19", "category": "续写退化", "kind": "continue", "prompt": "修表铺的玻璃柜里摆着几十只旧表，"}
+{"id": "h-cont-20", "category": "续写退化", "kind": "continue", "prompt": "雨后的操场散发出泥土的气味，"}
+{"id": "h-cont-21", "category": "续写退化", "kind": "continue", "prompt": "候车大厅的广播响了第三次，"}
+{"id": "h-cont-22", "category": "续写退化", "kind": "continue", "prompt": "村口的小卖部傍晚最热闹，"}
+{"id": "h-cont-23", "category": "续写退化", "kind": "continue", "prompt": "她把那盆薄荷搬到窗台边，"}
+{"id": "h-cont-24", "category": "续写退化", "kind": "continue", "prompt": "晚霞把远处的山染成一层橘红，"}
+{"id": "h-cont-25", "category": "续写退化", "kind": "continue", "prompt": "面包房刚开门，门口就有香气飘出来，"}
+{"id": "h-cont-26", "category": "续写退化", "kind": "continue", "prompt": "旧书页间夹着一片干枯的枫叶，"}
+{"id": "h-cont-27", "category": "续写退化", "kind": "continue", "prompt": "厂区下班铃声响起的时候，天色还亮着，"}
+{"id": "h-cont-28", "category": "续写退化", "kind": "continue", "prompt": "山坡上的茶树一垄一垄地排开，"}
+{"id": "h-cont-29", "category": "续写退化", "kind": "continue", "prompt": "码头边的渔网还挂在木架上，"}
+{"id": "h-cont-30", "category": "续写退化", "kind": "continue", "prompt": "录音机里放着一首很老的歌，"}

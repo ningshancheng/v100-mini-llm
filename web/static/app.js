@@ -2,6 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const state = { device: 'auto', mode: 'chat', abort: null, history: [] };
+const DEFAULT_MODEL = 'checkpoints_sft_p2b_mix_32k/sft_step55114.pt';
 const urlModel = new URLSearchParams(location.search).get('model') || '';
 
 /* ---------------- 参数持久化 ---------------- */
@@ -103,6 +104,7 @@ async function loadModels() {
   }
   if (urlModel && list.some((m) => m.id === urlModel)) sel.value = urlModel;
   else if (prefs.model && list.some((m) => m.id === prefs.model)) sel.value = prefs.model;
+  else if (list.some((m) => m.id === DEFAULT_MODEL)) sel.value = DEFAULT_MODEL;
   updateModelMeta();
   sel.onchange = () => { updateModelMeta(); savePrefs(); };
 }

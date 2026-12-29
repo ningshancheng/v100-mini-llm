@@ -1,0 +1,86 @@
+{
+  "model": "32k-base",
+  "mode": "base",
+  "ckpt": "32k-base=src/video/checkpoints_32k_32l_mix/ckpt_step400000.pt",
+  "seed": 20261229,
+  "block": 512,
+  "tasks": {
+    "ceval": {
+      "n": 1346,
+      "acc": 0.2615,
+      "avg_shots": 4.2,
+      "seconds": 121.8
+    },
+    "cmmlu": {
+      "n": 500,
+      "acc": 0.24,
+      "avg_shots": 4.94,
+      "seconds": 44.1
+    },
+    "mmlu": {
+      "n": 500,
+      "acc": 0.23,
+      "avg_shots": 1.22,
+      "seconds": 48.8
+    },
+    "gsm8k": {
+      "n": 150,
+      "acc": 0.0067,
+      "avg_shots": 0.0,
+      "examples_fail": [
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": 2.0,
+          "gold": 3.0,
+          "out": " The women at the cocktail party are wearing 4 inch heels and three are wearing 2 inch heels. What is the average height of heels at this party?\nA: The women at"
+        },
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": null,
+          "gold": 13.0,
+          "out": " Wednesday is he walked on Monday. Wednesday is he walked on Monday. Wednesday is he walked on Monday. Wednesday is he walked on Monday. Wednesday is he walked "
+        },
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": 3.0,
+          "gold": 100.0,
+          "out": " he was unwell for 3 months, during which he lost 10 pounds per month. If his final weight was 70 pounds, what was his initial weight?\nA: he was unwell for 3 mo"
+        }
+      ],
+      "examples_ok": [
+        {
+          "ok": true,
+          "used_shots": 0,
+          "pred": 20.0,
+          "gold": 20.0,
+          "out": " he wants to arrange in pairs on a stage. While making the arrangement, he realizes that 20% of the microphones won't find any space to fit in after arranging t"
+        }
+      ]
+    },
+    "humaneval": {
+      "n": 80,
+      "pass@1": 0.0,
+      "examples_fail": [
+        {
+          "task": "HumanEval/150",
+          "ok": false,
+          "err": "  File \"/tmp/tmp6pklu2hi/sol.py\", line 27\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 49)\n"
+        },
+        {
+          "task": "HumanEval/1",
+          "ok": false,
+          "err": "  File \"/tmp/tmp42wil8k7/sol.py\", line 6\n    \"\"\" Input to this function is a string containing multiple groups of nested parenthes\n        ^^^^^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "task": "HumanEval/81",
+          "ok": false,
+          "err": "  File \"/tmp/tmpwuvb1wpw/sol.py\", line 27\n    }\n    ^\nSyntaxError: unmatched '}'\n"
+        }
+      ]
+    }
+  },
+  "seconds": 1137.8
+}

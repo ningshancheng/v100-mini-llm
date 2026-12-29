@@ -1,0 +1,54 @@
+{
+  "model": "32k-p2b",
+  "mode": "chat",
+  "ckpt": "32k-p2b=src/video/checkpoints_sft_p2b_mix_32k/sft_step55114.pt",
+  "seed": 20261229,
+  "block": 512,
+  "tasks": {
+    "gsm8k": {
+      "n": 150,
+      "acc": 0.0133,
+      "avg_shots": 0.0,
+      "examples_fail": [
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": null,
+          "gold": 17.0,
+          "out": "A: \\boxed{A}"
+        },
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": 40.0,
+          "gold": 350.0,
+          "out": "A: \\boxed{40}"
+        },
+        {
+          "ok": false,
+          "used_shots": 0,
+          "pred": null,
+          "gold": 1800.0,
+          "out": "A: \\boxed{A}"
+        }
+      ],
+      "examples_ok": [
+        {
+          "ok": true,
+          "used_shots": 0,
+          "pred": 60.0,
+          "gold": 60.0,
+          "out": "A: \\boxed{60}"
+        },
+        {
+          "ok": true,
+          "used_shots": 0,
+          "pred": 15.0,
+          "gold": 15.0,
+          "out": "A: \\boxed{15}"
+        }
+      ]
+    }
+  },
+  "seconds": 41.7
+}
