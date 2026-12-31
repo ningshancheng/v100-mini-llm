@@ -6,6 +6,10 @@
 >
 > **部署工作台与训练代码同仓：`/mnt/models/v100-mini-llm`（本目录 `deploy/`）。**
 >
+> **2026-12-31 线上状态**：<https://ningshancheng.top> 已上线（Cloudflare 前置，Let's Encrypt 证书）；`/healthz` 返回 `models:8`；
+> 当前线上为**公开访问**（`/api/models` 200、无 Basic Auth；P2b 生成正常）；训练结果页 <https://ningshancheng.top/results.html>。
+> 如需限制访问，可在 Nginx 重新启用 `auth_basic` 或使用 Cloudflare Access；不要同时暴露 8770。
+>
 > 当前本机信息（2026-12-29）：
 > - 本机 Tailscale IP：`100.73.158.39`（主机 `ningshanchengubuntu-1`，tailnet `tail432855.ts.net`）
 > - 本机 web：`http://127.0.0.1:8770`，运行 **本仓库** 的 `web/server.py`；默认模型 **P2b** `checkpoints_sft_p2b_mix_32k/sft_step55114.pt`

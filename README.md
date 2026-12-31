@@ -67,9 +67,16 @@
   追平 Qwen2.5-0.5B 的 18T 数据需 ¥64–88 万起（不划算）。最高性价比是租 1–2×A100 做“强 base 的 SFT/继续预训练”（¥100–3,000）。
   详见 [21-rental-cost-estimate.md](docs/21-rental-cost-estimate.md)。
 
+### 在线测试台与训练结果
+
+- **在线测试台：<https://ningshancheng.top>**（P2b 为默认）
+- **训练结果页：<https://ningshancheng.top/results.html>**；汇总文档：[RESULTS.md](RESULTS.md)
+- 代码与完整报告：<https://github.com/ningshancheng/v100-mini-llm>
+
 ### 部署到自己的域名（阿里云 ECS + Tailscale + Nginx）
 
 **部署工作台与训练代码同仓：见 [deploy/README.md](deploy/README.md)。**
+2026-12-31：`https://ningshancheng.top` 已上线（Cloudflare 前置 + Let's Encrypt；当前公开访问）；`/results.html` 为训练结果页。
 当前 `llm-web` 由本仓库 `web/server.py` 提供（`WorkingDirectory=/mnt/models/v100-mini-llm`，8770，默认 P2b）；
 根目录 `checkpoints_*` 是指向权重目录的符号链接（**权重不进 Git**，`.gitignore` 已忽略）。
 
@@ -230,6 +237,7 @@ v100-mini-llm/
 ├── LICENSE / NOTICE.md / REVIEW.md
 ├── requirements-v100.txt
 ├── FREEZE.md                 # 436M 训练线冻结记录（最终模型、hash、状态、下一步）
+├── RESULTS.md                # 训练结果汇总（供访问；在线 /results.html 的同源内容）
 ├── deploy/                   # 域名部署工作台：Nginx/Tailscale/ECS 脚本、systemd、验证与 runbook
 ├── docs/                     # 01–10 历史；11–21 为 32k SFT v4b 基线→P0→P2b→公开 benchmark→RFT→上限/成本
 ├── src/
@@ -246,7 +254,7 @@ v100-mini-llm/
 │   ├── train_zh32k_mix.py / mix_data_utils.py / build_mix_cache.py
 │   ├── compare_pretrain_runs.py / compare_12l_pilot.py / plot_pretrain_curve.py
 │   └── sft_eval_prompts*.jsonl
-├── web/                      # 纯标准库本地模型测试台
+├── web/                      # 纯标准库本地模型测试台（含 /results.html 结果页）
 └── results/
     ├── figures/              # 预训练曲线（SFT 暂无图）
     ├── reports/              # 自动生成的对比报告、v2/penalty 总结

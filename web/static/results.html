@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>P2b 训练结果 — V100 Mini-LLM</title>
+<script>
+  try {
+    const t = localStorage.getItem('v100.theme') || 'system';
+    const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  } catch { document.documentElement.dataset.theme = 'light'; }
+</script>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .report{max-width:980px;margin:0 auto;padding:28px 22px 60px;}
+  .report h1{font-size:24px;margin:8px 0 6px}
+  .report h2{font-size:17px;margin:28px 0 10px}
+  .report p,.report li{font-size:14px;line-height:1.75;color:var(--text)}
+  .report .lead{color:var(--muted)}
+  table.r{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:13px}
+  table.r th,table.r td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+  table.r th{color:var(--muted);font-weight:600}
+  table.r td.num,table.r th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:12px;margin-right:6px}
+  .links a{color:var(--accent);text-decoration:none;margin-right:14px}
+  .links a:hover{text-decoration:underline}
+  .note{font-size:12px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="report">
+  <p class="links" style="margin-bottom:14px"><a href="/">← 返回测试台</a><a href="https://github.com/ningshancheng/v100-mini-llm">GitHub 仓库</a><a href="https://github.com/ningshancheng/v100-mini-llm/blob/main/RESULTS.md">RESULTS.md</a></p>
+  <h1>P2b 训练结果</h1>
+  <p class="lead">436M / 10B token / 512 上下文中文 mini-LLM · 2×V100-SXM2-16GB 从零训练 · 436M 线已冻结</p>
+
+  <p><span class="tag">P2b = 最终版</span><span class="tag">160 + 隐藏 240</span><span class="tag">AI 初评</span><span class="tag">2026-12-29</span></p>
+
+  <h2>1. 一句话</h2>
+  <p>内部 400 题（160 固定 + 240 隐藏）合并 <b>12.55/20</b>；160 题 <b>13.81</b>、隐藏 <b>11.72</b>；stop <b>70.0%</b>、续写 stop <b>100%</b>、minimind 身份残留 <b>0</b>。
+  公开 benchmark（自写脚本，非官方 harness）仍在地板：C-Eval / CMMLU / MMLU 接近 25% 随机线，GSM8K 0.7–2.0%，HumanEval 0/80。
+  <b>SFT 改善行为，不增加知识；436M/10B 的公开知识/数学/代码上限已被实测确认。</b></p>
+
+  <h2>2. 内部对比（同轮 AI 盲评；不可跨轮比较）</h2>
+  <table class="r">
+    <tr><th>模型</th><th class="num">160 题</th><th class="num">隐藏 240</th><th class="num">合并 400</th><th class="num">stop%</th><th class="num">续写 stop%</th></tr>
+    <tr><td><b>32k-P2b（最终）</b></td><td class="num"><b>13.81</b></td><td class="num"><b>11.72</b></td><td class="num"><b>12.55</b></td><td class="num"><b>70.0</b></td><td class="num"><b>100</b></td></tr>
+    <tr><td>32k-P2</td><td class="num">13.56</td><td class="num">11.63</td><td class="num">12.40</td><td class="num">71.0</td><td class="num">100</td></tr>
+    <tr><td>32k-mix</td><td class="num">13.68</td><td class="num">11.51</td><td class="num">12.38</td><td class="num">60.2</td><td class="num">100</td></tr>
+    <tr><td>16L-SFT-v3</td><td class="num">12.41</td><td class="num">10.89</td><td class="num">11.50</td><td class="num">76.5</td><td class="num">0</td></tr>
+  </table>
+  <p class="note">合并 A/B（n=400）：P2b vs 16L 62.4%（CI 57.8–66.9）；vs P2 51.9%、vs mix 53.1%（后两者统计打平/仅略优）。
+  合并四维：相关性 3.25 / 流畅度 3.68 / 正确性 2.06 / 格式 3.56（满分 5）——<b>正确性仍低，不是可靠问答模型</b>。</p>
+  <p>分项（160 / 隐藏）：写作 13.10 / 10.87；指令 13.30 / 10.50；自我介绍 16.55 / 14.20；续写 13.15 / 11.87；数学 12.80 / 9.73；代码 12.20 / 9.33；多轮 14.90 / 13.60；常识 14.45 / 13.63。</p>
+
+  <h2>3. 公开 benchmark（base / P2b）</h2>
+  <table class="r">
+    <tr><th>基准</th><th class="num">base</th><th class="num">P2b</th><th>参考</th></tr>
+    <tr><td>C-Eval（中文，1,346）</td><td class="num">26.15%</td><td class="num">24.67%</td><td>随机 25%</td></tr>
+    <tr><td>CMMLU（中文，500 抽样）</td><td class="num">24.0%</td><td class="num">27.0%</td><td>随机 25%</td></tr>
+    <tr><td>MMLU（英文，500 抽样）</td><td class="num">23.0%</td><td class="num">23.4%</td><td>SmolLM2-360M-Instruct 32.8；Qwen2.5-0.5B-Instruct 31.7</td></tr>
+    <tr><td>GSM8K（150 抽样）</td><td class="num">0.67–2.0%</td><td class="num">0.67–1.33%</td><td>SmolLM2-360M-Instruct 7.43；Qwen2.5-0.5B-Instruct 26.8</td></tr>
+    <tr><td>HumanEval（80 抽样）</td><td class="num">0/80</td><td class="num">0/80</td><td>—</td></tr>
+  </table>
+  <p class="note">512 上下文使 MMLU 约 1 shot、GSM8K 0–1 shot（公开数多为 5-shot），数字偏保守；C-Eval/CMMLU 已 4–5 shot 仍近随机。
+  同规模强数据模型：SmolLM2-360M 约 4T token、Qwen2.5-0.5B 约 18T token；本模型 10B（相差 400–1800×）。</p>
+
+  <h2>4. RFT 小试点与下一步</h2>
+  <p>MathInstruct 选择题 n=120、N=4：candidate acceptance <b>13.3%</b>、at-least-one <b>32.5%</b>、4 候选全错 <b>67.5%</b>（0–400 题交叉验证 14.4% / 35.5%）。
+  RFT 流程跑通，但 436M 上产出效率低，未启动 RFT SFT。</p>
+  <p>下一步：换强 base（Qwen2.5-0.5B/1.5B、Qwen3-0.6B/1.7B）做同题对照，再用 P2b 数据做 SFT/DPO；不再在 436M 上追加 pretrain/SFT/RFT。</p>
+
+  <h2>5. 更多</h2>
+  <p class="links">
+    <a href="https://github.com/ningshancheng/v100-mini-llm/blob/main/README.md">README</a>
+    <a href="https://github.com/ningshancheng/v100-mini-llm/blob/main/docs/17-p2b-data-and-run.md">P2b 报告</a>
+    <a href="https://github.com/ningshancheng/v100-mini-llm/blob/main/docs/18-public-benchmark.md">公开基准</a>
+    <a href="https://github.com/ningshancheng/v100-mini-llm/blob/main/docs/20-model-ceiling.md">上限分析</a>
+    <a href="https://github.com/ningshancheng/v100-mini-llm/tree/main/results">评测 CSV</a>
+  </p>
+  <p class="note">这是研究/学习型小模型测试台，不是可靠产品；数学/代码/事实请核对。AI 初评、单 seed、单次采样；公开 benchmark 非官方 harness。
+  权重、原始数据、原始 benchmark 数据不随仓库分发；结果 CSV 见 GitHub <code>results/</code>。</p>
+</div>
+</body>
+</html>
