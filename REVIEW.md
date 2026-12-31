@@ -7,7 +7,8 @@
 > `origin` 指向目标仓库。**2026-12-19 的首次交付没有 push**；**2026-12-27 用户明确要求把近期工作同步到
 > 这个仓库后，已追加提交并 push 到 `origin/main`**（见 §7）；**2026-12-29 用户要求“冻结 + 同步 GitHub”，
 > 已追加提交并 push 到 `origin/main`**（见 §8）；**2026-12-29 晚用户要求“部署工作台放到同一个代码仓”，
-> 部署文件已移入本仓库并本地提交（见 §9，未推送）。**
+> 部署文件已移入本仓库并本地提交（见 §9）；**2026-12-31 用户要求“同步到 GitHub、训练结果供他人访问”，
+> 已 push 并把结果页/汇总文档上线（见 §10）。**
 
 ## 1. 这次剥离的边界
 
@@ -300,3 +301,36 @@
 1. 域名/子域名（如 `llm.example.com`）、ECS 公网 IP、SSH 登录方式（或由用户在 ECS 上执行脚本）、ECS 系统/地域/ICP 备案情况、Tailscale 是否已加入同一 tailnet、Basic Auth 用户名。
 2. 确认后：阿里云 DNS 添加 A 记录 → ECS 运行 `deploy/setup-aliyun-gateway.sh` → `deploy/verify.sh` 验证 → 可切换/新增 `llm.<域名>`。
 3. 是否把本轮 `deploy/` 变更 push 到 GitHub（需用户明确指令）。
+
+
+## 10. 2026-12-31 上线同步：域名测试台 + 训练结果公开
+
+**用户指示**：“https://ningshancheng.top 我已经部署上了。你同步到 github 吧。训练结果供他人访问”。
+
+### 10.1 本轮改动
+
+| 类别 | 内容 |
+|---|---|
+| 部署提交 | `8584d69 feat(deploy): 将部署工作台并入 v100-mini-llm 并切换本机 web`（§9）推送到 `origin/main` |
+| 训练结果汇总 | 新增 `RESULTS.md`（内部 400/公开 benchmark/RFT/数据配方/文件入口/边界） |
+| 站点结果页 | 新增 `web/static/results.html`（`/results.html`）；`index.html` 侧栏增加“训练结果 / 报告”“GitHub 仓库”链接 |
+| README/部署文档 | README 增加“在线测试台与训练结果”；`deploy/README.md` 记录 2026-12-31 线上状态（Cloudflare 前置、公开访问、P2b 默认、`/results.html`） |
+| 提交 | `25bc522 docs(results): 增加训练结果页与在线访问入口`；随后本 REVIEW 提交；均已 push `origin/main` |
+
+### 10.2 线上验证（2026-12-31，UTC）
+
+- DNS：`ningshancheng.top` 解析到 Cloudflare（104.21.43.189 / 172.67.184.77），`www` 也返回 200；TLS 证书 Let's Encrypt（CN=ningshancheng.top，至 2027-03-29）。
+- `GET https://ningshancheng.top/` 200（标题 V100 Mini-LLM — 本地模型测试台）；`/healthz` 200 `{"ok":true,"models":8}`；
+  `/api/models` 200（含 P2b）；`/app.js` 的 `DEFAULT_MODEL` 为 `checkpoints_sft_p2b_mix_32k/sft_step55114.pt`；
+  `/api/status` 显示 P2b 已加载在 cuda；公开 `/api/generate` P2b chat 冒烟正常；`/results.html` 200。
+- **当前线上为公开访问（无 Basic Auth）**：`/api/models`、`/api/generate` 未鉴权即可访问；这是“供他人访问”的当前状态。
+  如需限制：在 Nginx 重新启用 `auth_basic` 或 Cloudflare Access；不要暴露 8770。`HEAD /` 由 Python 服务返回 501（浏览器 GET 正常）。
+- GitHub：仓库公开可读（`https://github.com/ningshancheng/v100-mini-llm` 200）；`raw` 的 `RESULTS.md`、`deploy/README.md`、
+  `web/static/results.html` 均 200；`origin/main` 已到 `25bc522`（随后 REVIEW 提交继续 push）。
+- 权重仍不随仓库分发；`checkpoints_*` 软链仅本机存在，已被 `.gitignore` 忽略。
+
+### 10.3 待确认
+
+1. 线上是否保持公开（当前是）或加回 Basic Auth / Cloudflare Access；如需加到 `deploy/README` 已有方案，但线上 Nginx 配置不在本机，需 ECS 侧执行。
+2. GitHub 仓库公开范围是否合适（`REVIEW.md` 建议公开前删除；`FREEZE.md`/`RESULTS.md` 当前保留）。
+3. 训练结果页是否要加更多内容（如训练曲线、逐题输出）；目前链接到 GitHub `results/`。
